@@ -85,78 +85,162 @@ select:focus-visible {
 
 
 /* ======================================================
-   HEADER
+   BDV WEBSITE HEADER
 ====================================================== */
 
 .booking-header {
-  width: min(1180px, calc(100% - 40px));
-  margin: 28px auto 20px;
+  width: 100% !important;
+  min-height: 76px !important;
+  height: 76px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  display: block !important;
+
+  background: #ffffff !important;
+
+  border-bottom: 1px solid #edf0f4 !important;
+
+  box-shadow: none !important;
+
+  position: relative !important;
+
+  z-index: 100;
+}
+
+.site-header-inner {
+  width: min(1180px, calc(100% - 48px));
+
+  height: 76px;
+
+  margin: 0 auto;
 
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
 
-  gap: 20px;
+  gap: 28px;
 }
 
-.brand {
+.site-logo {
   display: flex;
+
   align-items: center;
-  gap: 13px;
+
+  flex: 0 0 auto;
+
+  text-decoration: none !important;
+
+  background: transparent !important;
 }
 
-.brand img {
-  width: 54px;
-  height: 54px;
+.site-logo img {
+  display: block;
+
+  width: 172px;
+
+  height: auto;
+
+  max-height: 52px;
+
   object-fit: contain;
 }
 
-.brand-text {
+.site-nav {
   display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-}
 
-.brand-text span {
-  color: var(--navy);
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-}
-
-.brand-text small {
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-}
-
-.secure-badge {
-  display: flex;
   align-items: center;
-  gap: 8px;
 
-  padding: 9px 14px;
+  justify-content: flex-end;
 
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid var(--border);
+  gap: 25px;
 
-  border-radius: 999px;
+  flex-wrap: nowrap;
+}
 
-  color: var(--muted);
+.site-nav a {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  height: 42px;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+
+  background: transparent !important;
+
+  color: #173652 !important;
+
+  text-decoration: none !important;
+
+  font-family: "Inter", Arial, sans-serif;
+
   font-size: 12px;
+
   font-weight: 600;
 
-  box-shadow: 0 8px 30px rgba(16, 47, 80, 0.05);
+  line-height: 1;
+
+  white-space: nowrap;
+
+  box-shadow: none !important;
+
+  transform: none !important;
 }
 
-.secure-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 4px rgba(24, 134, 91, 0.10);
+.site-nav a:hover,
+.site-nav a:focus,
+.site-nav a:active {
+  color: #173652 !important;
+
+  background: transparent !important;
+
+  text-decoration: none !important;
+
+  box-shadow: none !important;
+
+  transform: none !important;
+}
+
+.site-nav .language-link {
+  color: #d99132 !important;
+}
+
+.site-nav .book-nav-btn {
+  height: 42px;
+
+  padding: 0 18px !important;
+
+  border-radius: 5px !important;
+
+  background: #102f50 !important;
+
+  color: #ffffff !important;
+}
+
+.site-nav .book-nav-btn:hover,
+.site-nav .book-nav-btn:focus,
+.site-nav .book-nav-btn:active {
+  background: #102f50 !important;
+
+  color: #ffffff !important;
+}
+
+.site-nav a::after {
+  display: none !important;
+
+  content: none !important;
 }
 
 
@@ -166,7 +250,7 @@ select:focus-visible {
 
 .progress-wrapper {
   width: min(1000px, calc(100% - 50px));
-  margin: 0 auto 26px;
+  margin: 28px auto 26px;
 
   display: flex;
   align-items: center;
@@ -214,14 +298,20 @@ select:focus-visible {
   color: #fff;
   background: var(--navy);
   border-color: var(--navy);
-  box-shadow: 0 6px 18px rgba(16, 47, 80, 0.18);
+
+  box-shadow:
+    0 6px 18px rgba(16, 47, 80, 0.18);
 }
 
 .progress-line {
   height: 1px;
+
   flex: 1;
+
   min-width: 25px;
+
   margin: 0 10px;
+
   background: #dce2e9;
 }
 
@@ -232,6 +322,7 @@ select:focus-visible {
 
 .booking-container {
   width: min(1100px, calc(100% - 40px));
+
   margin: 0 auto 40px;
 
   background: var(--white);
@@ -247,6 +338,7 @@ select:focus-visible {
 
 .booking-step {
   display: none;
+
   padding: 50px 52px 54px;
 }
 
@@ -262,6 +354,7 @@ select:focus-visible {
 .eyebrow {
   display: inline-flex;
   align-items: center;
+
   gap: 8px;
 
   color: var(--orange);
@@ -276,8 +369,10 @@ select:focus-visible {
 
 .eyebrow::before {
   content: "";
+
   width: 22px;
   height: 2px;
+
   background: var(--orange);
 }
 
@@ -293,18 +388,25 @@ select:focus-visible {
 .intro h1,
 .step-heading h1 {
   color: var(--navy);
+
   font-size: clamp(28px, 4vw, 44px);
+
   line-height: 1.08;
+
   letter-spacing: -0.035em;
+
   font-weight: 800;
 }
 
 .intro > p {
   max-width: 850px;
+
   margin-top: 18px;
 
   color: var(--muted);
+
   font-size: 14px;
+
   line-height: 1.85;
 }
 
@@ -312,7 +414,9 @@ select:focus-visible {
   margin-top: 35px;
 
   color: var(--navy);
+
   font-size: 20px;
+
   font-weight: 800;
 }
 
@@ -327,7 +431,9 @@ select:focus-visible {
 
 .consultation-grid {
   display: grid;
+
   grid-template-columns: repeat(2, minmax(0, 1fr));
+
   gap: 18px;
 
   margin-top: 30px;
@@ -341,6 +447,7 @@ select:focus-visible {
   padding: 26px;
 
   border: 1.5px solid var(--border);
+
   border-radius: 18px;
 
   background: #fff;
@@ -356,18 +463,23 @@ select:focus-visible {
 
 .consultation-card:hover {
   transform: translateY(-3px);
+
   border-color: #c9d3de;
-  box-shadow: 0 16px 45px rgba(16, 47, 80, 0.08);
+
+  box-shadow:
+    0 16px 45px rgba(16, 47, 80, 0.08);
 }
 
 .consultation-card.selected {
   border-color: var(--navy);
+
   background:
     linear-gradient(
       145deg,
       #ffffff 0%,
       #f8fafc 100%
     );
+
   box-shadow:
     0 14px 40px rgba(16, 47, 80, 0.10),
     inset 0 0 0 1px rgba(16, 47, 80, 0.05);
@@ -375,7 +487,9 @@ select:focus-visible {
 
 .card-top {
   display: flex;
+
   justify-content: space-between;
+
   align-items: flex-start;
 }
 
@@ -384,6 +498,7 @@ select:focus-visible {
   height: 46px;
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
@@ -392,8 +507,6 @@ select:focus-visible {
   background: #f0f4f8;
 
   border-radius: 13px;
-
-  transition: all 0.2s ease;
 }
 
 .option-icon svg {
@@ -403,6 +516,7 @@ select:focus-visible {
 
 .consultation-card.selected .option-icon {
   color: #fff;
+
   background: var(--navy);
 }
 
@@ -411,20 +525,24 @@ select:focus-visible {
   height: 25px;
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
   border-radius: 50%;
 
   background: #e9eef3;
+
   color: transparent;
 
   font-size: 12px;
+
   font-weight: 900;
 }
 
 .consultation-card.selected .selected-check {
   color: #fff;
+
   background: var(--orange);
 }
 
@@ -444,12 +562,15 @@ select:focus-visible {
   color: #7a8795;
 
   font-size: 8px;
+
   font-weight: 800;
+
   letter-spacing: 0.13em;
 }
 
 .consultation-card.selected .card-label {
   color: var(--orange);
+
   background: rgba(242, 140, 40, 0.10);
 }
 
@@ -459,6 +580,7 @@ select:focus-visible {
   color: var(--navy);
 
   font-size: 20px;
+
   font-weight: 800;
 }
 
@@ -470,6 +592,7 @@ select:focus-visible {
   color: var(--muted);
 
   font-size: 12px;
+
   line-height: 1.7;
 }
 
@@ -487,12 +610,14 @@ select:focus-visible {
 
 
 /* ======================================================
-   CONSULTANT STRIP
+   CONSULTANT
 ====================================================== */
 
 .consultant-strip {
   display: grid;
+
   grid-template-columns: auto 1fr auto;
+
   align-items: center;
 
   gap: 17px;
@@ -519,8 +644,6 @@ select:focus-visible {
   width: 58px;
   height: 58px;
 
-  flex: 0 0 auto;
-
   overflow: hidden;
 
   border-radius: 50%;
@@ -528,23 +651,17 @@ select:focus-visible {
   background: #eef2f5;
 
   display: flex;
+
   align-items: center;
+
   justify-content: center;
 }
 
 .consultant-avatar img {
   width: 100%;
   height: 100%;
+
   object-fit: cover;
-}
-
-.avatar-fallback {
-  position: absolute;
-
-  color: var(--navy);
-
-  font-size: 15px;
-  font-weight: 800;
 }
 
 .consultant-info {
@@ -557,6 +674,7 @@ select:focus-visible {
   color: #8b96a3;
 
   font-size: 9px;
+
   font-weight: 800;
 
   letter-spacing: 0.12em;
@@ -578,6 +696,7 @@ select:focus-visible {
   color: var(--muted);
 
   font-size: 10px;
+
   line-height: 1.6;
 }
 
@@ -591,6 +710,7 @@ select:focus-visible {
   color: #8b96a3;
 
   font-size: 8px;
+
   font-weight: 800;
 
   letter-spacing: 0.12em;
@@ -613,12 +733,15 @@ select:focus-visible {
 
 .primary-button {
   width: 100%;
+
   min-height: 54px;
 
   margin-top: 28px;
 
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
 
   padding: 0 19px 0 22px;
@@ -635,6 +758,7 @@ select:focus-visible {
     );
 
   font-size: 12px;
+
   font-weight: 800;
 
   cursor: pointer;
@@ -650,19 +774,23 @@ select:focus-visible {
 
 .primary-button:hover:not(:disabled) {
   transform: translateY(-2px);
+
   box-shadow:
     0 16px 32px rgba(16, 47, 80, 0.22);
 }
 
 .primary-button .arrow {
   font-size: 18px;
+
   font-weight: 400;
 }
 
 .primary-button.disabled,
 .primary-button:disabled {
   opacity: 0.42;
+
   cursor: not-allowed;
+
   box-shadow: none;
 }
 
@@ -670,7 +798,9 @@ select:focus-visible {
   margin-top: 13px;
 
   display: flex;
+
   justify-content: center;
+
   gap: 7px;
 
   color: #8994a1;
@@ -687,6 +817,7 @@ select:focus-visible {
   position: relative;
 
   display: flex;
+
   align-items: flex-start;
 
   gap: 20px;
@@ -698,41 +829,19 @@ select:focus-visible {
   flex: 1;
 }
 
-.back-button {
-  flex: 0 0 auto;
-
-  margin-top: 5px;
-
-  padding: 8px 0;
-
-  background: transparent;
-
-  color: var(--muted);
-
-  font-size: 11px;
-  font-weight: 700;
-
-  cursor: pointer;
-
-  transition: color 0.2s ease;
-}
-
-.back-button:hover {
-  color: var(--navy);
-}
-
 .step-heading p {
   margin-top: 12px;
 
   color: var(--muted);
 
   font-size: 13px;
+
   line-height: 1.7;
 }
 
 
 /* ======================================================
-   APPOINTMENT INFO
+   APPOINTMENT
 ====================================================== */
 
 .appointment-info {
@@ -752,43 +861,25 @@ select:focus-visible {
     );
 }
 
-.appointment-title {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-
+.appointment-info strong {
   color: var(--navy);
 
   font-size: 13px;
-}
-
-.appointment-title span {
-  width: 28px;
-  height: 28px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 8px;
-
-  color: #fff;
-
-  background: var(--navy);
-
-  font-size: 11px;
 }
 
 .appointment-credentials {
   margin-top: 10px;
 
   display: flex;
+
   flex-wrap: wrap;
+
   gap: 7px;
 
   color: var(--muted);
 
   font-size: 10px;
+
   font-weight: 600;
 }
 
@@ -800,12 +891,15 @@ select:focus-visible {
   margin-top: 12px;
 
   display: flex;
+
   align-items: center;
+
   gap: 8px;
 
   color: var(--navy);
 
   font-size: 11px;
+
   font-weight: 800;
 }
 
@@ -815,7 +909,9 @@ select:focus-visible {
 
 .appointment-location {
   display: flex;
+
   align-items: flex-start;
+
   gap: 8px;
 
   margin-top: 12px;
@@ -827,12 +923,12 @@ select:focus-visible {
   color: var(--muted);
 
   font-size: 10px;
+
   line-height: 1.5;
 }
 
-.location-icon {
-  color: var(--orange);
-  font-weight: 800;
+.hidden-icon {
+  display: none !important;
 }
 
 
@@ -842,7 +938,9 @@ select:focus-visible {
 
 .timezone-card {
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
 
   gap: 20px;
@@ -860,7 +958,9 @@ select:focus-visible {
 
 .timezone-title {
   display: flex;
+
   align-items: center;
+
   gap: 12px;
 }
 
@@ -869,6 +969,7 @@ select:focus-visible {
   height: 40px;
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
@@ -881,6 +982,7 @@ select:focus-visible {
 
 .timezone-title > div:last-child {
   display: flex;
+
   flex-direction: column;
 }
 
@@ -888,6 +990,7 @@ select:focus-visible {
   color: #8a95a2;
 
   font-size: 8px;
+
   font-weight: 800;
 
   letter-spacing: 0.13em;
@@ -921,6 +1024,7 @@ select:focus-visible {
   color: var(--navy);
 
   font-size: 11px;
+
   font-weight: 600;
 
   cursor: pointer;
@@ -928,11 +1032,12 @@ select:focus-visible {
 
 
 /* ======================================================
-   CALENDAR + SLOTS
+   CALENDAR
 ====================================================== */
 
 .booking-selection {
   display: grid;
+
   grid-template-columns: 1.08fr 0.92fr;
 
   border: 1px solid var(--border);
@@ -952,7 +1057,9 @@ select:focus-visible {
 
 .calendar-header {
   display: grid;
+
   grid-template-columns: 38px 1fr 38px;
+
   align-items: center;
 
   gap: 10px;
@@ -964,6 +1071,7 @@ select:focus-visible {
   color: var(--navy);
 
   font-size: 15px;
+
   font-weight: 800;
 }
 
@@ -982,7 +1090,9 @@ select:focus-visible {
   height: 34px;
 
   display: flex;
+
   align-items: center;
+
   justify-content: center;
 
   border: 1px solid var(--border);
@@ -994,29 +1104,33 @@ select:focus-visible {
   background: #fff;
 
   font-size: 22px;
+
   line-height: 1;
 
   cursor: pointer;
-
-  transition: all 0.2s ease;
 }
 
 .month-button:hover:not(:disabled) {
   border-color: var(--navy);
+
   background: #f5f7f9;
 }
 
 .month-button:disabled {
   color: #c4cbd3;
+
   cursor: not-allowed;
+
   background: #fafbfc;
 }
 
 .weekdays {
   display: grid;
+
   grid-template-columns: repeat(7, 1fr);
 
   margin-top: 23px;
+
   margin-bottom: 10px;
 }
 
@@ -1026,6 +1140,7 @@ select:focus-visible {
   color: #9aa4b0;
 
   font-size: 8px;
+
   font-weight: 800;
 
   letter-spacing: 0.08em;
@@ -1033,6 +1148,7 @@ select:focus-visible {
 
 .calendar-days {
   display: grid;
+
   grid-template-columns: repeat(7, 1fr);
 
   gap: 6px;
@@ -1052,23 +1168,16 @@ select:focus-visible {
   color: var(--navy);
 
   font-size: 11px;
+
   font-weight: 700;
 
   cursor: pointer;
-
-  transition:
-    background 0.18s ease,
-    color 0.18s ease,
-    border-color 0.18s ease;
 }
 
 .calendar-day:hover:not(:disabled) {
   border-color: rgba(242, 140, 40, 0.45);
-  background: rgba(242, 140, 40, 0.08);
-}
 
-.calendar-day.available {
-  color: var(--navy);
+  background: rgba(242, 140, 40, 0.08);
 }
 
 .calendar-day.selected {
@@ -1078,7 +1187,8 @@ select:focus-visible {
 
   border-color: var(--navy);
 
-  box-shadow: 0 6px 14px rgba(16, 47, 80, 0.18);
+  box-shadow:
+    0 6px 14px rgba(16, 47, 80, 0.18);
 }
 
 .calendar-day.past,
@@ -1092,13 +1202,17 @@ select:focus-visible {
 
 .calendar-day.other-month {
   color: #d0d6dd;
+
   cursor: default;
+
   background: transparent;
 }
 
 .calendar-legend {
   display: flex;
+
   align-items: center;
+
   gap: 18px;
 
   margin-top: 20px;
@@ -1110,7 +1224,9 @@ select:focus-visible {
 
 .calendar-legend span {
   display: flex;
+
   align-items: center;
+
   gap: 6px;
 }
 
@@ -1129,7 +1245,6 @@ select:focus-visible {
 
 .legend.unavailable {
   background: #cbd2da;
-}
 
 
 /* ======================================================
@@ -1149,7 +1264,9 @@ select:focus-visible {
 
 .slots-header {
   display: flex;
+
   align-items: flex-start;
+
   justify-content: space-between;
 
   gap: 10px;
@@ -1161,11 +1278,13 @@ select:focus-visible {
   color: var(--navy);
 
   font-size: 14px;
+
   line-height: 1.4;
 }
 
 .timezone-mini {
   display: inline-flex;
+
   align-items: center;
 
   padding: 6px 8px;
@@ -1177,6 +1296,7 @@ select:focus-visible {
   color: #75818e;
 
   font-size: 8px;
+
   font-weight: 800;
 
   letter-spacing: 0.06em;
@@ -1184,6 +1304,7 @@ select:focus-visible {
 
 .time-slots {
   display: grid;
+
   grid-template-columns: repeat(2, 1fr);
 
   gap: 8px;
@@ -1191,6 +1312,7 @@ select:focus-visible {
   margin-top: 18px;
 
   max-height: 330px;
+
   overflow-y: auto;
 
   padding-right: 3px;
@@ -1202,6 +1324,7 @@ select:focus-visible {
 
 .time-slots::-webkit-scrollbar-thumb {
   background: #d6dde5;
+
   border-radius: 10px;
 }
 
@@ -1217,20 +1340,13 @@ select:focus-visible {
   color: var(--navy);
 
   font-size: 11px;
+
   font-weight: 700;
 
   cursor: pointer;
-
-  transition:
-    border-color 0.18s ease,
-    background 0.18s ease,
-    color 0.18s ease,
-    transform 0.18s ease;
 }
 
 .time-slot:hover {
-  transform: translateY(-1px);
-
   border-color: var(--orange);
 
   background: rgba(242, 140, 40, 0.06);
@@ -1243,15 +1359,19 @@ select:focus-visible {
 
   border-color: var(--navy);
 
-  box-shadow: 0 7px 16px rgba(16, 47, 80, 0.16);
+  box-shadow:
+    0 7px 16px rgba(16, 47, 80, 0.16);
 }
 
 .empty-slots {
   min-height: 220px;
 
   display: flex;
+
   flex-direction: column;
+
   align-items: center;
+
   justify-content: center;
 
   text-align: center;
@@ -1266,7 +1386,9 @@ select:focus-visible {
   height: 44px;
 
   display: flex;
+
   align-items: center;
+
   justify-content: center;
 
   margin-bottom: 11px;
@@ -1282,6 +1404,7 @@ select:focus-visible {
   max-width: 210px;
 
   font-size: 10px;
+
   line-height: 1.7;
 }
 
@@ -1292,6 +1415,7 @@ select:focus-visible {
 
 .details-layout {
   display: grid;
+
   grid-template-columns: minmax(0, 1fr) 310px;
 
   gap: 28px;
@@ -1301,18 +1425,23 @@ select:focus-visible {
 
 .details-form {
   display: flex;
+
   flex-direction: column;
+
   gap: 16px;
 }
 
 .form-row {
   display: grid;
+
   grid-template-columns: repeat(2, 1fr);
+
   gap: 14px;
 }
 
 .form-group {
   display: flex;
+
   flex-direction: column;
 }
 
@@ -1322,6 +1451,7 @@ select:focus-visible {
   color: var(--navy);
 
   font-size: 10px;
+
   font-weight: 800;
 }
 
@@ -1339,21 +1469,20 @@ select:focus-visible {
   color: var(--text);
 
   font-size: 11px;
-
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
 }
 
 .form-group input,
 .form-group select {
   height: 45px;
+
   padding: 0 13px;
 }
 
 .form-group textarea {
   padding: 12px 13px;
+
   resize: vertical;
+
   min-height: 115px;
 }
 
@@ -1375,6 +1504,7 @@ select:focus-visible {
 
 .checkbox-row {
   display: flex;
+
   align-items: flex-start;
 
   gap: 9px;
@@ -1384,6 +1514,7 @@ select:focus-visible {
   color: var(--muted);
 
   font-size: 9px;
+
   line-height: 1.6;
 
   cursor: pointer;
@@ -1407,6 +1538,7 @@ select:focus-visible {
 
 .booking-summary {
   position: sticky;
+
   top: 20px;
 
   padding: 22px;
@@ -1429,6 +1561,7 @@ select:focus-visible {
   color: #7e8996;
 
   font-size: 9px;
+
   font-weight: 800;
 
   letter-spacing: 0.13em;
@@ -1436,11 +1569,13 @@ select:focus-visible {
 
 .summary-consultation {
   display: flex;
+
   align-items: center;
 
   gap: 11px;
 
   margin-top: 17px;
+
   margin-bottom: 20px;
 }
 
@@ -1449,7 +1584,9 @@ select:focus-visible {
   height: 37px;
 
   display: flex;
+
   align-items: center;
+
   justify-content: center;
 
   flex: 0 0 auto;
@@ -1483,7 +1620,9 @@ select:focus-visible {
 
 .summary-row {
   display: flex;
+
   justify-content: space-between;
+
   align-items: flex-start;
 
   gap: 15px;
@@ -1511,6 +1650,7 @@ select:focus-visible {
 
 .summary-divider {
   height: 1px;
+
   margin: 17px 0;
 
   background: #e6ebef;
@@ -1518,7 +1658,9 @@ select:focus-visible {
 
 .summary-total {
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
 }
 
@@ -1526,6 +1668,7 @@ select:focus-visible {
   color: var(--muted);
 
   font-size: 10px;
+
   font-weight: 700;
 }
 
@@ -1533,6 +1676,7 @@ select:focus-visible {
   color: var(--navy);
 
   font-size: 19px;
+
   font-weight: 800;
 }
 
@@ -1543,6 +1687,7 @@ select:focus-visible {
 
 .review-layout {
   display: grid;
+
   grid-template-columns: minmax(0, 1fr) 285px;
 
   gap: 22px;
@@ -1565,6 +1710,7 @@ select:focus-visible {
 
 .review-header {
   display: flex;
+
   align-items: center;
 
   gap: 13px;
@@ -1579,7 +1725,9 @@ select:focus-visible {
   height: 42px;
 
   display: flex;
+
   align-items: center;
+
   justify-content: center;
 
   border-radius: 11px;
@@ -1595,6 +1743,7 @@ select:focus-visible {
   color: #8994a1;
 
   font-size: 8px;
+
   font-weight: 800;
 
   letter-spacing: 0.12em;
@@ -1610,6 +1759,7 @@ select:focus-visible {
 
 .review-details {
   display: grid;
+
   grid-template-columns: repeat(2, 1fr);
 
   gap: 0 22px;
@@ -1617,6 +1767,7 @@ select:focus-visible {
 
 .review-item {
   display: flex;
+
   flex-direction: column;
 
   gap: 5px;
@@ -1636,6 +1787,7 @@ select:focus-visible {
   color: var(--navy);
 
   font-size: 10px;
+
   line-height: 1.5;
 }
 
@@ -1650,6 +1802,7 @@ select:focus-visible {
     );
 
   border-color: var(--navy);
+
   color: #fff;
 }
 
@@ -1657,6 +1810,7 @@ select:focus-visible {
   color: rgba(255,255,255,0.60);
 
   font-size: 8px;
+
   font-weight: 800;
 
   letter-spacing: 0.13em;
@@ -1668,6 +1822,7 @@ select:focus-visible {
   color: #fff;
 
   font-size: 34px;
+
   font-weight: 800;
 
   letter-spacing: -0.04em;
@@ -1689,6 +1844,7 @@ select:focus-visible {
 
 .price-line {
   display: flex;
+
   justify-content: space-between;
 
   gap: 15px;
@@ -1706,6 +1862,7 @@ select:focus-visible {
 
 .price-line.total {
   margin-top: 18px;
+
   padding-top: 15px;
 
   border-top: 1px solid rgba(255,255,255,0.13);
@@ -1726,6 +1883,7 @@ select:focus-visible {
 
 .payment-layout {
   display: grid;
+
   grid-template-columns: minmax(0, 1fr) 285px;
 
   gap: 22px;
@@ -1745,6 +1903,7 @@ select:focus-visible {
 
 .payment-security {
   display: flex;
+
   align-items: center;
 
   gap: 12px;
@@ -1759,7 +1918,9 @@ select:focus-visible {
   height: 40px;
 
   display: flex;
+
   align-items: center;
+
   justify-content: center;
 
   border-radius: 11px;
@@ -1795,6 +1956,7 @@ select:focus-visible {
   color: #8994a1;
 
   font-size: 8px;
+
   font-weight: 800;
 
   letter-spacing: 0.12em;
@@ -1821,7 +1983,8 @@ select:focus-visible {
       #1b456d 100%
     );
 
-  box-shadow: 0 16px 30px rgba(16, 47, 80, 0.18);
+  box-shadow:
+    0 16px 30px rgba(16, 47, 80, 0.18);
 }
 
 .fake-card::after {
@@ -1843,14 +2006,17 @@ select:focus-visible {
 .fake-card-top,
 .fake-card-bottom {
   position: relative;
+
   z-index: 2;
 
   display: flex;
+
   justify-content: space-between;
 
   color: rgba(255,255,255,0.72);
 
   font-size: 8px;
+
   font-weight: 800;
 
   letter-spacing: 0.12em;
@@ -1858,6 +2024,7 @@ select:focus-visible {
 
 .fake-card-number {
   position: relative;
+
   z-index: 2;
 
   margin-top: 37px;
@@ -1865,6 +2032,7 @@ select:focus-visible {
   color: #fff;
 
   font-size: 18px;
+
   font-weight: 600;
 
   letter-spacing: 0.15em;
@@ -1886,6 +2054,7 @@ select:focus-visible {
   color: #8a95a1;
 
   font-size: 9px;
+
   line-height: 1.6;
 }
 
@@ -1926,15 +2095,19 @@ select:focus-visible {
   color: rgba(255,255,255,0.62);
 
   font-size: 9px;
+
   line-height: 1.5;
 }
 
 .final-total {
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
 
   margin-top: 25px;
+
   padding-top: 17px;
 
   border-top: 1px solid rgba(255,255,255,0.14);
@@ -1963,6 +2136,7 @@ select:focus-visible {
   text-align: center;
 
   padding-top: 70px;
+
   padding-bottom: 70px;
 }
 
@@ -1973,7 +2147,9 @@ select:focus-visible {
   margin: 0 auto 22px;
 
   display: flex;
+
   align-items: center;
+
   justify-content: center;
 
   border-radius: 50%;
@@ -1983,6 +2159,7 @@ select:focus-visible {
   background: var(--green);
 
   font-size: 25px;
+
   font-weight: 900;
 
   box-shadow:
@@ -2005,6 +2182,7 @@ select:focus-visible {
   color: var(--muted);
 
   font-size: 12px;
+
   line-height: 1.8;
 }
 
@@ -2014,6 +2192,7 @@ select:focus-visible {
   margin: 32px auto 25px;
 
   display: grid;
+
   grid-template-columns: repeat(4, 1fr);
 
   border: 1px solid var(--border);
@@ -2043,6 +2222,7 @@ select:focus-visible {
   color: #8994a1;
 
   font-size: 8px;
+
   font-weight: 800;
 
   letter-spacing: 0.12em;
@@ -2074,35 +2254,272 @@ select:focus-visible {
   background: #fff;
 
   font-size: 10px;
+
   font-weight: 800;
 
   cursor: pointer;
-
-  transition: all 0.2s ease;
-}
-
-.secondary-button:hover {
-  border-color: var(--navy);
-  background: #f7f9fb;
 }
 
 
 /* ======================================================
-   FOOTER
+   BDV FOOTER
 ====================================================== */
 
 .booking-footer {
-  width: min(1100px, calc(100% - 40px));
+  width: 100% !important;
 
-  margin: 0 auto 35px;
+  margin: 0 !important;
+
+  padding: 0 !important;
+
+  display: block !important;
+
+  color: #ffffff !important;
+
+  background: #102f50 !important;
+}
+
+.footer-main {
+  width: 100%;
+
+  padding: 54px 0 48px;
+
+  background: #102f50;
+}
+
+.footer-inner {
+  width: min(1180px, calc(100% - 48px));
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    1.55fr
+    0.85fr
+    1fr
+    1fr;
+
+  gap: 58px;
+
+  align-items: start;
+}
+
+.footer-brand {
+  min-width: 0;
+}
+
+.footer-logo {
+  display: inline-flex;
+
+  align-items: center;
+
+  text-decoration: none !important;
+}
+
+.footer-logo img {
+  display: block;
+
+  width: 175px;
+
+  max-width: 100%;
+
+  height: auto;
+}
+
+.footer-brand p {
+  max-width: 315px;
+
+  margin: 25px 0 20px;
+
+  color: rgba(255,255,255,.82) !important;
+
+  font-size: 12px;
+
+  line-height: 1.8;
+}
+
+.footer-socials {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  margin-top: 16px;
+}
+
+.footer-socials a {
+  width: 31px;
+  height: 31px;
+
+  display: grid;
+
+  place-items: center;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  border: 1px solid rgba(255,255,255,.28) !important;
+
+  border-radius: 50% !important;
+
+  background: transparent !important;
+
+  color: #ffffff !important;
+
+  text-decoration: none !important;
+}
+
+.footer-socials a:hover {
+  background: transparent !important;
+
+  color: #ffffff !important;
+}
+
+.footer-socials svg {
+  width: 15px;
+  height: 15px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.8;
+}
+
+.footer-socials a:nth-child(2) svg {
+  fill: currentColor;
+
+  stroke: none;
+}
+
+.footer-column {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+}
+
+.footer-column h3 {
+  margin: 0 0 21px !important;
+
+  color: #ffffff !important;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+.footer-column a {
+  margin: 0 0 12px !important;
+
+  color: rgba(255,255,255,.82) !important;
+
+  text-decoration: none !important;
+
+  font-size: 11px;
+
+  line-height: 1.4;
+
+  background: transparent !important;
+}
+
+.footer-column a:hover {
+  color: rgba(255,255,255,.82) !important;
+
+  text-decoration: none !important;
+
+  background: transparent !important;
+}
+
+.footer-column .test-booking-link {
+  color: #f0a23a !important;
+
+  font-weight: 700;
+}
+
+.footer-contact .footer-label {
+  margin: 0 0 7px !important;
+
+  color: #ffffff !important;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+.footer-contact p {
+  margin: 0 0 19px !important;
+
+  color: rgba(255,255,255,.82) !important;
+
+  font-size: 11px;
+
+  line-height: 1.65;
+}
+
+.footer-contact a {
+  margin-bottom: 19px !important;
+}
+
+.footer-bottom {
+  width: 100%;
+
+  border-top: 1px solid rgba(255,255,255,.13);
+
+  background: #102f50;
+}
+
+.footer-bottom-inner {
+  width: min(1180px, calc(100% - 48px));
+
+  min-height: 62px;
+
+  margin: 0 auto;
 
   display: flex;
-  justify-content: space-between;
-  gap: 20px;
 
-  color: #8b96a3;
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 25px;
+}
+
+.footer-bottom-inner > span {
+  color: rgba(255,255,255,.52);
 
   font-size: 9px;
+}
+
+.footer-legal {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  flex-wrap: wrap;
+
+  gap: 17px;
+}
+
+.footer-legal a {
+  color: rgba(255,255,255,.58) !important;
+
+  text-decoration: none !important;
+
+  font-size: 9px;
+
+  white-space: nowrap;
+}
+
+.footer-legal a:hover {
+  color: rgba(255,255,255,.58) !important;
 }
 
 
@@ -2110,11 +2527,23 @@ select:focus-visible {
    RESPONSIVE
 ====================================================== */
 
-@media (max-width: 850px) {
+@media (max-width: 1050px) {
 
-  .booking-header {
-    width: min(100% - 28px, 1100px);
+  .site-header-inner {
+    width: min(100% - 36px, 980px);
   }
+
+  .site-nav {
+    gap: 16px;
+  }
+
+  .site-nav a {
+    font-size: 11px;
+  }
+}
+
+
+@media (max-width: 850px) {
 
   .booking-container {
     width: calc(100% - 28px);
@@ -2132,14 +2561,6 @@ select:focus-visible {
     display: none;
   }
 
-  .progress-step {
-    flex: 0 0 auto;
-  }
-
-  .progress-line {
-    min-width: 20px;
-  }
-
   .consultation-grid {
     grid-template-columns: 1fr;
   }
@@ -2150,6 +2571,7 @@ select:focus-visible {
 
   .calendar-panel {
     border-right: 0;
+
     border-bottom: 1px solid var(--border);
   }
 
@@ -2163,38 +2585,94 @@ select:focus-visible {
     position: static;
   }
 
-  .price-card,
-  .final-summary {
-    width: 100%;
-  }
-
   .confirmation-card {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .confirmation-card > div:nth-child(2) {
-    border-right: 0;
-  }
-
-  .confirmation-card > div:nth-child(-n+2) {
-    border-bottom: 1px solid var(--border);
-  }
-
-  .confirmation-card > div:nth-child(3) {
-    border-right: 1px solid var(--border);
-  }
-
   .timezone-card {
     align-items: flex-start;
+
     flex-direction: column;
   }
 
   .timezone-select-wrapper {
     width: 100%;
   }
+}
 
-  .booking-footer {
+
+@media (max-width: 820px) {
+
+  .booking-header {
+    height: auto !important;
+
+    min-height: 74px !important;
+  }
+
+  .site-header-inner {
+    width: calc(100% - 32px);
+
+    min-height: 74px;
+
+    height: auto;
+
+    padding: 12px 0;
+
     flex-direction: column;
+
+    align-items: center;
+  }
+
+  .site-logo img {
+    width: 155px;
+  }
+
+  .site-nav {
+    width: 100%;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px 15px;
+  }
+
+  .site-nav a {
+    height: 34px;
+
+    font-size: 10px;
+  }
+
+  .site-nav .book-nav-btn {
+    height: 36px;
+  }
+
+  .footer-main {
+    padding: 42px 0 36px;
+  }
+
+  .footer-inner {
+    width: calc(100% - 36px);
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 38px 30px;
+  }
+
+  .footer-bottom-inner {
+    width: calc(100% - 36px);
+
+    min-height: auto;
+
+    padding: 18px 0;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .footer-legal {
+    justify-content: flex-start;
   }
 }
 
@@ -2202,25 +2680,19 @@ select:focus-visible {
 @media (max-width: 620px) {
 
   .booking-header {
-    margin-top: 18px;
+    margin: 0 !important;
   }
 
-  .brand img {
-    width: 44px;
-    height: 44px;
+  .site-header-inner {
+    align-items: flex-start;
   }
 
-  .brand-text span {
-    font-size: 12px;
+  .site-nav {
+    justify-content: flex-start;
   }
 
-  .brand-text small {
-    font-size: 6px;
-  }
-
-  .secure-badge {
-    padding: 7px 10px;
-    font-size: 9px;
+  .site-nav .book-nav-btn {
+    padding: 0 13px !important;
   }
 
   .booking-container {
@@ -2246,6 +2718,7 @@ select:focus-visible {
 
   .consultation-card {
     min-height: auto;
+
     padding: 21px;
   }
 
@@ -2263,24 +2736,13 @@ select:focus-visible {
     text-align: left;
   }
 
-  .step-heading {
-    gap: 10px;
-  }
-
-  .step-heading-content {
-    min-width: 0;
-  }
-
   .appointment-info {
     padding: 15px;
   }
 
-  .appointment-title {
-    align-items: flex-start;
-  }
-
   .appointment-credentials {
     flex-direction: column;
+
     gap: 4px;
   }
 
@@ -2299,11 +2761,8 @@ select:focus-visible {
 
   .calendar-day {
     font-size: 10px;
-    border-radius: 7px;
-  }
 
-  .calendar-header {
-    grid-template-columns: 34px 1fr 34px;
+    border-radius: 7px;
   }
 
   .weekdays span {
@@ -2322,16 +2781,13 @@ select:focus-visible {
     grid-template-columns: 1fr;
   }
 
-  .review-item {
-    padding: 12px 0;
-  }
-
   .confirmation-card {
     grid-template-columns: 1fr;
   }
 
   .confirmation-card > div {
     border-right: 0 !important;
+
     border-bottom: 1px solid var(--border);
   }
 
@@ -2347,11 +2803,23 @@ select:focus-visible {
     font-size: 32px;
   }
 
-  .booking-footer {
+  .footer-inner {
     width: calc(100% - 28px);
 
-    font-size: 8px;
+    grid-template-columns: 1fr;
 
-    text-align: center;
+    gap: 30px;
+  }
+
+  .footer-brand p {
+    max-width: 100%;
+  }
+
+  .footer-bottom-inner {
+    width: calc(100% - 28px);
+  }
+
+  .footer-legal {
+    gap: 12px;
   }
 }
