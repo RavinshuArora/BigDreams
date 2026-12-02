@@ -1,13 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Book a Consultation | Big Dream Education & Visa Services</title>
 
+  <meta
+    name="description"
+    content="Book a consultation with Big Dream Education & Visa Services and speak with a Registered Migration Agent."
+  />
+
   <link rel="stylesheet" href="booking.css" />
 
+  <!-- Main website font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -15,831 +22,1151 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
+
+  <style>
+    /* =========================================================
+       WEBSITE HEADER
+    ========================================================= */
+
+    .site-header {
+      width: 100%;
+      background: #ffffff;
+      border-bottom: 1px solid #e9edf2;
+      position: relative;
+      z-index: 1000;
+    }
+
+    .site-header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      min-height: 82px;
+      padding: 0 28px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .site-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .site-logo img {
+      width: 190px;
+      height: auto;
+      display: block;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .site-nav a {
+      color: #142d4e;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .site-nav a:hover {
+      color: #f28c28;
+    }
+
+    .site-nav a.active {
+      color: #f28c28;
+    }
+
+    .site-nav .consultation-link {
+      background: #142d4e;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 5px;
+    }
+
+    .site-nav .consultation-link:hover {
+      background: #f28c28;
+      color: #ffffff;
+    }
+
+    .site-nav .language-link {
+      color: #f28c28;
+      font-weight: 700;
+    }
+
+
+    /* =========================================================
+       MOBILE HEADER
+    ========================================================= */
+
+    .mobile-menu-button {
+      display: none;
+      border: 0;
+      background: transparent;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .mobile-menu-button span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #142d4e;
+      margin: 5px 0;
+    }
+
+    @media (max-width: 1000px) {
+
+      .site-nav {
+        gap: 15px;
+      }
+
+      .site-nav a {
+        font-size: 12px;
+      }
+
+      .site-logo img {
+        width: 170px;
+      }
+    }
+
+    @media (max-width: 820px) {
+
+      .site-header-inner {
+        min-height: 72px;
+        padding: 0 20px;
+      }
+
+      .mobile-menu-button {
+        display: block;
+      }
+
+      .site-nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+
+        background: #ffffff;
+        border-top: 1px solid #e9edf2;
+        border-bottom: 1px solid #e9edf2;
+
+        padding: 18px 20px;
+
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .site-nav.mobile-open {
+        display: flex;
+      }
+
+      .site-nav a {
+        font-size: 14px;
+      }
+
+      .site-logo img {
+        width: 160px;
+      }
+    }
+
+
+    /* =========================================================
+       WEBSITE FOOTER
+    ========================================================= */
+
+    .site-footer {
+      background: #142d4e;
+      color: #ffffff;
+      margin-top: 60px;
+    }
+
+    .site-footer-main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 60px 28px 45px;
+
+      display: grid;
+      grid-template-columns:
+        minmax(260px, 1.5fr)
+        minmax(150px, 0.8fr)
+        minmax(200px, 1fr)
+        minmax(220px, 1fr);
+
+      gap: 45px;
+    }
+
+    .footer-brand img {
+      width: 190px;
+      height: auto;
+      margin-bottom: 22px;
+      filter: brightness(0) invert(1);
+    }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.78);
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 330px;
+      margin: 0;
+    }
+
+    .footer-column h3 {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 20px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: rgba(255,255,255,0.76);
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 7px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-column a:hover {
+      color: #f28c28;
+    }
+
+    .footer-column .test-booking-link {
+      color: #f28c28;
+      font-weight: 700;
+    }
+
+    .footer-contact-item {
+      margin-bottom: 16px;
+    }
+
+    .footer-contact-label {
+      display: block;
+      color: #f28c28;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .footer-contact-item a,
+    .footer-contact-item span {
+      color: rgba(255,255,255,0.78);
+      font-size: 13px;
+      text-decoration: none;
+      line-height: 1.7;
+    }
+
+    .footer-contact-item a:hover {
+      color: #f28c28;
+    }
+
+    .site-footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.13);
+    }
+
+    .site-footer-bottom-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 28px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .copyright {
+      color: rgba(255,255,255,0.58);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .footer-legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-legal a {
+      color: rgba(255,255,255,0.58);
+      text-decoration: none;
+      font-size: 11px;
+    }
+
+    .footer-legal a:hover {
+      color: #f28c28;
+    }
+
+    @media (max-width: 900px) {
+
+      .site-footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .site-footer-main {
+        grid-template-columns: 1fr;
+        padding: 45px 22px 35px;
+        gap: 30px;
+      }
+
+      .site-footer-bottom-inner {
+        padding: 18px 22px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-legal {
+        gap: 12px;
+      }
+    }
+  </style>
 </head>
+
 
 <body>
 
-<div class="booking-page">
 
-  <!-- ==================================================
-       HEADER
-  ================================================== -->
+<!-- =========================================================
+     ACTUAL BIG DREAM WEBSITE HEADER
+========================================================= -->
 
-  <header class="booking-header">
+<header class="site-header">
 
-    <div class="brand">
+  <div class="site-header-inner">
 
+    <a href="/" class="site-logo">
       <img
         src="../assets/bdFinalLogo.svg"
         alt="Big Dream Education & Visa Services"
       />
+    </a>
 
-      <div class="brand-text">
-        <span>BIG DREAM</span>
-        <small>EDUCATION & VISA SERVICES</small>
-      </div>
 
+    <button
+      class="mobile-menu-button"
+      id="mobileMenuButton"
+      type="button"
+      aria-label="Open navigation menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+
+    <nav class="site-nav" id="siteNav">
+
+      <a href="/">Home</a>
+
+      <a href="/about/">About</a>
+
+      <a href="/services/">Services</a>
+
+      <a href="/professional-standards/">
+        Our Professional Standards
+      </a>
+
+      <a href="/blog/">
+        Blog
+      </a>
+
+      <a href="/contact/">
+        Contact
+      </a>
+
+      <a
+        href="/language/"
+        class="language-link"
+      >
+        LANGUAGECERT
+      </a>
+
+      <a
+        href="/book-a-consultation/"
+        class="consultation-link"
+      >
+        Book a Consultation
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+
+<div class="booking-page">
+
+
+<!-- ==================================================
+     BOOKING PROGRESS
+================================================== -->
+
+<div class="progress-wrapper">
+
+  <div class="progress-step active" data-step="1">
+    <div class="step-circle">1</div>
+    <span>Consultation</span>
+  </div>
+
+  <div class="progress-line"></div>
+
+  <div class="progress-step" data-step="2">
+    <div class="step-circle">2</div>
+    <span>Date & Time</span>
+  </div>
+
+  <div class="progress-line"></div>
+
+  <div class="progress-step" data-step="3">
+    <div class="step-circle">3</div>
+    <span>Your Details</span>
+  </div>
+
+  <div class="progress-line"></div>
+
+  <div class="progress-step" data-step="4">
+    <div class="step-circle">4</div>
+    <span>Review</span>
+  </div>
+
+  <div class="progress-line"></div>
+
+  <div class="progress-step" data-step="5">
+    <div class="step-circle">5</div>
+    <span>Payment</span>
+  </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     MAIN BOOKING AREA
+================================================== -->
+
+<main class="booking-container">
+
+
+<!-- ==================================================
+     STEP 1
+================================================== -->
+
+<section id="step1" class="booking-step active-step">
+
+  <div class="intro">
+
+    <div class="eyebrow">
+      BOOK A CONSULTATION
     </div>
 
-    <div class="secure-badge">
-      <span class="secure-dot"></span>
-      Secure booking
-    </div>
+    <h1>
+      Welcome to Our Consultation Booking Page
+    </h1>
 
-  </header>
+    <p>
+      We’re glad you’re here! Booking a consultation is simple. Select the
+      service that best suits your needs, choose a convenient date and time,
+      and enter your details to confirm your appointment.
+    </p>
 
+    <h2>
+      What to Expect During Your Consultation
+    </h2>
 
-  <!-- ==================================================
-       PROGRESS
-  ================================================== -->
-
-  <div class="progress-wrapper">
-
-    <div class="progress-step active" data-step="1">
-      <div class="step-circle">1</div>
-      <span>Consultation</span>
-    </div>
-
-    <div class="progress-line"></div>
-
-    <div class="progress-step" data-step="2">
-      <div class="step-circle">2</div>
-      <span>Date & Time</span>
-    </div>
-
-    <div class="progress-line"></div>
-
-    <div class="progress-step" data-step="3">
-      <div class="step-circle">3</div>
-      <span>Your Details</span>
-    </div>
-
-    <div class="progress-line"></div>
-
-    <div class="progress-step" data-step="4">
-      <div class="step-circle">4</div>
-      <span>Review</span>
-    </div>
-
-    <div class="progress-line"></div>
-
-    <div class="progress-step" data-step="5">
-      <div class="step-circle">5</div>
-      <span>Payment</span>
-    </div>
+    <p>
+      Your initial consultation is an opportunity for us to understand your
+      migration goals, discuss your individual circumstances, and explore
+      the visa options and possible pathways available to you.
+    </p>
 
   </div>
 
 
   <!-- ==================================================
-       MAIN
+       CONSULTATION OPTIONS
   ================================================== -->
 
-  <main class="booking-container">
+  <div class="consultation-grid">
 
 
-    <!-- ==================================================
-         STEP 1
-    ================================================== -->
+    <!-- ONLINE -->
 
-    <section id="step1" class="booking-step active-step">
+    <div
+      class="consultation-card selected"
+      data-type="online"
+    >
 
-      <div class="intro">
+      <div class="card-top">
 
-        <div class="eyebrow">
-          BOOK A CONSULTATION
+        <div class="option-icon online-icon">
+
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+
+            <path
+              d="M8 13.5C8 11.0147 10.0147 9 12.5 9H28.5C30.9853 9 33 11.0147 33 13.5V34.5C33 36.9853 30.9853 39 28.5 39H12.5C10.0147 39 8 36.9853 8 34.5V13.5Z"
+              fill="currentColor"
+              opacity="0.95"
+            />
+
+            <path
+              d="M33 19L40.5 14.5C41.1667 14.1 42 14.58 42 15.3573V32.6427C42 33.42 41.1667 33.9 40.5 33.5L33 29V19Z"
+              fill="currentColor"
+              opacity="0.75"
+            />
+
+            <path
+              d="M16 17H25"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+
+            <path
+              d="M16 24H25"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              opacity="0.9"
+            />
+
+            <path
+              d="M16 31H21"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              opacity="0.75"
+            />
+
+          </svg>
+
         </div>
 
-        <h1>
-          Welcome to Our Consultation Booking Page
-        </h1>
+        <div class="selected-check">
+          ✓
+        </div>
 
-        <p>
-          We’re glad you’re here! Booking a consultation is simple. Select the
-          service that best suits your needs, choose a convenient date and time,
-          and enter your details to confirm your appointment.
-        </p>
+      </div>
+
+
+      <div class="card-content">
+
+        <span class="card-label">
+          MOST POPULAR
+        </span>
 
         <h2>
-          What to Expect During Your Consultation
+          Online Consultation
         </h2>
 
         <p>
-          Your initial consultation is an opportunity for us to understand your
-          migration goals, discuss your individual circumstances, and explore
-          the visa options and possible pathways available to you.
+          Meet with Registered Migration Agent, Arshdeep Bawa via Google
+          Meet from wherever you are.
         </p>
 
-      </div>
+        <div class="card-meta">
 
-
-      <!-- ==================================================
-           CONSULTATION OPTIONS
-      ================================================== -->
-
-      <div class="consultation-grid">
-
-
-        <!-- ==================================================
-             ONLINE CONSULTATION
-        ================================================== -->
-
-        <div
-          class="consultation-card selected"
-          data-type="online"
-        >
-
-          <div class="card-top">
-
-            <div class="option-icon online-icon">
-
-              <svg
-                viewBox="0 0 48 48"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-
-                <path
-                  d="M8 13.5C8 11.0147 10.0147 9 12.5 9H28.5C30.9853 9 33 11.0147 33 13.5V34.5C33 36.9853 30.9853 39 28.5 39H12.5C10.0147 39 8 36.9853 8 34.5V13.5Z"
-                  fill="currentColor"
-                  opacity="0.95"
-                />
-
-                <path
-                  d="M33 19L40.5 14.5C41.1667 14.1 42 14.58 42 15.3573V32.6427C42 33.42 41.1667 33.9 40.5 33.5L33 29V19Z"
-                  fill="currentColor"
-                  opacity="0.75"
-                />
-
-                <path
-                  d="M16 17H25"
-                  stroke="white"
-                  stroke-width="2.4"
-                  stroke-linecap="round"
-                />
-
-                <path
-                  d="M16 24H25"
-                  stroke="white"
-                  stroke-width="2.4"
-                  stroke-linecap="round"
-                  opacity="0.9"
-                />
-
-                <path
-                  d="M16 31H21"
-                  stroke="white"
-                  stroke-width="2.4"
-                  stroke-linecap="round"
-                  opacity="0.75"
-                />
-
-              </svg>
-
-            </div>
-
-            <div class="selected-check">
-              ✓
-            </div>
-
-          </div>
-
-
-          <div class="card-content">
-
-            <span class="card-label">
-              MOST POPULAR
-            </span>
-
-            <h2>
-              Online Consultation
-            </h2>
-
-            <p>
-              Meet with Registered Migration Agent, Arshdeep Bawa via Google
-              Meet from wherever you are.
-            </p>
-
-            <div class="card-meta">
-
-              <span>
-                <strong>30 minutes</strong>
-                @
-                <strong>A$101.00</strong>
-              </span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <!-- ==================================================
-             IN-PERSON CONSULTATION
-        ================================================== -->
-
-        <div
-          class="consultation-card"
-          data-type="inperson"
-        >
-
-          <div class="card-top">
-
-            <div class="option-icon person-icon">
-
-              <svg
-                viewBox="0 0 48 48"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-
-                <circle
-                  cx="24"
-                  cy="15"
-                  r="7"
-                  fill="currentColor"
-                />
-
-                <path
-                  d="M10 39C10 31.268 16.268 25 24 25C31.732 25 38 31.268 38 39"
-                  fill="currentColor"
-                />
-
-              </svg>
-
-            </div>
-
-            <div class="selected-check">
-              ✓
-            </div>
-
-          </div>
-
-
-          <div class="card-content">
-
-            <span class="card-label">
-              IN PERSON
-            </span>
-
-            <h2>
-              In-Person Consultation
-            </h2>
-
-            <p>
-              Visit our Big Dream office at 2/3 Lawrence Avenue, West Perth
-              WA 6005 for your consultation.
-            </p>
-
-            <div class="card-meta">
-
-              <span>
-                <strong>30 minutes</strong>
-                @
-                <strong>A$101.00</strong>
-              </span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- ==================================================
-           CONSULTANT
-      ================================================== -->
-
-      <div class="consultant-strip">
-
-        <div class="consultant-avatar">
-
-          <img
-            src="../assets/arshdeep-director.png"
-            alt="Arshdeep Bawa"
-            onerror="this.style.display='none'"
-          />
-
-        </div>
-
-
-        <div class="consultant-info">
-
-          <span class="small-label">
-            YOUR CONSULTANT
+          <span>
+            <strong>30 minutes</strong>
+            @
+            <strong>A$101.00</strong>
           </span>
 
-          <strong>
-            Arshdeep Bawa
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- IN PERSON -->
+
+    <div
+      class="consultation-card"
+      data-type="inperson"
+    >
+
+      <div class="card-top">
+
+        <div class="option-icon person-icon">
+
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+
+            <circle
+              cx="24"
+              cy="15"
+              r="7"
+              fill="currentColor"
+            />
+
+            <path
+              d="M10 39C10 31.268 16.268 25 24 25C31.732 25 38 31.268 38 39"
+              fill="currentColor"
+            />
+
+          </svg>
+
+        </div>
+
+        <div class="selected-check">
+          ✓
+        </div>
+
+      </div>
+
+
+      <div class="card-content">
+
+        <span class="card-label">
+          IN PERSON
+        </span>
+
+        <h2>
+          In-Person Consultation
+        </h2>
+
+        <p>
+          Visit our Big Dream office at 2/3 Lawrence Avenue, West Perth
+          WA 6005 for your consultation.
+        </p>
+
+        <div class="card-meta">
+
+          <span>
+            <strong>30 minutes</strong>
+            @
+            <strong>A$101.00</strong>
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- CONSULTANT -->
+
+  <div class="consultant-strip">
+
+    <div class="consultant-avatar">
+
+      <img
+        src="../assets/arshdeep-director.png"
+        alt="Arshdeep Bawa"
+        onerror="this.style.display='none'"
+      />
+
+    </div>
+
+
+    <div class="consultant-info">
+
+      <span class="small-label">
+        YOUR CONSULTANT
+      </span>
+
+      <strong>
+        Arshdeep Bawa
+      </strong>
+
+      <p>
+        Director | Registered Migration Agent
+        <br>
+        MARN: 2619304 | QEAC No: 11937
+      </p>
+
+    </div>
+
+
+    <div class="fee-box">
+
+      <span>
+        CONSULTATION FEE
+      </span>
+
+      <strong>
+        A$101
+      </strong>
+
+    </div>
+
+  </div>
+
+
+
+  <button
+    id="continueToDate"
+    class="primary-button"
+    type="button"
+  >
+
+    <span>
+      Continue to Date & Time
+    </span>
+
+    <span class="arrow">
+      →
+    </span>
+
+  </button>
+
+
+  <div class="secure-note">
+
+    <span>🔒</span>
+
+    <span>
+      You'll review your booking before payment.
+    </span>
+
+  </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     STEP 2
+================================================== -->
+
+<section id="step2" class="booking-step">
+
+  <div class="step-heading">
+
+    <div class="step-heading-content">
+
+      <div class="eyebrow">
+        DATE & TIME
+      </div>
+
+      <h1>
+        Choose your preferred time
+      </h1>
+
+
+      <div class="appointment-info">
+
+        <div class="appointment-title">
+
+          <div
+            id="appointmentIcon"
+            class="appointment-icon online-appointment-icon"
+            aria-hidden="true"
+          >
+
+            <svg
+              id="appointmentOnlineIcon"
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+
+              <path
+                d="M8 13.5C8 11.0147 10.0147 9 12.5 9H28.5C30.9853 9 33 11.0147 33 13.5V34.5C33 36.9853 30.9853 39 28.5 39H12.5C10.0147 39 8 36.9853 8 34.5V13.5Z"
+                fill="currentColor"
+                opacity="0.95"
+              />
+
+              <path
+                d="M33 19L40.5 14.5C41.1667 14.1 42 14.58 42 15.3573V32.6427C42 33.42 41.1667 33.9 40.5 33.5L33 29V19Z"
+                fill="currentColor"
+                opacity="0.75"
+              />
+
+              <path
+                d="M16 17H25"
+                stroke="white"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+
+              <path
+                d="M16 24H25"
+                stroke="white"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                opacity="0.9"
+              />
+
+              <path
+                d="M16 31H21"
+                stroke="white"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                opacity="0.75"
+              />
+
+            </svg>
+
+
+            <svg
+              id="appointmentPersonIcon"
+              class="hidden-icon"
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+
+              <circle
+                cx="24"
+                cy="15"
+                r="7"
+                fill="currentColor"
+              />
+
+              <path
+                d="M10 39C10 31.268 16.268 25 24 25C31.732 25 38 31.268 38 39"
+                fill="currentColor"
+              />
+
+            </svg>
+
+          </div>
+
+
+          <strong id="appointmentTitle">
+            Online Google Meeting
           </strong>
 
+        </div>
+
+
+        <div class="appointment-credentials">
+
+          <span>
+            Registered Migration Agent, Arshdeep Bawa
+          </span>
+
+          <span class="info-separator">
+            |
+          </span>
+
+          <span>
+            MARN: 2619304
+          </span>
+
+          <span class="info-separator">
+            |
+          </span>
+
+          <span>
+            QEAC No: 11937
+          </span>
+
+        </div>
+
+
+        <div class="appointment-meta">
+
+          <span>
+            30 minutes
+          </span>
+
+          <span class="meta-separator">
+            @
+          </span>
+
+          <span>
+            A$101.00
+          </span>
+
+        </div>
+
+
+        <div
+          id="appointmentLocation"
+          class="appointment-location online-location"
+        >
+
+          <span id="appointmentLocationText">
+            Google Meet link will be provided by email.
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- TIMEZONE -->
+
+  <div class="timezone-card">
+
+    <div class="timezone-title">
+
+      <div class="timezone-icon">
+        🌐
+      </div>
+
+      <div>
+
+        <span>
+          TIME ZONE
+        </span>
+
+        <strong>
+          Times will be shown in your selected timezone
+        </strong>
+
+      </div>
+
+    </div>
+
+
+    <div class="timezone-select-wrapper">
+
+      <select id="timezoneSelect">
+
+        <option value="Australia/Perth">
+          🇦🇺 Perth — AWST (UTC+8)
+        </option>
+
+        <option value="Australia/Sydney">
+          🇦🇺 Sydney — AEDT/AEST
+        </option>
+
+        <option value="Australia/Melbourne">
+          🇦🇺 Melbourne — AEDT/AEST
+        </option>
+
+        <option value="Australia/Adelaide">
+          🇦🇺 Adelaide — ACDT/ACST
+        </option>
+
+        <option value="Australia/Brisbane">
+          🇦🇺 Brisbane — AEST (UTC+10)
+        </option>
+
+        <option value="Australia/Darwin">
+          🇦🇺 Darwin — ACST (UTC+9:30)
+        </option>
+
+        <option value="Asia/Kolkata">
+          🇮🇳 India — IST (UTC+5:30)
+        </option>
+
+        <option value="Asia/Singapore">
+          🇸🇬 Singapore — SGT (UTC+8)
+        </option>
+
+        <option value="Asia/Dubai">
+          🇦🇪 Dubai — GST (UTC+4)
+        </option>
+
+        <option value="Europe/London">
+          🇬🇧 London — GMT/BST
+        </option>
+
+        <option value="Pacific/Auckland">
+          🇳🇿 Auckland — NZDT/NZST
+        </option>
+
+        <option value="America/New_York">
+          🇺🇸 New York — ET
+        </option>
+
+        <option value="America/Los_Angeles">
+          🇺🇸 Los Angeles — PT
+        </option>
+
+      </select>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- CALENDAR + TIME -->
+
+  <div class="booking-selection">
+
+
+    <div class="calendar-panel">
+
+      <div class="calendar-header">
+
+        <button
+          id="prevMonth"
+          type="button"
+          class="month-button"
+          aria-label="Previous month"
+        >
+          ‹
+        </button>
+
+
+        <div class="calendar-month-info">
+
+          <h2 id="calendarMonth">
+            November 2026
+          </h2>
+
+          <span id="calendarTimezone">
+            Perth — AWST (UTC+8)
+          </span>
+
+        </div>
+
+
+        <button
+          id="nextMonth"
+          type="button"
+          class="month-button"
+          aria-label="Next month"
+        >
+          ›
+        </button>
+
+      </div>
+
+
+      <div class="weekdays">
+
+        <span>MON</span>
+        <span>TUE</span>
+        <span>WED</span>
+        <span>THU</span>
+        <span>FRI</span>
+        <span>SAT</span>
+        <span>SUN</span>
+
+      </div>
+
+
+      <div
+        id="calendarDays"
+        class="calendar-days"
+      ></div>
+
+
+      <div class="calendar-legend">
+
+        <span>
+          <i class="legend available"></i>
+          Available
+        </span>
+
+        <span>
+          <i class="legend unavailable"></i>
+          Unavailable
+        </span>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="slots-panel">
+
+      <div class="slots-header">
+
+        <div>
+
+          <span class="small-label">
+            AVAILABLE TIMES
+          </span>
+
+          <h3 id="selectedDateText">
+            Select a date
+          </h3>
+
+        </div>
+
+        <span
+          class="timezone-mini"
+          id="slotTimezone"
+        >
+          AWST
+        </span>
+
+      </div>
+
+
+      <div
+        id="timeSlots"
+        class="time-slots"
+      >
+
+        <div class="empty-slots">
+
+          <div class="empty-icon">
+            🕐
+          </div>
+
           <p>
-            Director | Registered Migration Agent
-            <br>
-            MARN: 2619304 | QEAC No: 11937
+            Select an available date to see appointment times.
           </p>
 
         </div>
 
-
-        <div class="fee-box">
-
-          <span>
-            CONSULTATION FEE
-          </span>
-
-          <strong>
-            A$101
-          </strong>
-
-        </div>
-
       </div>
 
+    </div>
 
-      <!-- CONTINUE -->
+  </div>
 
-      <button
-        id="continueToDate"
-        class="primary-button"
-        type="button"
-      >
 
-        <span>
-          Continue to Date & Time
-        </span>
 
-        <span class="arrow">
-          →
-        </span>
+  <button
+    id="continueToDetails"
+    class="primary-button disabled"
+    type="button"
+    disabled
+  >
 
-      </button>
+    <span>
+      Continue
+    </span>
 
+    <span class="arrow">
+      →
+    </span>
 
-      <div class="secure-note">
+  </button>
 
-        <span>🔒</span>
+</section>
 
-        <span>
-          You'll review your booking before payment.
-        </span>
 
-      </div>
 
-    </section>
-
-
-    <!-- ==================================================
-         STEP 2
-    ================================================== -->
-
-    <section id="step2" class="booking-step">
-
-      <div class="step-heading">
-
-        <div class="step-heading-content">
-
-          <div class="eyebrow">
-            DATE & TIME
-          </div>
-
-          <h1>
-            Choose your preferred time
-          </h1>
-
-
-          <!-- ==================================================
-               DYNAMIC APPOINTMENT INFORMATION
-          ================================================== -->
-
-          <div class="appointment-info">
-
-
-            <!-- ==================================================
-                 MAIN CONSULTATION ICON
-
-                 ONLINE = GOOGLE MEET STYLE ICON
-                 IN PERSON = PERSON ICON
-            ================================================== -->
-
-            <div class="appointment-title">
-
-              <div
-                id="appointmentIcon"
-                class="appointment-icon online-appointment-icon"
-                aria-hidden="true"
-              >
-
-                <!-- ONLINE ICON -->
-
-                <svg
-                  id="appointmentOnlineIcon"
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-
-                  <path
-                    d="M8 13.5C8 11.0147 10.0147 9 12.5 9H28.5C30.9853 9 33 11.0147 33 13.5V34.5C33 36.9853 30.9853 39 28.5 39H12.5C10.0147 39 8 36.9853 8 34.5V13.5Z"
-                    fill="currentColor"
-                    opacity="0.95"
-                  />
-
-                  <path
-                    d="M33 19L40.5 14.5C41.1667 14.1 42 14.58 42 15.3573V32.6427C42 33.42 41.1667 33.9 40.5 33.5L33 29V19Z"
-                    fill="currentColor"
-                    opacity="0.75"
-                  />
-
-                  <path
-                    d="M16 17H25"
-                    stroke="white"
-                    stroke-width="2.4"
-                    stroke-linecap="round"
-                  />
-
-                  <path
-                    d="M16 24H25"
-                    stroke="white"
-                    stroke-width="2.4"
-                    stroke-linecap="round"
-                    opacity="0.9"
-                  />
-
-                  <path
-                    d="M16 31H21"
-                    stroke="white"
-                    stroke-width="2.4"
-                    stroke-linecap="round"
-                    opacity="0.75"
-                  />
-
-                </svg>
-
-
-                <!-- PERSON ICON -->
-
-                <svg
-                  id="appointmentPersonIcon"
-                  class="hidden-icon"
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-
-                  <circle
-                    cx="24"
-                    cy="15"
-                    r="7"
-                    fill="currentColor"
-                  />
-
-                  <path
-                    d="M10 39C10 31.268 16.268 25 24 25C31.732 25 38 31.268 38 39"
-                    fill="currentColor"
-                  />
-
-                </svg>
-
-              </div>
-
-
-              <strong id="appointmentTitle">
-                Online Google Meeting
-              </strong>
-
-            </div>
-
-
-            <!-- CREDENTIALS -->
-
-            <div class="appointment-credentials">
-
-              <span>
-                Registered Migration Agent, Arshdeep Bawa
-              </span>
-
-              <span class="info-separator">
-                |
-              </span>
-
-              <span>
-                MARN: 2619304
-              </span>
-
-              <span class="info-separator">
-                |
-              </span>
-
-              <span>
-                QEAC No: 11937
-              </span>
-
-            </div>
-
-
-            <!-- PRICE / DURATION -->
-
-            <div class="appointment-meta">
-
-              <span>
-                30 minutes
-              </span>
-
-              <span class="meta-separator">
-                @
-              </span>
-
-              <span>
-                A$101.00
-              </span>
-
-            </div>
-
-
-            <!-- ==================================================
-                 LOCATION
-
-                 IMPORTANT:
-                 NO ICON HERE.
-
-                 This only contains the location text.
-                 Therefore the small icon/dot that was appearing
-                 before "Google Meet link..." is removed.
-            ================================================== -->
-
-            <div
-              id="appointmentLocation"
-              class="appointment-location online-location"
-            >
-
-              <span id="appointmentLocationText">
-                Google Meet link will be provided by email.
-              </span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- ==================================================
-           TIMEZONE
-      ================================================== -->
-
-      <div class="timezone-card">
-
-        <div class="timezone-title">
-
-          <div class="timezone-icon">
-            🌐
-          </div>
-
-          <div>
-
-            <span>
-              TIME ZONE
-            </span>
-
-            <strong>
-              Times will be shown in your selected timezone
-            </strong>
-
-          </div>
-
-        </div>
-
-
-        <div class="timezone-select-wrapper">
-
-          <select id="timezoneSelect">
-
-            <option value="Australia/Perth">
-              🇦🇺 Perth — AWST (UTC+8)
-            </option>
-
-            <option value="Australia/Sydney">
-              🇦🇺 Sydney — AEDT/AEST
-            </option>
-
-            <option value="Australia/Melbourne">
-              🇦🇺 Melbourne — AEDT/AEST
-            </option>
-
-            <option value="Australia/Adelaide">
-              🇦🇺 Adelaide — ACDT/ACST
-            </option>
-
-            <option value="Australia/Brisbane">
-              🇦🇺 Brisbane — AEST (UTC+10)
-            </option>
-
-            <option value="Australia/Darwin">
-              🇦🇺 Darwin — ACST (UTC+9:30)
-            </option>
-
-            <option value="Asia/Kolkata">
-              🇮🇳 India — IST (UTC+5:30)
-            </option>
-
-            <option value="Asia/Singapore">
-              🇸🇬 Singapore — SGT (UTC+8)
-            </option>
-
-            <option value="Asia/Dubai">
-              🇦🇪 Dubai — GST (UTC+4)
-            </option>
-
-            <option value="Europe/London">
-              🇬🇧 London — GMT/BST
-            </option>
-
-            <option value="Pacific/Auckland">
-              🇳🇿 Auckland — NZDT/NZST
-            </option>
-
-            <option value="America/New_York">
-              🇺🇸 New York — ET
-            </option>
-
-            <option value="America/Los_Angeles">
-              🇺🇸 Los Angeles — PT
-            </option>
-
-          </select>
-
-        </div>
-
-      </div>
-
-
-      <!-- ==================================================
-           CALENDAR + SLOTS
-      ================================================== -->
-
-      <div class="booking-selection">
-
-
-        <!-- CALENDAR -->
-
-        <div class="calendar-panel">
-
-          <div class="calendar-header">
-
-            <button
-              id="prevMonth"
-              type="button"
-              class="month-button"
-              aria-label="Previous month"
-            >
-              ‹
-            </button>
-
-
-            <div class="calendar-month-info">
-
-              <h2 id="calendarMonth">
-                November 2026
-              </h2>
-
-              <span id="calendarTimezone">
-                Perth — AWST (UTC+8)
-              </span>
-
-            </div>
-
-
-            <button
-              id="nextMonth"
-              type="button"
-              class="month-button"
-              aria-label="Next month"
-            >
-              ›
-            </button>
-
-          </div>
-
-
-          <div class="weekdays">
-
-            <span>MON</span>
-            <span>TUE</span>
-            <span>WED</span>
-            <span>THU</span>
-            <span>FRI</span>
-            <span>SAT</span>
-            <span>SUN</span>
-
-          </div>
-
-
-          <div
-            id="calendarDays"
-            class="calendar-days"
-          ></div>
-
-
-          <div class="calendar-legend">
-
-            <span>
-              <i class="legend available"></i>
-              Available
-            </span>
-
-            <span>
-              <i class="legend unavailable"></i>
-              Unavailable
-            </span>
-
-          </div>
-
-        </div>
-
-
-        <!-- TIME SLOTS -->
-
-        <div class="slots-panel">
-
-          <div class="slots-header">
-
-            <div>
-
-              <span class="small-label">
-                AVAILABLE TIMES
-              </span>
-
-              <h3 id="selectedDateText">
-                Select a date
-              </h3>
-
-            </div>
-
-            <span
-              class="timezone-mini"
-              id="slotTimezone"
-            >
-              AWST
-            </span>
-
-          </div>
-
-
-          <div
-            id="timeSlots"
-            class="time-slots"
-          >
-
-            <div class="empty-slots">
-
-              <div class="empty-icon">
-                🕐
-              </div>
-
-              <p>
-                Select an available date to see appointment times.
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- CONTINUE -->
-
-      <button
-        id="continueToDetails"
-        class="primary-button disabled"
-        type="button"
-        disabled
-      >
-
-        <span>
-          Continue
-        </span>
-
-        <span class="arrow">
-          →
-        </span>
-
-      </button>
-
-    </section>
-
-
-    <!-- ==================================================
+<!-- ==================================================
      STEP 3
 ================================================== -->
 
@@ -869,19 +1196,13 @@
   <div class="details-layout">
 
 
-    <!-- ==================================================
-         CUSTOMER FORM
-    ================================================== -->
-
     <form
       id="customerForm"
       class="details-form"
     >
 
 
-      <!-- ==================================================
-           FIRST + LAST NAME
-      ================================================== -->
+      <!-- FIRST + LAST -->
 
       <div class="form-row">
 
@@ -923,9 +1244,7 @@
       </div>
 
 
-      <!-- ==================================================
-           EMAIL
-      ================================================== -->
+      <!-- EMAIL -->
 
       <div class="form-group">
 
@@ -945,9 +1264,7 @@
       </div>
 
 
-      <!-- ==================================================
-           PHONE
-      ================================================== -->
+      <!-- PHONE -->
 
       <div class="form-group">
 
@@ -967,9 +1284,7 @@
       </div>
 
 
-      <!-- ==================================================
-           VISA / ENQUIRY TYPE
-      ================================================== -->
+      <!-- VISA -->
 
       <div class="form-group">
 
@@ -1027,9 +1342,7 @@
       </div>
 
 
-      <!-- ==================================================
-           ADDRESS LINE 1
-      ================================================== -->
+      <!-- ADDRESS -->
 
       <div class="form-group">
 
@@ -1048,10 +1361,6 @@
       </div>
 
 
-      <!-- ==================================================
-           ADDRESS LINE 2
-      ================================================== -->
-
       <div class="form-group">
 
         <label for="addressLine2">
@@ -1069,9 +1378,7 @@
       </div>
 
 
-      <!-- ==================================================
-           CITY + STATE
-      ================================================== -->
+      <!-- CITY + STATE -->
 
       <div class="form-row">
 
@@ -1113,9 +1420,7 @@
       </div>
 
 
-      <!-- ==================================================
-           COUNTRY + POSTCODE
-      ================================================== -->
+      <!-- COUNTRY + POSTCODE -->
 
       <div class="form-row">
 
@@ -1157,9 +1462,7 @@
       </div>
 
 
-      <!-- ==================================================
-           HOW DID YOU HEAR ABOUT US
-      ================================================== -->
+      <!-- HOW HEARD -->
 
       <div class="form-group">
 
@@ -1214,9 +1517,7 @@
       </div>
 
 
-      <!-- ==================================================
-           MESSAGE
-      ================================================== -->
+      <!-- MESSAGE -->
 
       <div class="form-group">
 
@@ -1234,9 +1535,7 @@
       </div>
 
 
-      <!-- ==================================================
-           CONSENT
-      ================================================== -->
+      <!-- CONSENT -->
 
       <label class="checkbox-row">
 
@@ -1257,9 +1556,8 @@
     </form>
 
 
-    <!-- ==================================================
-         BOOKING SUMMARY
-    ================================================== -->
+
+    <!-- BOOKING SUMMARY -->
 
     <aside class="booking-summary">
 
@@ -1268,13 +1566,6 @@
       </div>
 
 
-      <!-- ==================================================
-           MAIN SUMMARY ICON
-
-           ONLINE = GOOGLE MEET STYLE
-           IN PERSON = PERSON
-      ================================================== -->
-
       <div class="summary-consultation">
 
         <div
@@ -1282,8 +1573,6 @@
           class="summary-icon online-summary-icon"
           aria-hidden="true"
         >
-
-          <!-- ONLINE ICON -->
 
           <svg
             id="summaryOnlineIcon"
@@ -1330,8 +1619,6 @@
           </svg>
 
 
-          <!-- IN PERSON ICON -->
-
           <svg
             id="summaryPersonIcon"
             class="hidden-icon"
@@ -1372,10 +1659,6 @@
       </div>
 
 
-      <!-- ==================================================
-           DATE
-      ================================================== -->
-
       <div class="summary-row">
 
         <span>
@@ -1388,10 +1671,6 @@
 
       </div>
 
-
-      <!-- ==================================================
-           TIME
-      ================================================== -->
 
       <div class="summary-row">
 
@@ -1406,10 +1685,6 @@
       </div>
 
 
-      <!-- ==================================================
-           TIMEZONE
-      ================================================== -->
-
       <div class="summary-row">
 
         <span>
@@ -1422,10 +1697,6 @@
 
       </div>
 
-
-      <!-- ==================================================
-           LOCATION / TYPE
-      ================================================== -->
 
       <div class="summary-row">
 
@@ -1442,10 +1713,6 @@
 
       <div class="summary-divider"></div>
 
-
-      <!-- ==================================================
-           TOTAL
-      ================================================== -->
 
       <div class="summary-total">
 
@@ -1464,9 +1731,6 @@
   </div>
 
 
-  <!-- ==================================================
-       CONTINUE
-  ================================================== -->
 
   <button
     id="continueToReview"
@@ -1487,529 +1751,47 @@
 </section>
 
 
-    <!-- ==================================================
-         STEP 4
-    ================================================== -->
 
-    <section id="step4" class="booking-step">
+<!-- ==================================================
+     STEP 4
+================================================== -->
 
-      <div class="step-heading">
+<section id="step4" class="booking-step">
 
-        <div>
+  <div class="step-heading">
 
-          <div class="eyebrow">
-            REVIEW
-          </div>
-
-          <h1>
-            Review your booking
-          </h1>
-
-          <p>
-            Please check everything before proceeding to payment.
-          </p>
-
-        </div>
-
-      </div>
-
-
-      <div class="review-layout">
-
-
-        <!-- REVIEW CARD -->
-
-        <div class="review-card">
-
-          <div class="review-header">
-
-            <div
-              id="reviewIcon"
-              class="review-icon"
-            >
-              ✓
-            </div>
-
-            <div>
-
-              <span>
-                CONSULTATION
-              </span>
-
-              <h2 id="reviewType">
-                Online Consultation
-              </h2>
-
-            </div>
-
-          </div>
-
-
-          <div class="review-details">
-
-            <div class="review-item">
-
-              <span>
-                Consultant
-              </span>
-
-              <strong>
-                Arshdeep Bawa
-              </strong>
-
-            </div>
-
-
-            <div class="review-item">
-
-              <span>
-                Date
-              </span>
-
-              <strong id="reviewDate">
-                —
-              </strong>
-
-            </div>
-
-
-            <div class="review-item">
-
-              <span>
-                Time
-              </span>
-
-              <strong id="reviewTime">
-                —
-              </strong>
-
-            </div>
-
-
-            <div class="review-item">
-
-              <span>
-                Time zone
-              </span>
-
-              <strong id="reviewTimezone">
-                —
-              </strong>
-
-            </div>
-
-
-            <div class="review-item">
-
-              <span>
-                Location
-              </span>
-
-              <strong id="reviewLocation">
-                Google Meet
-              </strong>
-
-            </div>
-
-
-            <div class="review-item">
-
-              <span>
-                Duration
-              </span>
-
-              <strong>
-                30 minutes
-              </strong>
-
-            </div>
-
-
-            <div class="review-item">
-
-              <span>
-                Customer
-              </span>
-
-              <strong id="reviewCustomer">
-                —
-              </strong>
-
-            </div>
-
-
-            <div class="review-item">
-
-              <span>
-                Email
-              </span>
-
-              <strong id="reviewEmail">
-                —
-              </strong>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <!-- PRICE CARD -->
-
-        <div class="price-card">
-
-          <span>
-            CONSULTATION FEE
-          </span>
-
-          <div class="price">
-            A$101
-          </div>
-
-          <small>
-            Australian Dollars
-          </small>
-
-          <div class="price-divider"></div>
-
-
-          <div class="price-line">
-
-            <span>
-              Consultation
-            </span>
-
-            <strong>
-              A$101.00
-            </strong>
-
-          </div>
-
-
-          <div class="price-line total">
-
-            <span>
-              Total
-            </span>
-
-            <strong>
-              A$101.00
-            </strong>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- CONTINUE -->
-
-      <button
-        id="continueToPayment"
-        class="primary-button"
-        type="button"
-      >
-
-        <span>
-          Continue to Payment
-        </span>
-
-        <span class="arrow">
-          →
-        </span>
-
-      </button>
-
-    </section>
-
-
-    <!-- ==================================================
-         STEP 5
-    ================================================== -->
-
-    <section id="step5" class="booking-step">
-
-      <div class="step-heading">
-
-        <div>
-
-          <div class="eyebrow">
-            PAYMENT
-          </div>
-
-          <h1>
-            Secure your consultation
-          </h1>
-
-          <p>
-            Complete your payment to confirm your appointment.
-          </p>
-
-        </div>
-
-      </div>
-
-
-      <div class="payment-layout">
-
-
-        <!-- PAYMENT CARD -->
-
-        <div class="payment-card">
-
-          <div class="payment-security">
-
-            <div class="lock-icon">
-              🔒
-            </div>
-
-            <div>
-
-              <strong>
-                Secure payment
-              </strong>
-
-              <span>
-                Your payment information is securely processed.
-              </span>
-
-            </div>
-
-          </div>
-
-
-          <div class="demo-payment">
-
-            <div class="demo-label">
-              PAYMENT DETAILS
-            </div>
-
-
-            <div class="fake-card">
-
-              <div class="fake-card-top">
-
-                <span>
-                  BIG DREAM
-                </span>
-
-                <span>
-                  CARD
-                </span>
-
-              </div>
-
-
-              <div class="fake-card-number">
-                •••• •••• •••• 4242
-              </div>
-
-
-              <div class="fake-card-bottom">
-
-                <span>
-                  CARDHOLDER
-                </span>
-
-                <span>
-                  12/30
-                </span>
-
-              </div>
-
-            </div>
-
-
-            <p class="demo-note">
-
-              Payment integration will be connected to Westpac after
-              the booking interface is finalised.
-
-            </p>
-
-          </div>
-
-
-          <button
-            id="payButton"
-            class="primary-button payment-button"
-            type="button"
-          >
-
-            <span>
-              Pay A$101 & Confirm Booking
-            </span>
-
-            <span>
-              →
-            </span>
-
-          </button>
-
-        </div>
-
-
-        <!-- FINAL SUMMARY -->
-
-        <aside class="final-summary">
-
-          <span class="summary-title">
-            BOOKING SUMMARY
-          </span>
-
-
-          <!-- ==================================================
-               FINAL SUMMARY ICON
-          ================================================== -->
-
-          <div
-            id="paymentSummaryIcon"
-            class="final-summary-icon online-summary-icon"
-            aria-hidden="true"
-          >
-
-            <!-- ONLINE -->
-
-            <svg
-              id="paymentOnlineIcon"
-              viewBox="0 0 48 48"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-
-              <path
-                d="M8 13.5C8 11.0147 10.0147 9 12.5 9H28.5C30.9853 9 33 11.0147 33 13.5V34.5C33 36.9853 30.9853 39 28.5 39H12.5C10.0147 39 8 36.9853 8 34.5V13.5Z"
-                fill="currentColor"
-                opacity="0.95"
-              />
-
-              <path
-                d="M33 19L40.5 14.5C41.1667 14.1 42 14.58 42 15.3573V32.6427C42 33.42 41.1667 33.9 40.5 33.5L33 29V19Z"
-                fill="currentColor"
-                opacity="0.75"
-              />
-
-              <path
-                d="M16 17H25"
-                stroke="white"
-                stroke-width="2.4"
-                stroke-linecap="round"
-              />
-
-              <path
-                d="M16 24H25"
-                stroke="white"
-                stroke-width="2.4"
-                stroke-linecap="round"
-              />
-
-              <path
-                d="M16 31H21"
-                stroke="white"
-                stroke-width="2.4"
-                stroke-linecap="round"
-                opacity="0.75"
-              />
-
-            </svg>
-
-
-            <!-- IN PERSON -->
-
-            <svg
-              id="paymentPersonIcon"
-              class="hidden-icon"
-              viewBox="0 0 48 48"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-
-              <circle
-                cx="24"
-                cy="15"
-                r="7"
-                fill="currentColor"
-              />
-
-              <path
-                d="M10 39C10 31.268 16.268 25 24 25C31.732 25 38 31.268 38 39"
-                fill="currentColor"
-              />
-
-            </svg>
-
-          </div>
-
-
-          <h3 id="paymentSummaryType">
-            Online Consultation
-          </h3>
-
-
-          <p id="paymentSummaryDate">
-            —
-          </p>
-
-
-          <p id="paymentSummaryTime">
-            —
-          </p>
-
-
-          <p id="paymentSummaryLocation">
-            Google Meet
-          </p>
-
-
-          <div class="final-total">
-
-            <span>
-              Total
-            </span>
-
-            <strong>
-              A$101
-            </strong>
-
-          </div>
-
-        </aside>
-
-      </div>
-
-    </section>
-
-
-    <!-- ==================================================
-         SUCCESS
-    ================================================== -->
-
-    <section
-      id="successStep"
-      class="booking-step success-step"
-    >
-
-      <div class="success-icon">
-        ✓
-      </div>
+    <div>
 
       <div class="eyebrow">
-        BOOKING CONFIRMED
+        REVIEW
       </div>
 
       <h1>
-        You're all booked!
+        Review your booking
       </h1>
 
       <p>
-        Your consultation has been successfully booked.
-        A confirmation email will be sent to you shortly.
+        Please check everything before proceeding to payment.
       </p>
 
+    </div>
 
-      <div class="confirmation-card">
+  </div>
+
+
+  <div class="review-layout">
+
+
+    <div class="review-card">
+
+      <div class="review-header">
+
+        <div
+          id="reviewIcon"
+          class="review-icon"
+        >
+          ✓
+        </div>
 
         <div>
 
@@ -2017,84 +1799,759 @@
             CONSULTATION
           </span>
 
-          <strong id="successType">
+          <h2 id="reviewType">
             Online Consultation
-          </strong>
-
-        </div>
-
-
-        <div>
-
-          <span>
-            DATE
-          </span>
-
-          <strong id="successDate">
-            —
-          </strong>
-
-        </div>
-
-
-        <div>
-
-          <span>
-            TIME
-          </span>
-
-          <strong id="successTime">
-            —
-          </strong>
-
-        </div>
-
-
-        <div>
-
-          <span>
-            LOCATION
-          </span>
-
-          <strong id="successLocation">
-            Google Meet
-          </strong>
+          </h2>
 
         </div>
 
       </div>
 
 
+      <div class="review-details">
+
+        <div class="review-item">
+
+          <span>
+            Consultant
+          </span>
+
+          <strong>
+            Arshdeep Bawa
+          </strong>
+
+        </div>
+
+
+        <div class="review-item">
+
+          <span>
+            Date
+          </span>
+
+          <strong id="reviewDate">
+            —
+          </strong>
+
+        </div>
+
+
+        <div class="review-item">
+
+          <span>
+            Time
+          </span>
+
+          <strong id="reviewTime">
+            —
+          </strong>
+
+        </div>
+
+
+        <div class="review-item">
+
+          <span>
+            Time zone
+          </span>
+
+          <strong id="reviewTimezone">
+            —
+          </strong>
+
+        </div>
+
+
+        <div class="review-item">
+
+          <span>
+            Location
+          </span>
+
+          <strong id="reviewLocation">
+            Google Meet
+          </strong>
+
+        </div>
+
+
+        <div class="review-item">
+
+          <span>
+            Duration
+          </span>
+
+          <strong>
+            30 minutes
+          </strong>
+
+        </div>
+
+
+        <div class="review-item">
+
+          <span>
+            Customer
+          </span>
+
+          <strong id="reviewCustomer">
+            —
+          </strong>
+
+        </div>
+
+
+        <div class="review-item">
+
+          <span>
+            Email
+          </span>
+
+          <strong id="reviewEmail">
+            —
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="price-card">
+
+      <span>
+        CONSULTATION FEE
+      </span>
+
+      <div class="price">
+        A$101
+      </div>
+
+      <small>
+        Australian Dollars
+      </small>
+
+      <div class="price-divider"></div>
+
+
+      <div class="price-line">
+
+        <span>
+          Consultation
+        </span>
+
+        <strong>
+          A$101.00
+        </strong>
+
+      </div>
+
+
+      <div class="price-line total">
+
+        <span>
+          Total
+        </span>
+
+        <strong>
+          A$101.00
+        </strong>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <button
+    id="continueToPayment"
+    class="primary-button"
+    type="button"
+  >
+
+    <span>
+      Continue to Payment
+    </span>
+
+    <span class="arrow">
+      →
+    </span>
+
+  </button>
+
+</section>
+
+
+
+<!-- ==================================================
+     STEP 5
+================================================== -->
+
+<section id="step5" class="booking-step">
+
+  <div class="step-heading">
+
+    <div>
+
+      <div class="eyebrow">
+        PAYMENT
+      </div>
+
+      <h1>
+        Secure your consultation
+      </h1>
+
+      <p>
+        Complete your payment to confirm your appointment.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div class="payment-layout">
+
+
+    <div class="payment-card">
+
+      <div class="payment-security">
+
+        <div class="lock-icon">
+          🔒
+        </div>
+
+        <div>
+
+          <strong>
+            Secure payment
+          </strong>
+
+          <span>
+            Your payment information is securely processed.
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="demo-payment">
+
+        <div class="demo-label">
+          PAYMENT DETAILS
+        </div>
+
+
+        <div class="fake-card">
+
+          <div class="fake-card-top">
+
+            <span>
+              BIG DREAM
+            </span>
+
+            <span>
+              CARD
+            </span>
+
+          </div>
+
+
+          <div class="fake-card-number">
+            •••• •••• •••• 4242
+          </div>
+
+
+          <div class="fake-card-bottom">
+
+            <span>
+              CARDHOLDER
+            </span>
+
+            <span>
+              12/30
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <p class="demo-note">
+
+          Payment integration will be connected to Westpac after
+          the booking interface is finalised.
+
+        </p>
+
+      </div>
+
+
       <button
-        class="secondary-button"
-        onclick="location.reload()"
+        id="payButton"
+        class="primary-button payment-button"
+        type="button"
       >
-        Book another consultation
+
+        <span>
+          Pay A$101 & Confirm Booking
+        </span>
+
+        <span>
+          →
+        </span>
+
       </button>
 
-    </section>
-
-  </main>
-
-
-  <!-- ==================================================
-       FOOTER
-  ================================================== -->
-
-  <footer class="booking-footer">
-
-    <div>
-      © Big Dream Education & Visa Services
     </div>
 
+
+
+    <!-- FINAL SUMMARY -->
+
+    <aside class="final-summary">
+
+      <span class="summary-title">
+        BOOKING SUMMARY
+      </span>
+
+
+      <div
+        id="paymentSummaryIcon"
+        class="final-summary-icon online-summary-icon"
+        aria-hidden="true"
+      >
+
+
+        <svg
+          id="paymentOnlineIcon"
+          viewBox="0 0 48 48"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+
+          <path
+            d="M8 13.5C8 11.0147 10.0147 9 12.5 9H28.5C30.9853 9 33 11.0147 33 13.5V34.5C33 36.9853 30.9853 39 28.5 39H12.5C10.0147 39 8 36.9853 8 34.5V13.5Z"
+            fill="currentColor"
+            opacity="0.95"
+          />
+
+          <path
+            d="M33 19L40.5 14.5C41.1667 14.1 42 14.58 42 15.3573V32.6427C42 33.42 41.1667 33.9 40.5 33.5L33 29V19Z"
+            fill="currentColor"
+            opacity="0.75"
+          />
+
+          <path
+            d="M16 17H25"
+            stroke="white"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+
+          <path
+            d="M16 24H25"
+            stroke="white"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+
+          <path
+            d="M16 31H21"
+            stroke="white"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            opacity="0.75"
+          />
+
+        </svg>
+
+
+        <svg
+          id="paymentPersonIcon"
+          class="hidden-icon"
+          viewBox="0 0 48 48"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+
+          <circle
+            cx="24"
+            cy="15"
+            r="7"
+            fill="currentColor"
+          />
+
+          <path
+            d="M10 39C10 31.268 16.268 25 24 25C31.732 25 38 31.268 38 39"
+            fill="currentColor"
+          />
+
+        </svg>
+
+      </div>
+
+
+      <h3 id="paymentSummaryType">
+        Online Consultation
+      </h3>
+
+
+      <p id="paymentSummaryDate">
+        —
+      </p>
+
+
+      <p id="paymentSummaryTime">
+        —
+      </p>
+
+
+      <p id="paymentSummaryLocation">
+        Google Meet
+      </p>
+
+
+      <div class="final-total">
+
+        <span>
+          Total
+        </span>
+
+        <strong>
+          A$101
+        </strong>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     SUCCESS
+================================================== -->
+
+<section
+  id="successStep"
+  class="booking-step success-step"
+>
+
+  <div class="success-icon">
+    ✓
+  </div>
+
+  <div class="eyebrow">
+    BOOKING CONFIRMED
+  </div>
+
+  <h1>
+    You're all booked!
+  </h1>
+
+  <p>
+    Your consultation has been successfully booked.
+    A confirmation email will be sent to you shortly.
+  </p>
+
+
+  <div class="confirmation-card">
+
     <div>
-      Registered Migration Agent · MARN 2619304 · QEAC No: 11937
+
+      <span>
+        CONSULTATION
+      </span>
+
+      <strong id="successType">
+        Online Consultation
+      </strong>
+
     </div>
 
-  </footer>
+
+    <div>
+
+      <span>
+        DATE
+      </span>
+
+      <strong id="successDate">
+        —
+      </strong>
+
+    </div>
+
+
+    <div>
+
+      <span>
+        TIME
+      </span>
+
+      <strong id="successTime">
+        —
+      </strong>
+
+    </div>
+
+
+    <div>
+
+      <span>
+        LOCATION
+      </span>
+
+      <strong id="successLocation">
+        Google Meet
+      </strong>
+
+    </div>
+
+  </div>
+
+
+  <button
+    class="secondary-button"
+    onclick="location.reload()"
+  >
+    Book another consultation
+  </button>
+
+</section>
+
+</main>
 
 </div>
 
+
+
+<!-- =========================================================
+     ACTUAL BIG DREAM WEBSITE FOOTER
+========================================================= -->
+
+<footer class="site-footer">
+
+  <div class="site-footer-main">
+
+
+    <!-- BRAND -->
+
+    <div class="footer-brand">
+
+      <img
+        src="../assets/bdFinalLogo.svg"
+        alt="Big Dream Education & Visa Services"
+      />
+
+      <p>
+        Big Dream Education & Visa Services provides professional
+        migration and education guidance with a focus on clear,
+        personalised advice.
+      </p>
+
+    </div>
+
+
+
+    <!-- QUICK LINKS -->
+
+    <div class="footer-column">
+
+      <h3>
+        Quick Links
+      </h3>
+
+      <a href="/">
+        Home
+      </a>
+
+      <a href="/about/">
+        About
+      </a>
+
+      <a href="/services/">
+        Services
+      </a>
+
+      <a href="/blog/">
+        Blog
+      </a>
+
+      <a href="/contact/">
+        Contact Us
+      </a>
+
+    </div>
+
+
+
+    <!-- SERVICES / PROFESSIONAL -->
+
+    <div class="footer-column">
+
+      <h3>
+        Information
+      </h3>
+
+      <a href="/professional-standards/">
+        Our Professional Standards
+      </a>
+
+      <a href="/consultation-terms/">
+        Consultation Terms
+      </a>
+
+      <a href="/language/">
+        LANGUAGECERT
+      </a>
+
+      <a href="/book-a-consultation/">
+        Book a Consultation
+      </a>
+
+      <!-- This remains available for testing -->
+      <a
+        href="/test-booking/"
+        class="test-booking-link"
+      >
+        Test Booking System
+      </a>
+
+    </div>
+
+
+
+    <!-- CONTACT -->
+
+    <div class="footer-column">
+
+      <h3>
+        Contact Us
+      </h3>
+
+
+      <div class="footer-contact-item">
+
+        <span class="footer-contact-label">
+          Office
+        </span>
+
+        <span>
+          2/3 Lawrence Avenue<br>
+          West Perth WA 6005
+        </span>
+
+      </div>
+
+
+      <div class="footer-contact-item">
+
+        <span class="footer-contact-label">
+          Phone
+        </span>
+
+        <a href="tel:+61861476555">
+          +61 8 6147 6555
+        </a>
+
+      </div>
+
+
+      <div class="footer-contact-item">
+
+        <span class="footer-contact-label">
+          Email
+        </span>
+
+        <a href="mailto:info@bigdreamvisa.com.au">
+          info@bigdreamvisa.com.au
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- FOOTER BOTTOM -->
+
+  <div class="site-footer-bottom">
+
+    <div class="site-footer-bottom-inner">
+
+      <div class="copyright">
+        © Big Dream Education & Visa Services. All rights reserved.
+      </div>
+
+
+      <div class="footer-legal">
+
+        <a
+          href="https://www.mara.gov.au/get-help-visa-subsite/FIles/consumer_guide_english.pdf"
+          target="_blank"
+          rel="noopener"
+        >
+          Migration Agent Consumer Guide
+        </a>
+
+        <a href="/consultation-terms/">
+          Terms and Conditions
+        </a>
+
+        <a href="/privacy-policy/">
+          Privacy Policy
+        </a>
+
+        <a href="/website-terms-of-use/">
+          Website Terms
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+
+<!-- =========================================================
+     MOBILE MENU SCRIPT
+========================================================= -->
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+
+    const button = document.getElementById("mobileMenuButton");
+    const nav = document.getElementById("siteNav");
+
+    if (button && nav) {
+      button.addEventListener("click", function () {
+        nav.classList.toggle("mobile-open");
+      });
+    }
+
+  });
+</script>
+
+
+
+<!-- =========================================================
+     EXISTING BOOKING JAVASCRIPT
+========================================================= -->
 
 <script src="booking.js"></script>
 
