@@ -23,27 +23,76 @@
 
   <!-- ==================================================
        HEADER
+       BDV WEBSITE HEADER
   ================================================== -->
 
   <header class="booking-header">
 
-    <div class="brand">
+    <div class="site-header-inner">
 
-      <img
-        src="../assets/bdFinalLogo.svg"
-        alt="Big Dream Education & Visa Services"
-      />
+      <!-- LOGO -->
 
-      <div class="brand-text">
-        <span>BIG DREAM</span>
-        <small>EDUCATION & VISA SERVICES</small>
-      </div>
+      <a
+        class="site-logo"
+        href="../index.html"
+        aria-label="Big Dream Education & Visa Services"
+      >
 
-    </div>
+        <img
+          src="../assets/bdFinalLogo.svg"
+          alt="Big Dream Education & Visa Services"
+        />
 
-    <div class="secure-badge">
-      <span class="secure-dot"></span>
-      Secure booking
+      </a>
+
+
+      <!-- NAVIGATION -->
+
+      <nav
+        class="site-nav"
+        aria-label="Main navigation"
+      >
+
+        <a href="../index.html">
+          Home
+        </a>
+
+        <a href="../about/index.html">
+          About
+        </a>
+
+        <a href="../services/index.html">
+          Services
+        </a>
+
+        <a href="../professional-standards/index.html">
+          Our Professional Standards
+        </a>
+
+        <a href="../blog/index.html">
+          Blog
+        </a>
+
+        <a href="../contact/index.html">
+          Contact
+        </a>
+
+        <a
+          href="../language/index.html"
+          class="language-link"
+        >
+          LANGUAGECERT
+        </a>
+
+        <a
+          href="../book-a-consultation/index.html"
+          class="book-nav-btn"
+        >
+          Book a Consultation
+        </a>
+
+      </nav>
+
     </div>
 
   </header>
@@ -140,9 +189,7 @@
       <div class="consultation-grid">
 
 
-        <!-- ==================================================
-             ONLINE CONSULTATION
-        ================================================== -->
+        <!-- ONLINE CONSULTATION -->
 
         <div
           class="consultation-card selected"
@@ -236,9 +283,7 @@
         </div>
 
 
-        <!-- ==================================================
-             IN-PERSON CONSULTATION
-        ================================================== -->
+        <!-- IN-PERSON CONSULTATION -->
 
         <div
           class="consultation-card"
@@ -413,19 +458,7 @@
           </h1>
 
 
-          <!-- ==================================================
-               DYNAMIC APPOINTMENT INFORMATION
-          ================================================== -->
-
           <div class="appointment-info">
-
-
-            <!-- ==================================================
-                 MAIN CONSULTATION ICON
-
-                 ONLINE = GOOGLE MEET STYLE ICON
-                 IN PERSON = PERSON ICON
-            ================================================== -->
 
             <div class="appointment-title">
 
@@ -434,8 +467,6 @@
                 class="appointment-icon online-appointment-icon"
                 aria-hidden="true"
               >
-
-                <!-- ONLINE ICON -->
 
                 <svg
                   id="appointmentOnlineIcon"
@@ -482,8 +513,6 @@
                 </svg>
 
 
-                <!-- PERSON ICON -->
-
                 <svg
                   id="appointmentPersonIcon"
                   class="hidden-icon"
@@ -516,8 +545,6 @@
             </div>
 
 
-            <!-- CREDENTIALS -->
-
             <div class="appointment-credentials">
 
               <span>
@@ -543,8 +570,6 @@
             </div>
 
 
-            <!-- PRICE / DURATION -->
-
             <div class="appointment-meta">
 
               <span>
@@ -561,17 +586,6 @@
 
             </div>
 
-
-            <!-- ==================================================
-                 LOCATION
-
-                 IMPORTANT:
-                 NO ICON HERE.
-
-                 This only contains the location text.
-                 Therefore the small icon/dot that was appearing
-                 before "Google Meet link..." is removed.
-            ================================================== -->
 
             <div
               id="appointmentLocation"
@@ -591,9 +605,7 @@
       </div>
 
 
-      <!-- ==================================================
-           TIMEZONE
-      ================================================== -->
+      <!-- TIMEZONE -->
 
       <div class="timezone-card">
 
@@ -681,14 +693,9 @@
       </div>
 
 
-      <!-- ==================================================
-           CALENDAR + SLOTS
-      ================================================== -->
+      <!-- CALENDAR + SLOTS -->
 
       <div class="booking-selection">
-
-
-        <!-- CALENDAR -->
 
         <div class="calendar-panel">
 
@@ -765,8 +772,6 @@
         </div>
 
 
-        <!-- TIME SLOTS -->
-
         <div class="slots-panel">
 
           <div class="slots-header">
@@ -840,651 +845,569 @@
 
 
     <!-- ==================================================
-     STEP 3
-================================================== -->
-
-<section id="step3" class="booking-step">
-
-  <div class="step-heading">
-
-    <div>
-
-      <div class="eyebrow">
-        YOUR DETAILS
-      </div>
-
-      <h1>
-        Tell us about yourself
-      </h1>
-
-      <p>
-        Enter your details so we can confirm your consultation.
-      </p>
-
-    </div>
-
-  </div>
-
-
-  <div class="details-layout">
-
-
-    <!-- ==================================================
-         CUSTOMER FORM
+         STEP 3
     ================================================== -->
 
-    <form
-      id="customerForm"
-      class="details-form"
-    >
+    <section id="step3" class="booking-step">
 
-
-      <!-- ==================================================
-           FIRST + LAST NAME
-      ================================================== -->
-
-      <div class="form-row">
-
-        <div class="form-group">
-
-          <label for="firstName">
-            First name *
-          </label>
-
-          <input
-            type="text"
-            id="firstName"
-            name="firstName"
-            placeholder="Your first name"
-            autocomplete="given-name"
-            required
-          />
-
-        </div>
-
-
-        <div class="form-group">
-
-          <label for="lastName">
-            Last name *
-          </label>
-
-          <input
-            type="text"
-            id="lastName"
-            name="lastName"
-            placeholder="Your last name"
-            autocomplete="family-name"
-            required
-          />
-
-        </div>
-
-      </div>
-
-
-      <!-- ==================================================
-           EMAIL
-      ================================================== -->
-
-      <div class="form-group">
-
-        <label for="email">
-          Email address *
-        </label>
-
-        <input
-          type="email"
-          id="email"
-          name="email"
-          placeholder="you@example.com"
-          autocomplete="email"
-          required
-        />
-
-      </div>
-
-
-      <!-- ==================================================
-           PHONE
-      ================================================== -->
-
-      <div class="form-group">
-
-        <label for="phone">
-          Phone number *
-        </label>
-
-        <input
-          type="tel"
-          id="phone"
-          name="phone"
-          placeholder="+61 4XX XXX XXX"
-          autocomplete="tel"
-          required
-        />
-
-      </div>
-
-
-      <!-- ==================================================
-           VISA / ENQUIRY TYPE
-      ================================================== -->
-
-      <div class="form-group">
-
-        <label for="visaType">
-          What are you enquiring about?
-        </label>
-
-        <select
-          id="visaType"
-          name="visaType"
-        >
-
-          <option value="">
-            Select an option
-          </option>
-
-          <option value="Student Visa - Subclass 500">
-            Student Visa - Subclass 500
-          </option>
-
-          <option value="Graduate Visa - Subclass 485">
-            Graduate Visa - Subclass 485
-          </option>
-
-          <option value="Visitor Visa - Subclass 600">
-            Visitor Visa - Subclass 600
-          </option>
-
-          <option value="Employer Sponsored Visas - Subclass 482, 186, 494">
-            Employer Sponsored Visas - Subclass 482, 186, 494
-          </option>
-
-          <option value="General Skilled Migration Visas - Subclass 189, 190, 491">
-            General Skilled Migration Visas - Subclass 189, 190, 491
-          </option>
-
-          <option value="Skills Assessment">
-            Skills Assessment
-          </option>
-
-          <option value="Course Enrolment">
-            Course Enrolment
-          </option>
-
-          <option value="ART Application">
-            ART Application
-          </option>
-
-          <option value="Other">
-            Other
-          </option>
-
-        </select>
-
-      </div>
-
-
-      <!-- ==================================================
-           ADDRESS LINE 1
-      ================================================== -->
-
-      <div class="form-group">
-
-        <label for="addressLine1">
-          Address Line 1
-        </label>
-
-        <input
-          type="text"
-          id="addressLine1"
-          name="addressLine1"
-          placeholder="Street address"
-          autocomplete="address-line1"
-        />
-
-      </div>
-
-
-      <!-- ==================================================
-           ADDRESS LINE 2
-      ================================================== -->
-
-      <div class="form-group">
-
-        <label for="addressLine2">
-          Address Line 2
-        </label>
-
-        <input
-          type="text"
-          id="addressLine2"
-          name="addressLine2"
-          placeholder="Apartment, unit, suite, etc. (optional)"
-          autocomplete="address-line2"
-        />
-
-      </div>
-
-
-      <!-- ==================================================
-           CITY + STATE
-      ================================================== -->
-
-      <div class="form-row">
-
-        <div class="form-group">
-
-          <label for="city">
-            City *
-          </label>
-
-          <input
-            type="text"
-            id="city"
-            name="city"
-            placeholder="Your city"
-            autocomplete="address-level2"
-            required
-          />
-
-        </div>
-
-
-        <div class="form-group">
-
-          <label for="state">
-            State *
-          </label>
-
-          <input
-            type="text"
-            id="state"
-            name="state"
-            placeholder="Your state"
-            autocomplete="address-level1"
-            required
-          />
-
-        </div>
-
-      </div>
-
-
-      <!-- ==================================================
-           COUNTRY + POSTCODE
-      ================================================== -->
-
-      <div class="form-row">
-
-        <div class="form-group">
-
-          <label for="country">
-            Country *
-          </label>
-
-          <input
-            type="text"
-            id="country"
-            name="country"
-            placeholder="Your country"
-            autocomplete="country-name"
-            required
-          />
-
-        </div>
-
-
-        <div class="form-group">
-
-          <label for="postcode">
-            Postcode *
-          </label>
-
-          <input
-            type="text"
-            id="postcode"
-            name="postcode"
-            placeholder="Postcode"
-            autocomplete="postal-code"
-            required
-          />
-
-        </div>
-
-      </div>
-
-
-      <!-- ==================================================
-           HOW DID YOU HEAR ABOUT US
-      ================================================== -->
-
-      <div class="form-group">
-
-        <label for="hearAboutUs">
-          How did you hear about us? *
-        </label>
-
-        <select
-          id="hearAboutUs"
-          name="hearAboutUs"
-          required
-        >
-
-          <option value="">
-            Select an option
-          </option>
-
-          <option value="N/A">
-            N/A
-          </option>
-
-          <option value="Instagram">
-            Instagram
-          </option>
-
-          <option value="TikTok">
-            TikTok
-          </option>
-
-          <option value="YouTube">
-            YouTube
-          </option>
-
-          <option value="Facebook">
-            Facebook
-          </option>
-
-          <option value="Google">
-            Google
-          </option>
-
-          <option value="Referred from friend">
-            Referred from friend
-          </option>
-
-          <option value="Other">
-            Other
-          </option>
-
-        </select>
-
-      </div>
-
-
-      <!-- ==================================================
-           MESSAGE
-      ================================================== -->
-
-      <div class="form-group">
-
-        <label for="message">
-          Briefly tell us about your enquiry
-        </label>
-
-        <textarea
-          id="message"
-          name="message"
-          rows="5"
-          placeholder="Tell us a little about your situation..."
-        ></textarea>
-
-      </div>
-
-
-      <!-- ==================================================
-           CONSENT
-      ================================================== -->
-
-      <label class="checkbox-row">
-
-        <input
-          type="checkbox"
-          id="consent"
-          name="consent"
-          required
-        />
-
-        <span>
-          I confirm that the information provided is accurate and I
-          agree to the consultation booking terms.
-        </span>
-
-      </label>
-
-    </form>
-
-
-    <!-- ==================================================
-         BOOKING SUMMARY
-    ================================================== -->
-
-    <aside class="booking-summary">
-
-      <div class="summary-title">
-        Your booking
-      </div>
-
-
-      <!-- ==================================================
-           MAIN SUMMARY ICON
-
-           ONLINE = GOOGLE MEET STYLE
-           IN PERSON = PERSON
-      ================================================== -->
-
-      <div class="summary-consultation">
-
-        <div
-          id="summaryIcon"
-          class="summary-icon online-summary-icon"
-          aria-hidden="true"
-        >
-
-          <!-- ONLINE ICON -->
-
-          <svg
-            id="summaryOnlineIcon"
-            viewBox="0 0 48 48"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-
-            <path
-              d="M8 13.5C8 11.0147 10.0147 9 12.5 9H28.5C30.9853 9 33 11.0147 33 13.5V34.5C33 36.9853 30.9853 39 28.5 39H12.5C10.0147 39 8 36.9853 8 34.5V13.5Z"
-              fill="currentColor"
-              opacity="0.95"
-            />
-
-            <path
-              d="M33 19L40.5 14.5C41.1667 14.1 42 14.58 42 15.3573V32.6427C42 33.42 41.1667 33.9 40.5 33.5L33 29V19Z"
-              fill="currentColor"
-              opacity="0.75"
-            />
-
-            <path
-              d="M16 17H25"
-              stroke="white"
-              stroke-width="2.4"
-              stroke-linecap="round"
-            />
-
-            <path
-              d="M16 24H25"
-              stroke="white"
-              stroke-width="2.4"
-              stroke-linecap="round"
-              opacity="0.9"
-            />
-
-            <path
-              d="M16 31H21"
-              stroke="white"
-              stroke-width="2.4"
-              stroke-linecap="round"
-              opacity="0.75"
-            />
-
-          </svg>
-
-
-          <!-- IN PERSON ICON -->
-
-          <svg
-            id="summaryPersonIcon"
-            class="hidden-icon"
-            viewBox="0 0 48 48"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-
-            <circle
-              cx="24"
-              cy="15"
-              r="7"
-              fill="currentColor"
-            />
-
-            <path
-              d="M10 39C10 31.268 16.268 25 24 25C31.732 25 38 31.268 38 39"
-              fill="currentColor"
-            />
-
-          </svg>
-
-        </div>
-
+      <div class="step-heading">
 
         <div>
 
-          <strong id="summaryType">
-            Online Consultation
-          </strong>
+          <div class="eyebrow">
+            YOUR DETAILS
+          </div>
 
-          <span>
-            Arshdeep Bawa
-          </span>
+          <h1>
+            Tell us about yourself
+          </h1>
+
+          <p>
+            Enter your details so we can confirm your consultation.
+          </p>
 
         </div>
 
       </div>
 
 
-      <!-- ==================================================
-           DATE
-      ================================================== -->
+      <div class="details-layout">
 
-      <div class="summary-row">
 
-        <span>
-          Date
-        </span>
+        <!-- CUSTOMER FORM -->
 
-        <strong id="summaryDate">
-          —
-        </strong>
+        <form
+          id="customerForm"
+          class="details-form"
+        >
+
+          <div class="form-row">
+
+            <div class="form-group">
+
+              <label for="firstName">
+                First name *
+              </label>
+
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                placeholder="Your first name"
+                autocomplete="given-name"
+                required
+              />
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="lastName">
+                Last name *
+              </label>
+
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                placeholder="Your last name"
+                autocomplete="family-name"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="email">
+              Email address *
+            </label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="phone">
+              Phone number *
+            </label>
+
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="+61 4XX XXX XXX"
+              autocomplete="tel"
+              required
+            />
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="visaType">
+              What are you enquiring about?
+            </label>
+
+            <select
+              id="visaType"
+              name="visaType"
+            >
+
+              <option value="">
+                Select an option
+              </option>
+
+              <option value="Student Visa - Subclass 500">
+                Student Visa - Subclass 500
+              </option>
+
+              <option value="Graduate Visa - Subclass 485">
+                Graduate Visa - Subclass 485
+              </option>
+
+              <option value="Visitor Visa - Subclass 600">
+                Visitor Visa - Subclass 600
+              </option>
+
+              <option value="Employer Sponsored Visas - Subclass 482, 186, 494">
+                Employer Sponsored Visas - Subclass 482, 186, 494
+              </option>
+
+              <option value="General Skilled Migration Visas - Subclass 189, 190, 491">
+                General Skilled Migration Visas - Subclass 189, 190, 491
+              </option>
+
+              <option value="Skills Assessment">
+                Skills Assessment
+              </option>
+
+              <option value="Course Enrolment">
+                Course Enrolment
+              </option>
+
+              <option value="ART Application">
+                ART Application
+              </option>
+
+              <option value="Other">
+                Other
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="addressLine1">
+              Address Line 1
+            </label>
+
+            <input
+              type="text"
+              id="addressLine1"
+              name="addressLine1"
+              placeholder="Street address"
+              autocomplete="address-line1"
+            />
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="addressLine2">
+              Address Line 2
+            </label>
+
+            <input
+              type="text"
+              id="addressLine2"
+              name="addressLine2"
+              placeholder="Apartment, unit, suite, etc. (optional)"
+              autocomplete="address-line2"
+            />
+
+          </div>
+
+
+          <div class="form-row">
+
+            <div class="form-group">
+
+              <label for="city">
+                City *
+              </label>
+
+              <input
+                type="text"
+                id="city"
+                name="city"
+                placeholder="Your city"
+                autocomplete="address-level2"
+                required
+              />
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="state">
+                State *
+              </label>
+
+              <input
+                type="text"
+                id="state"
+                name="state"
+                placeholder="Your state"
+                autocomplete="address-level1"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <div class="form-row">
+
+            <div class="form-group">
+
+              <label for="country">
+                Country *
+              </label>
+
+              <input
+                type="text"
+                id="country"
+                name="country"
+                placeholder="Your country"
+                autocomplete="country-name"
+                required
+              />
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="postcode">
+                Postcode *
+              </label>
+
+              <input
+                type="text"
+                id="postcode"
+                name="postcode"
+                placeholder="Postcode"
+                autocomplete="postal-code"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="hearAboutUs">
+              How did you hear about us? *
+            </label>
+
+            <select
+              id="hearAboutUs"
+              name="hearAboutUs"
+              required
+            >
+
+              <option value="">
+                Select an option
+              </option>
+
+              <option value="N/A">
+                N/A
+              </option>
+
+              <option value="Instagram">
+                Instagram
+              </option>
+
+              <option value="TikTok">
+                TikTok
+              </option>
+
+              <option value="YouTube">
+                YouTube
+              </option>
+
+              <option value="Facebook">
+                Facebook
+              </option>
+
+              <option value="Google">
+                Google
+              </option>
+
+              <option value="Referred from friend">
+                Referred from friend
+              </option>
+
+              <option value="Other">
+                Other
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="message">
+              Briefly tell us about your enquiry
+            </label>
+
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="Tell us a little about your situation..."
+            ></textarea>
+
+          </div>
+
+
+          <label class="checkbox-row">
+
+            <input
+              type="checkbox"
+              id="consent"
+              name="consent"
+              required
+            />
+
+            <span>
+              I confirm that the information provided is accurate and I
+              agree to the consultation booking terms.
+            </span>
+
+          </label>
+
+        </form>
+
+
+        <!-- BOOKING SUMMARY -->
+
+        <aside class="booking-summary">
+
+          <div class="summary-title">
+            Your booking
+          </div>
+
+
+          <div class="summary-consultation">
+
+            <div
+              id="summaryIcon"
+              class="summary-icon online-summary-icon"
+              aria-hidden="true"
+            >
+
+              <svg
+                id="summaryOnlineIcon"
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+
+                <path
+                  d="M8 13.5C8 11.0147 10.0147 9 12.5 9H28.5C30.9853 9 33 11.0147 33 13.5V34.5C33 36.9853 30.9853 39 28.5 39H12.5C10.0147 39 8 36.9853 8 34.5V13.5Z"
+                  fill="currentColor"
+                  opacity="0.95"
+                />
+
+                <path
+                  d="M33 19L40.5 14.5C41.1667 14.1 42 14.58 42 15.3573V32.6427C42 33.42 41.1667 33.9 40.5 33.5L33 29V19Z"
+                  fill="currentColor"
+                  opacity="0.75"
+                />
+
+                <path
+                  d="M16 17H25"
+                  stroke="white"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                />
+
+                <path
+                  d="M16 24H25"
+                  stroke="white"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  opacity="0.9"
+                />
+
+                <path
+                  d="M16 31H21"
+                  stroke="white"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  opacity="0.75"
+                />
+
+              </svg>
+
+
+              <svg
+                id="summaryPersonIcon"
+                class="hidden-icon"
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+
+                <circle
+                  cx="24"
+                  cy="15"
+                  r="7"
+                  fill="currentColor"
+                />
+
+                <path
+                  d="M10 39C10 31.268 16.268 25 24 25C31.732 25 38 31.268 38 39"
+                  fill="currentColor"
+                />
+
+              </svg>
+
+            </div>
+
+
+            <div>
+
+              <strong id="summaryType">
+                Online Consultation
+              </strong>
+
+              <span>
+                Arshdeep Bawa
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="summary-row">
+
+            <span>
+              Date
+            </span>
+
+            <strong id="summaryDate">
+              —
+            </strong>
+
+          </div>
+
+
+          <div class="summary-row">
+
+            <span>
+              Time
+            </span>
+
+            <strong id="summaryTime">
+              —
+            </strong>
+
+          </div>
+
+
+          <div class="summary-row">
+
+            <span>
+              Time zone
+            </span>
+
+            <strong id="summaryTimezone">
+              —
+            </strong>
+
+          </div>
+
+
+          <div class="summary-row">
+
+            <span>
+              Type
+            </span>
+
+            <strong id="summaryLocation">
+              Online
+            </strong>
+
+          </div>
+
+
+          <div class="summary-divider"></div>
+
+
+          <div class="summary-total">
+
+            <span>
+              Total
+            </span>
+
+            <strong>
+              A$101
+            </strong>
+
+          </div>
+
+        </aside>
 
       </div>
 
 
-      <!-- ==================================================
-           TIME
-      ================================================== -->
+      <!-- CONTINUE -->
 
-      <div class="summary-row">
-
-        <span>
-          Time
-        </span>
-
-        <strong id="summaryTime">
-          —
-        </strong>
-
-      </div>
-
-
-      <!-- ==================================================
-           TIMEZONE
-      ================================================== -->
-
-      <div class="summary-row">
+      <button
+        id="continueToReview"
+        class="primary-button"
+        type="button"
+      >
 
         <span>
-          Time zone
+          Review Booking
         </span>
 
-        <strong id="summaryTimezone">
-          —
-        </strong>
-
-      </div>
-
-
-      <!-- ==================================================
-           LOCATION / TYPE
-      ================================================== -->
-
-      <div class="summary-row">
-
-        <span>
-          Type
+        <span class="arrow">
+          →
         </span>
 
-        <strong id="summaryLocation">
-          Online
-        </strong>
+      </button>
 
-      </div>
-
-
-      <div class="summary-divider"></div>
-
-
-      <!-- ==================================================
-           TOTAL
-      ================================================== -->
-
-      <div class="summary-total">
-
-        <span>
-          Total
-        </span>
-
-        <strong>
-          A$101
-        </strong>
-
-      </div>
-
-    </aside>
-
-  </div>
-
-
-  <!-- ==================================================
-       CONTINUE
-  ================================================== -->
-
-  <button
-    id="continueToReview"
-    class="primary-button"
-    type="button"
-  >
-
-    <span>
-      Review Booking
-    </span>
-
-    <span class="arrow">
-      →
-    </span>
-
-  </button>
-
-</section>
+    </section>
 
 
     <!-- ==================================================
@@ -1516,8 +1439,6 @@
 
       <div class="review-layout">
 
-
-        <!-- REVIEW CARD -->
 
         <div class="review-card">
 
@@ -1655,8 +1576,6 @@
         </div>
 
 
-        <!-- PRICE CARD -->
-
         <div class="price-card">
 
           <span>
@@ -1703,8 +1622,6 @@
 
       </div>
 
-
-      <!-- CONTINUE -->
 
       <button
         id="continueToPayment"
@@ -1754,8 +1671,6 @@
 
       <div class="payment-layout">
 
-
-        <!-- PAYMENT CARD -->
 
         <div class="payment-card">
 
@@ -1851,8 +1766,6 @@
         </div>
 
 
-        <!-- FINAL SUMMARY -->
-
         <aside class="final-summary">
 
           <span class="summary-title">
@@ -1860,17 +1773,11 @@
           </span>
 
 
-          <!-- ==================================================
-               FINAL SUMMARY ICON
-          ================================================== -->
-
           <div
             id="paymentSummaryIcon"
             class="final-summary-icon online-summary-icon"
             aria-hidden="true"
           >
-
-            <!-- ONLINE -->
 
             <svg
               id="paymentOnlineIcon"
@@ -1915,8 +1822,6 @@
 
             </svg>
 
-
-            <!-- IN PERSON -->
 
             <svg
               id="paymentPersonIcon"
@@ -2079,16 +1984,208 @@
 
   <!-- ==================================================
        FOOTER
+       BDV WEBSITE FOOTER
   ================================================== -->
 
   <footer class="booking-footer">
 
-    <div>
-      © Big Dream Education & Visa Services
+    <div class="footer-main">
+
+      <!-- BRAND -->
+
+      <div class="footer-brand">
+
+        <a
+          href="../index.html"
+          class="footer-logo"
+        >
+
+          <img
+            src="../assets/bdFinalLogo.svg"
+            alt="Big Dream Education & Visa Services"
+          />
+
+        </a>
+
+
+        <p>
+          Big Dream Education & Visa Services provides professional
+          migration and education guidance with a focus on clear,
+          personalised advice.
+        </p>
+
+
+        <div class="footer-socials">
+
+          <a
+            href="https://www.instagram.com/bigdreamvisa/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram"
+          >
+            Instagram
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- QUICK LINKS -->
+
+      <div class="footer-column">
+
+        <h4>
+          Quick Links
+        </h4>
+
+        <ul>
+
+          <li>
+            <a href="../index.html">
+              Home
+            </a>
+          </li>
+
+          <li>
+            <a href="../about/index.html">
+              About
+            </a>
+          </li>
+
+          <li>
+            <a href="../services/index.html">
+              Services
+            </a>
+          </li>
+
+          <li>
+            <a href="../blog/index.html">
+              Blog
+            </a>
+          </li>
+
+          <li>
+            <a href="../contact/index.html">
+              Contact Us
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="../test-booking/index.html"
+              class="test-booking-link"
+            >
+              Test Booking System
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+
+      <!-- INFORMATION -->
+
+      <div class="footer-column">
+
+        <h4>
+          Information
+        </h4>
+
+        <ul>
+
+          <li>
+            <a href="../professional-standards/index.html">
+              Our Professional Standards
+            </a>
+          </li>
+
+          <li>
+            <a href="../consultation-terms/index.html">
+              Consultation Terms
+            </a>
+          </li>
+
+          <li>
+            <a href="../language/index.html">
+              LANGUAGECERT
+            </a>
+          </li>
+
+          <li>
+            <a href="../book-a-consultation/index.html">
+              Book a Consultation
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+
+      <!-- CONTACT -->
+
+      <div class="footer-column footer-contact">
+
+        <h4>
+          Contact Us
+        </h4>
+
+
+        <p>
+          2/3 Lawrence Avenue,<br>
+          West Perth WA 6005
+        </p>
+
+
+        <p>
+          <a href="tel:+61861476555">
+            +61 8 6147 6555
+          </a>
+        </p>
+
+
+        <p>
+          <a href="mailto:info@bigdreamvisa.com.au">
+            info@bigdreamvisa.com.au
+          </a>
+        </p>
+
+      </div>
+
     </div>
 
-    <div>
-      Registered Migration Agent · MARN 2619304 · QEAC No: 11937
+
+    <!-- FOOTER BOTTOM -->
+
+    <div class="footer-bottom">
+
+      <p>
+        © Big Dream Education & Visa Services
+      </p>
+
+
+      <div class="footer-legal">
+
+        <a href="../consumer-guide/index.html">
+          Migration Agent Consumer Guide
+        </a>
+
+        <a href="../terms-and-conditions/index.html">
+          Terms and Conditions
+        </a>
+
+        <a href="../privacy-policy/index.html">
+          Privacy Policy
+        </a>
+
+        <a href="../website-terms/index.html">
+          Website Terms
+        </a>
+
+      </div>
+
     </div>
 
   </footer>
