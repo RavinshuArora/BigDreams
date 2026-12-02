@@ -1,2249 +1,592 @@
 /* =====================================================
    BIG DREAM CONSULTATION BOOKING
-   FRONTEND PROTOTYPE
-===================================================== */
-
-
-/* =====================================================
-   GLOBAL BOOKING DATA
+   Slots   : /api/slots/
+   Booking : /api/book/
 ===================================================== */
 
 const booking = {
-
   consultationType: "online",
-
-  date: null,
-
-  time: null,
-
+  date: null,        // Perth date, e.g. 2026-12-03
+  time: null,        // Perth time, e.g. 11:00
+  startIso: null,    // exact slot start (UTC)
   displayTime: null,
-
   timezone: "Australia/Perth",
-
   timezoneName: "Perth — AWST (UTC+8)",
-
-  customer: {
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    visaType: "",
-    message: ""
-  },
-
+  customer: {},
   price: 101
-
 };
 
-
-/* =====================================================
-   CONSULTATION ICONS
-=====================================================
-
-   These SVG icons are used in:
-
-   STEP 2
-   - Appointment information
-
-   STEP 3
-   - Booking summary
-
-===================================================== */
-
-
-/* =====================================================
-   GOOGLE MEET ICON
-===================================================== */
+/* ---------- ICONS ---------- */
 
 const googleMeetIcon = `
-
-<svg
-  class="consultation-svg-icon google-meet-icon"
-  viewBox="0 0 48 48"
-  width="28"
-  height="28"
-  aria-hidden="true"
-  focusable="false"
-  xmlns="http://www.w3.org/2000/svg"
->
-
-  <!-- Blue camera/body section -->
-  <path
-    d="M8 12h21c2.21 0 4 1.79 4 4v16c0 2.21-1.79 4-4 4H8c-2.21 0-4-1.79-4-4V16c0-2.21 1.79-4 4-4Z"
-    fill="#4285F4"
-  />
-
-  <!-- Green section -->
-  <path
-    d="M15 12h14c2.21 0 4 1.79 4 4v16c0 2.21-1.79 4-4 4H15V12Z"
-    fill="#34A853"
-  />
-
-  <!-- Yellow camera shape -->
-  <path
-    d="M33 19.5 42 14v20l-9-5.5v-9Z"
-    fill="#FBBC04"
-  />
-
-  <!-- Red camera tip -->
-  <path
-    d="M33 19.5 42 14v8.2l-9 5.5v-8.2Z"
-    fill="#EA4335"
-  />
-
-</svg>
-
-`;
-
-
-/* =====================================================
-   IN-PERSON PERSON ICON
-===================================================== */
+<svg class="consultation-svg-icon google-meet-icon" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <path d="M8 12h21c2.21 0 4 1.79 4 4v16c0 2.21-1.79 4-4 4H8c-2.21 0-4-1.79-4-4V16c0-2.21 1.79-4 4-4Z" fill="#4285F4"/>
+  <path d="M15 12h14c2.21 0 4 1.79 4 4v16c0 2.21-1.79 4-4 4H15V12Z" fill="#34A853"/>
+  <path d="M33 19.5 42 14v20l-9-5.5v-9Z" fill="#FBBC04"/>
+  <path d="M33 19.5 42 14v8.2l-9 5.5v-8.2Z" fill="#EA4335"/>
+</svg>`;
 
 const personIcon = `
-
-<svg
-  class="consultation-svg-icon person-icon"
-  viewBox="0 0 48 48"
-  width="28"
-  height="28"
-  aria-hidden="true"
-  focusable="false"
-  xmlns="http://www.w3.org/2000/svg"
->
-
-  <!-- Head -->
-  <circle
-    cx="24"
-    cy="15"
-    r="8"
-    fill="currentColor"
-  />
-
-  <!-- Body -->
-  <path
-    d="M10 40c1.7-8.3 6.4-13 14-13s12.3 4.7 14 13H10Z"
-    fill="currentColor"
-  />
-
-</svg>
-
-`;
-
-
-/* =====================================================
-   CONSULTATION CONFIGURATION
-===================================================== */
+<svg class="consultation-svg-icon person-icon" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="24" cy="15" r="8" fill="currentColor"/>
+  <path d="M10 40c1.7-8.3 6.4-13 14-13s12.3 4.7 14 13H10Z" fill="currentColor"/>
+</svg>`;
 
 const consultationConfig = {
-
   online: {
-
-    title:
-      "Online Consultation",
-
-    appointmentTitle:
-      "Online Google Meeting",
-
-    icon:
-      googleMeetIcon,
-
-    locationType:
-      "Online",
-
-    locationText:
-      "Google Meet link will be provided by email.",
-
-    reviewLocation:
-      "Google Meet",
-
-    successLocation:
-      "Google Meet"
-
+    title: "Online Consultation",
+    appointmentTitle: "Online Google Meeting",
+    icon: googleMeetIcon,
+    locationType: "Online",
+    locationText: "Google Meet link will be provided by email.",
+    reviewLocation: "Google Meet",
+    successLocation: "Google Meet"
   },
-
-
   inperson: {
-
-    title:
-      "In-Person Consultation",
-
-    appointmentTitle:
-      "In-Person Office Consultation",
-
-    icon:
-      personIcon,
-
-    locationType:
-      "In Person",
-
-    locationText:
-      "Big Dream office · 2/3 Lawrence Avenue, West Perth WA 6005",
-
-    reviewLocation:
-      "Big Dream Office",
-
-    successLocation:
-      "2/3 Lawrence Avenue, West Perth WA 6005"
-
+    title: "In-Person Consultation",
+    appointmentTitle: "In-Person Office Consultation",
+    icon: personIcon,
+    locationType: "In Person",
+    locationText: "Big Dream office · 2/3 Lawrence Avenue, West Perth WA 6005",
+    reviewLocation: "Big Dream Office",
+    successLocation: "2/3 Lawrence Avenue, West Perth WA 6005"
   }
-
 };
 
+/* ---------- ELEMENTS ---------- */
 
-/* =====================================================
-   ELEMENTS
-===================================================== */
+const steps = document.querySelectorAll(".booking-step");
+const progressSteps = document.querySelectorAll(".progress-step");
+const consultationCards = document.querySelectorAll(".consultation-card");
+const timezoneSelect = document.getElementById("timezoneSelect");
+const calendarDays = document.getElementById("calendarDays");
+const calendarMonth = document.getElementById("calendarMonth");
+const calendarTimezone = document.getElementById("calendarTimezone");
+const selectedDateText = document.getElementById("selectedDateText");
+const slotTimezone = document.getElementById("slotTimezone");
+const timeSlots = document.getElementById("timeSlots");
 
-const steps =
-  document.querySelectorAll(
-    ".booking-step"
-  );
-
-
-const progressSteps =
-  document.querySelectorAll(
-    ".progress-step"
-  );
-
-
-const consultationCards =
-  document.querySelectorAll(
-    ".consultation-card"
-  );
-
-
-const timezoneSelect =
-  document.getElementById(
-    "timezoneSelect"
-  );
-
-
-const calendarDays =
-  document.getElementById(
-    "calendarDays"
-  );
-
-
-const calendarMonth =
-  document.getElementById(
-    "calendarMonth"
-  );
-
-
-const calendarTimezone =
-  document.getElementById(
-    "calendarTimezone"
-  );
-
-
-const selectedDateText =
-  document.getElementById(
-    "selectedDateText"
-  );
-
-
-const slotTimezone =
-  document.getElementById(
-    "slotTimezone"
-  );
-
-
-const timeSlots =
-  document.getElementById(
-    "timeSlots"
-  );
-
-
-/* =====================================================
-   CURRENT DATE
-===================================================== */
-
-function getToday() {
-
-  return new Date();
-
+function setText(id, text) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = text;
 }
 
+function getToday() {
+  return new Date();
+}
 
-let currentCalendarMonth =
-  new Date(
-    getToday().getFullYear(),
-    getToday().getMonth(),
-    1
-  );
-
-
-let selectedCalendarDate =
-  null;
-
+let currentCalendarMonth = new Date(getToday().getFullYear(), getToday().getMonth(), 1);
+let selectedCalendarDate = null;
 
 /* =====================================================
-   AUSTRALIA BUSINESS HOURS
+   LIVE AVAILABILITY (from /api/slots/)
 ===================================================== */
 
-const perthTimezone =
-  "Australia/Perth";
+let availability = {};        // { "2026-12-03": [ { time: "11:00", start: "...Z" } ] }
+let availabilityError = false;
 
+function perthHHMM(iso) {
+  const d = new Date(new Date(iso).getTime() + 8 * 3600 * 1000);
+  return String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0");
+}
+
+async function loadAvailability() {
+  try {
+    const res = await fetch("/api/slots/", { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+
+    const map = {};
+    (data.days || []).forEach(day => {
+      map[day.date] = day.slots.map(s => ({ time: perthHHMM(s.start), start: s.start }));
+    });
+
+    availability = map;
+    availabilityError = false;
+
+    const firstDate = Object.keys(map).sort()[0];
+    if (firstDate) {
+      const [y, m] = firstDate.split("-").map(Number);
+      currentCalendarMonth = new Date(y, m - 1, 1);
+    }
+  } catch (err) {
+    console.error("Could not load slots", err);
+    availability = {};
+    availabilityError = true;
+  }
+}
+
+let availabilityPromise = loadAvailability();
 
 /* =====================================================
-   BUSINESS TIME SLOTS
+   FORMAT HELPERS
 ===================================================== */
 
-const businessSlots = [
+function formatDateKey(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
 
-  "10:00",
-  "10:30",
+function formatDisplayDate(date) {
+  return date.toLocaleDateString("en-AU", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric"
+  });
+}
 
-  "11:00",
-  "11:30",
+function formatTimeInZone(iso, tz) {
+  return new Date(iso).toLocaleTimeString("en-AU", {
+    timeZone: tz, hour: "numeric", minute: "2-digit", hour12: true
+  });
+}
 
-  "12:00",
-  "12:30",
+function formatDateInZone(iso, tz) {
+  return new Date(iso).toLocaleDateString("en-AU", {
+    timeZone: tz, weekday: "long", day: "numeric", month: "long", year: "numeric"
+  });
+}
 
-  "13:00",
-  "13:30",
-
-  "14:00",
-  "14:30",
-
-  "15:00",
-  "15:30",
-
-  "16:00",
-  "16:30"
-
-];
-
+function getTimezoneShortName(timezone) {
+  const parts = new Intl.DateTimeFormat("en-AU", {
+    timeZone: timezone, timeZoneName: "short"
+  }).formatToParts(new Date());
+  const zone = parts.find(p => p.type === "timeZoneName");
+  return zone ? zone.value : timezone;
+}
 
 /* =====================================================
    STEP NAVIGATION
 ===================================================== */
 
 function showStep(stepNumber) {
+  steps.forEach(step => step.classList.remove("active-step"));
 
-  steps.forEach(step => {
-
-    step.classList.remove(
-      "active-step"
-    );
-
+  progressSteps.forEach((step, index) => {
+    const n = index + 1;
+    step.classList.remove("active", "completed");
+    if (n === stepNumber) step.classList.add("active");
+    else if (n < stepNumber) step.classList.add("completed");
   });
 
+  const target = document.getElementById(`step${stepNumber}`);
+  if (target) target.classList.add("active-step");
 
-  progressSteps.forEach(
-    (step, index) => {
-
-      const stepNumberFromIndex =
-        index + 1;
-
-
-      step.classList.remove(
-        "active",
-        "completed"
-      );
-
-
-      if (
-        stepNumberFromIndex ===
-        stepNumber
-      ) {
-
-        step.classList.add(
-          "active"
-        );
-
-      }
-
-      else if (
-        stepNumberFromIndex <
-        stepNumber
-      ) {
-
-        step.classList.add(
-          "completed"
-        );
-
-      }
-
-    }
-  );
-
-
-  const target =
-    document.getElementById(
-      `step${stepNumber}`
-    );
-
-
-  if (target) {
-
-    target.classList.add(
-      "active-step"
-    );
-
-  }
-
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-
-/* =====================================================
-   CLICKABLE PROGRESS NAVIGATION
-===================================================== */
-
 progressSteps.forEach(step => {
-
-  step.addEventListener(
-    "click",
-    () => {
-
-      const targetStep =
-        Number(
-          step.dataset.step
-        );
-
-
-      const activeStep =
-        document.querySelector(
-          ".booking-step.active-step"
-        );
-
-
-      if (!activeStep) {
-
-        return;
-
-      }
-
-
-      const currentStep =
-        Number(
-          activeStep.id.replace(
-            "step",
-            ""
-          )
-        );
-
-
-      if (
-        targetStep <
-        currentStep
-      ) {
-
-        showStep(
-          targetStep
-        );
-
-      }
-
-    }
-  );
-
+  step.addEventListener("click", () => {
+    const targetStep = Number(step.dataset.step);
+    const activeStep = document.querySelector(".booking-step.active-step");
+    if (!activeStep) return;
+    const currentStep = Number(activeStep.id.replace("step", ""));
+    if (targetStep < currentStep) showStep(targetStep);
+  });
 });
-
 
 /* =====================================================
    CONSULTATION SELECTION
 ===================================================== */
 
 consultationCards.forEach(card => {
-
-  card.addEventListener(
-    "click",
-    () => {
-
-      consultationCards.forEach(
-        item => {
-
-          item.classList.remove(
-            "selected"
-          );
-
-        }
-      );
-
-
-      card.classList.add(
-        "selected"
-      );
-
-
-      booking.consultationType =
-        card.dataset.type;
-
-
-      booking.date =
-        null;
-
-
-      booking.time =
-        null;
-
-
-      booking.displayTime =
-        null;
-
-
-      selectedCalendarDate =
-        null;
-
-
-      disableContinueDate();
-
-    }
-  );
-
+  card.addEventListener("click", () => {
+    consultationCards.forEach(item => item.classList.remove("selected"));
+    card.classList.add("selected");
+    booking.consultationType = card.dataset.type;
+    resetSelectedSlot();
+  });
 });
 
+function resetSelectedSlot() {
+  booking.date = null;
+  booking.time = null;
+  booking.startIso = null;
+  booking.displayTime = null;
+  selectedCalendarDate = null;
+  disableContinueDate();
+}
 
 /* =====================================================
    STEP 1 → STEP 2
 ===================================================== */
 
-document
-  .getElementById(
-    "continueToDate"
-  )
-  .addEventListener(
-    "click",
-    () => {
+document.getElementById("continueToDate").addEventListener("click", async () => {
+  updateAppointmentInformation();
+  showStep(2);
+  updateTimezoneLabels();
 
-      updateAppointmentInformation();
+  await availabilityPromise;
+  renderCalendar();
 
-      showStep(2);
-
-      renderCalendar();
-
-      updateTimezoneLabels();
-
-    }
-  );
-
-
-/* =====================================================
-   UPDATE APPOINTMENT INFORMATION
-===================================================== */
+  if (availabilityError) {
+    selectedDateText.textContent = "Could not load times. Please refresh the page.";
+  }
+});
 
 function updateAppointmentInformation() {
+  const config = consultationConfig[booking.consultationType];
 
-  const config =
-    consultationConfig[
-      booking.consultationType
-    ];
+  const appointmentIcon = document.getElementById("appointmentIcon");
+  if (appointmentIcon) appointmentIcon.innerHTML = config.icon;
 
+  setText("appointmentTitle", config.appointmentTitle);
+  setText("appointmentLocationText", config.locationText);
 
-  /* =================================================
-     STEP 2 — ICON
-  ================================================= */
-
-  const appointmentIcon =
-    document.getElementById(
-      "appointmentIcon"
-    );
-
-
-  if (appointmentIcon) {
-
-    /*
-      Clear previous icon first.
-      This prevents old SVG from
-      remaining when switching
-      Online / In-Person.
-    */
-
-    appointmentIcon.innerHTML = "";
-
-    appointmentIcon.innerHTML =
-      config.icon;
-
-  }
-
-
-  /* =================================================
-     STEP 2 — TITLE
-  ================================================= */
-
-  const appointmentTitle =
-    document.getElementById(
-      "appointmentTitle"
-    );
-
-
-  if (appointmentTitle) {
-
-    appointmentTitle.textContent =
-      config.appointmentTitle;
-
-  }
-
-
-  /* =================================================
-     STEP 2 — LOCATION TEXT
-  ================================================= */
-
-  const appointmentLocationText =
-    document.getElementById(
-      "appointmentLocationText"
-    );
-
-
-  if (
-    appointmentLocationText
-  ) {
-
-    appointmentLocationText.textContent =
-      config.locationText;
-
-  }
-
-
-  /* =================================================
-     STEP 2 — LOCATION STYLING
-  ================================================= */
-
-  const locationElement =
-    document.getElementById(
-      "appointmentLocation"
-    );
-
-
+  const locationElement = document.getElementById("appointmentLocation");
   if (locationElement) {
-
-    locationElement.classList.remove(
-      "online-location",
-      "inperson-location"
+    locationElement.classList.remove("online-location", "inperson-location");
+    locationElement.classList.add(
+      booking.consultationType === "online" ? "online-location" : "inperson-location"
     );
-
-
-    if (
-      booking.consultationType ===
-      "online"
-    ) {
-
-      locationElement.classList.add(
-        "online-location"
-      );
-
-    }
-
-    else {
-
-      locationElement.classList.add(
-        "inperson-location"
-      );
-
-    }
-
   }
-
 }
 
-
 /* =====================================================
-   TIMEZONE SELECT
+   TIMEZONE
 ===================================================== */
 
-timezoneSelect.addEventListener(
-  "change",
-  () => {
-
-    booking.timezone =
-      timezoneSelect.value;
-
-
-    booking.timezoneName =
-      timezoneSelect
-        .options[
-          timezoneSelect.selectedIndex
-        ]
-        .textContent
-        .trim();
-
-
-    updateTimezoneLabels();
-
-
-    if (
-      selectedCalendarDate
-    ) {
-
-      renderTimeSlots(
-        selectedCalendarDate
-      );
-
-    }
-
-  }
-);
-
-
-/* =====================================================
-   TIMEZONE LABELS
-===================================================== */
+timezoneSelect.addEventListener("change", () => {
+  booking.timezone = timezoneSelect.value;
+  booking.timezoneName = timezoneSelect.options[timezoneSelect.selectedIndex].textContent.trim();
+  updateTimezoneLabels();
+  if (selectedCalendarDate) renderTimeSlots(selectedCalendarDate);
+});
 
 function updateTimezoneLabels() {
-
-  calendarTimezone.textContent =
-    booking.timezoneName;
-
-
-  slotTimezone.textContent =
-    getTimezoneShortName(
-      booking.timezone
-    );
-
+  calendarTimezone.textContent = booking.timezoneName;
+  slotTimezone.textContent = getTimezoneShortName(booking.timezone);
 }
-
-
-/* =====================================================
-   TIMEZONE SHORT NAME
-===================================================== */
-
-function getTimezoneShortName(
-  timezone
-) {
-
-  const parts =
-    new Intl.DateTimeFormat(
-      "en-AU",
-      {
-
-        timeZone:
-          timezone,
-
-        timeZoneName:
-          "short"
-
-      }
-    )
-      .formatToParts(
-        new Date()
-      );
-
-
-  const zone =
-    parts.find(
-      part =>
-        part.type ===
-        "timeZoneName"
-    );
-
-
-  return zone
-    ? zone.value
-    : timezone;
-
-}
-
 
 /* =====================================================
    CALENDAR
 ===================================================== */
 
 function renderCalendar() {
+  calendarDays.innerHTML = "";
 
-  calendarDays.innerHTML =
-    "";
+  const today = getToday();
+  const year = currentCalendarMonth.getFullYear();
+  const month = currentCalendarMonth.getMonth();
 
+  calendarMonth.textContent = currentCalendarMonth.toLocaleDateString("en-AU", {
+    month: "long", year: "numeric"
+  });
 
-  const today =
-    getToday();
+  let firstDay = new Date(year, month, 1).getDay();
+  firstDay = firstDay === 0 ? 6 : firstDay - 1;
 
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const daysInPreviousMonth = new Date(year, month, 0).getDate();
 
-  const year =
-    currentCalendarMonth
-      .getFullYear();
-
-
-  const month =
-    currentCalendarMonth
-      .getMonth();
-
-
-  calendarMonth.textContent =
-    currentCalendarMonth
-      .toLocaleDateString(
-        "en-AU",
-        {
-
-          month:
-            "long",
-
-          year:
-            "numeric"
-
-        }
-      );
-
-
-  let firstDay =
-    new Date(
-      year,
-      month,
-      1
-    ).getDay();
-
-
-  firstDay =
-    firstDay === 0
-      ? 6
-      : firstDay - 1;
-
-
-  const daysInMonth =
-    new Date(
-      year,
-      month + 1,
-      0
-    ).getDate();
-
-
-  const daysInPreviousMonth =
-    new Date(
-      year,
-      month,
-      0
-    ).getDate();
-
-
-  /* =================================================
-     PREVIOUS MONTH DAYS
-  ================================================= */
-
-  for (
-    let i = firstDay - 1;
-    i >= 0;
-    i--
-  ) {
-
-    const button =
-      document.createElement(
-        "button"
-      );
-
-
-    button.type =
-      "button";
-
-
-    button.className =
-      "calendar-day other-month";
-
-
-    button.textContent =
-      daysInPreviousMonth -
-      i;
-
-
-    button.disabled =
-      true;
-
-
-    calendarDays.appendChild(
-      button
-    );
-
+  function fillerCell(label) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "calendar-day other-month";
+    b.textContent = label;
+    b.disabled = true;
+    calendarDays.appendChild(b);
   }
 
+  for (let i = firstDay - 1; i >= 0; i--) fillerCell(daysInPreviousMonth - i);
 
-  /* =================================================
-     CURRENT MONTH
-  ================================================= */
+  for (let day = 1; day <= daysInMonth; day++) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "calendar-day";
+    button.textContent = day;
 
-  for (
-    let day = 1;
-    day <= daysInMonth;
-    day++
-  ) {
+    const date = new Date(year, month, day);
+    const dateKey = formatDateKey(date);
+    const isPast = dateKey < formatDateKey(today);
+    const hasSlots = (availability[dateKey] || []).length > 0;
 
-    const button =
-      document.createElement(
-        "button"
-      );
-
-
-    button.type =
-      "button";
-
-
-    button.className =
-      "calendar-day";
-
-
-    button.textContent =
-      day;
-
-
-    const date =
-      new Date(
-        year,
-        month,
-        day
-      );
-
-
-    const dateKey =
-      formatDateKey(
-        date
-      );
-
-
-    const todayKey =
-      formatDateKey(
-        today
-      );
-
-
-    const isPast =
-      dateKey <
-      todayKey;
-
-
-    const isWeekend =
-      date.getDay() === 0 ||
-      date.getDay() === 6;
-
-
-    if (
-      isPast ||
-      isWeekend
-    ) {
-
-      button.classList.add(
-        isPast
-          ? "past"
-          : "unavailable"
-      );
-
-
-      button.disabled =
-        true;
-
+    if (isPast || !hasSlots) {
+      button.classList.add(isPast ? "past" : "unavailable");
+      button.disabled = true;
+    } else {
+      button.classList.add("available");
+      button.addEventListener("click", () => {
+        selectedCalendarDate = new Date(date);
+        booking.date = dateKey;
+        booking.time = null;
+        booking.startIso = null;
+        booking.displayTime = null;
+        disableContinueDate();
+        renderCalendar();
+        renderTimeSlots(date);
+      });
     }
 
-    else {
-
-      button.classList.add(
-        "available"
-      );
-
-
-      button.addEventListener(
-        "click",
-        () => {
-
-          selectedCalendarDate =
-            new Date(
-              date
-            );
-
-
-          booking.date =
-            dateKey;
-
-
-          booking.time =
-            null;
-
-
-          booking.displayTime =
-            null;
-
-
-          renderCalendar();
-
-
-          renderTimeSlots(
-            date
-          );
-
-        }
-      );
-
+    if (selectedCalendarDate && dateKey === formatDateKey(selectedCalendarDate)) {
+      button.classList.add("selected");
     }
 
-
-    if (
-      selectedCalendarDate &&
-      dateKey ===
-        formatDateKey(
-          selectedCalendarDate
-        )
-    ) {
-
-      button.classList.add(
-        "selected"
-      );
-
-    }
-
-
-    calendarDays.appendChild(
-      button
-    );
-
+    calendarDays.appendChild(button);
   }
 
+  const totalCells = calendarDays.children.length;
+  const remaining = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+  for (let i = 1; i <= remaining; i++) fillerCell(i);
 
-  /* =================================================
-     REMAINING CELLS
-  ================================================= */
-
-  const totalCells =
-    calendarDays.children.length;
-
-
-  const remaining =
-    totalCells % 7 === 0
-      ? 0
-      : 7 -
-        (
-          totalCells % 7
-        );
-
-
-  for (
-    let i = 1;
-    i <= remaining;
-    i++
-  ) {
-
-    const button =
-      document.createElement(
-        "button"
-      );
-
-
-    button.type =
-      "button";
-
-
-    button.className =
-      "calendar-day other-month";
-
-
-    button.textContent =
-      i;
-
-
-    button.disabled =
-      true;
-
-
-    calendarDays.appendChild(
-      button
-    );
-
-  }
-
-
-  /* =================================================
-     PREVIOUS MONTH CONTROL
-  ================================================= */
-
-  const currentMonthKey =
-    today.getFullYear() *
-      12 +
-    today.getMonth();
-
-
-  const calendarMonthKey =
-    year *
-      12 +
-    month;
-
-
-  document.getElementById(
-    "prevMonth"
-  ).disabled =
-    calendarMonthKey <=
-    currentMonthKey;
-
+  const currentMonthKey = today.getFullYear() * 12 + today.getMonth();
+  const calendarMonthKey = year * 12 + month;
+  document.getElementById("prevMonth").disabled = calendarMonthKey <= currentMonthKey;
 }
 
-
-/* =====================================================
-   FORMAT DATE KEY
-===================================================== */
-
-function formatDateKey(
-  date
-) {
-
-  const year =
-    date.getFullYear();
-
-
-  const month =
-    String(
-      date.getMonth() + 1
-    )
-      .padStart(
-        2,
-        "0"
-      );
-
-
-  const day =
-    String(
-      date.getDate()
-    )
-      .padStart(
-        2,
-        "0"
-      );
-
-
-  return `${year}-${month}-${day}`;
-
-}
-
-
-/* =====================================================
-   FORMAT DISPLAY DATE
-===================================================== */
-
-function formatDisplayDate(
-  date
-) {
-
-  return date.toLocaleDateString(
-    "en-AU",
-    {
-
-      weekday:
-        "long",
-
-      day:
-        "numeric",
-
-      month:
-        "long",
-
-      year:
-        "numeric"
-
-    }
+document.getElementById("nextMonth").addEventListener("click", () => {
+  currentCalendarMonth = new Date(
+    currentCalendarMonth.getFullYear(), currentCalendarMonth.getMonth() + 1, 1
   );
+  renderCalendar();
+});
 
-}
+document.getElementById("prevMonth").addEventListener("click", () => {
+  const today = getToday();
+  const currentMonthKey = today.getFullYear() * 12 + today.getMonth();
+  const selectedMonthKey = currentCalendarMonth.getFullYear() * 12 + currentCalendarMonth.getMonth();
+  if (selectedMonthKey <= currentMonthKey) return;
 
+  currentCalendarMonth = new Date(
+    currentCalendarMonth.getFullYear(), currentCalendarMonth.getMonth() - 1, 1
+  );
+  renderCalendar();
+});
 
 /* =====================================================
-   RENDER TIME SLOTS
+   TIME SLOTS
 ===================================================== */
 
-function renderTimeSlots(
-  date
-) {
+function emptySlotsMessage(icon, text) {
+  timeSlots.innerHTML = `
+    <div class="empty-slots">
+      <div class="empty-icon">${icon}</div>
+      <p>${text}</p>
+    </div>`;
+}
 
-  timeSlots.innerHTML =
-    "";
+function renderTimeSlots(date) {
+  timeSlots.innerHTML = "";
+  selectedDateText.textContent = formatDisplayDate(date);
 
+  const slots = availability[formatDateKey(date)] || [];
 
-  selectedDateText.textContent =
-    formatDisplayDate(
-      date
-    );
-
-
-  const todayKey =
-    formatDateKey(
-      getToday()
-    );
-
-
-  const selectedDateKey =
-    formatDateKey(
-      date
-    );
-
-
-  let availableSlots =
-    [
-      ...businessSlots
-    ];
-
-
-  /* -----------------------------------------------
-     TODAY → REMOVE PASSED TIMES
-  ----------------------------------------------- */
-
-  if (
-    selectedDateKey ===
-    todayKey
-  ) {
-
-    const currentPerthTime =
-      getCurrentTimeInTimezone(
-        perthTimezone
-      );
-
-
-    availableSlots =
-      availableSlots.filter(
-        slot =>
-          slot >
-          currentPerthTime
-      );
-
-  }
-
-
-  /* -----------------------------------------------
-     NO SLOTS
-  ----------------------------------------------- */
-
-  if (
-    availableSlots.length ===
-    0
-  ) {
-
-    timeSlots.innerHTML = `
-
-      <div class="empty-slots">
-
-        <div class="empty-icon">
-          ⏰
-        </div>
-
-        <p>
-          No appointment times remain
-          for this date. Please select
-          another date.
-        </p>
-
-      </div>
-
-    `;
-
-
+  if (slots.length === 0) {
+    emptySlotsMessage("⏰", "No appointment times remain for this date. Please select another date.");
     disableContinueDate();
-
-
     return;
-
   }
 
+  slots.forEach(slot => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "time-slot";
+    button.textContent = formatTimeInZone(slot.start, booking.timezone);
 
-  /* -----------------------------------------------
-     CREATE TIME SLOTS
-  ----------------------------------------------- */
+    if (booking.startIso === slot.start) button.classList.add("selected");
 
-  availableSlots.forEach(
-    perthTime => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".time-slot").forEach(item => item.classList.remove("selected"));
+      button.classList.add("selected");
 
-      const button =
-        document.createElement(
-          "button"
-        );
+      booking.time = slot.time;
+      booking.startIso = slot.start;
+      booking.displayTime = button.textContent;
+      enableContinueDate();
+    });
 
-
-      button.type =
-        "button";
-
-
-      button.className =
-        "time-slot";
-
-
-      const convertedTime =
-        convertPerthTimeToTimezone(
-          date,
-          perthTime,
-          booking.timezone
-        );
-
-
-      button.textContent =
-        convertedTime;
-
-
-      button.dataset.perthTime =
-        perthTime;
-
-
-      if (
-        booking.time ===
-        perthTime
-      ) {
-
-        button.classList.add(
-          "selected"
-        );
-
-      }
-
-
-      button.addEventListener(
-        "click",
-        () => {
-
-          document
-            .querySelectorAll(
-              ".time-slot"
-            )
-            .forEach(
-              item =>
-                item.classList.remove(
-                  "selected"
-                )
-            );
-
-
-          button.classList.add(
-            "selected"
-          );
-
-
-          booking.time =
-            perthTime;
-
-
-          booking.displayTime =
-            convertedTime;
-
-
-          enableContinueDate();
-
-        }
-      );
-
-
-      timeSlots.appendChild(
-        button
-      );
-
-    }
-  );
-
+    timeSlots.appendChild(button);
+  });
 }
-
-
-/* =====================================================
-   CURRENT TIME IN TIMEZONE
-===================================================== */
-
-function getCurrentTimeInTimezone(
-  timezone
-) {
-
-  const parts =
-    new Intl.DateTimeFormat(
-      "en-AU",
-      {
-
-        timeZone:
-          timezone,
-
-        hour:
-          "2-digit",
-
-        minute:
-          "2-digit",
-
-        hour12:
-          false
-
-      }
-    )
-      .formatToParts(
-        new Date()
-      );
-
-
-  let hour =
-    parts.find(
-      p =>
-        p.type ===
-        "hour"
-    ).value;
-
-
-  const minute =
-    parts.find(
-      p =>
-        p.type ===
-        "minute"
-    ).value;
-
-
-  if (
-    hour === "24"
-  ) {
-
-    hour =
-      "00";
-
-  }
-
-
-  return `${hour}:${minute}`;
-
-}
-
-
-/* =====================================================
-   CONVERT PERTH TIME TO CUSTOMER TIMEZONE
-===================================================== */
-
-function convertPerthTimeToTimezone(
-  date,
-  time,
-  targetTimezone
-) {
-
-  const [
-    hour,
-    minute
-  ] =
-    time
-      .split(":")
-      .map(Number);
-
-
-  const roughUtc =
-    Date.UTC(
-      date.getFullYear(),
-      date.getMonth(),
-      date.getDate(),
-      hour,
-      minute
-    );
-
-
-  const roughDate =
-    new Date(
-      roughUtc
-    );
-
-
-  const perthParts =
-    new Intl.DateTimeFormat(
-      "en-US",
-      {
-
-        timeZone:
-          perthTimezone,
-
-        year:
-          "numeric",
-
-        month:
-          "2-digit",
-
-        day:
-          "2-digit",
-
-        hour:
-          "2-digit",
-
-        minute:
-          "2-digit",
-
-        hour12:
-          false
-
-      }
-    )
-      .formatToParts(
-        roughDate
-      );
-
-
-  const getPart =
-    type =>
-      Number(
-        perthParts.find(
-          p =>
-            p.type ===
-            type
-        ).value
-      );
-
-
-  const perthYear =
-    getPart(
-      "year"
-    );
-
-
-  const perthMonth =
-    getPart(
-      "month"
-    ) - 1;
-
-
-  const perthDay =
-    getPart(
-      "day"
-    );
-
-
-  const perthHour =
-    getPart(
-      "hour"
-    );
-
-
-  const perthMinute =
-    getPart(
-      "minute"
-    );
-
-
-  const perthAsUTC =
-    Date.UTC(
-      perthYear,
-      perthMonth,
-      perthDay,
-      perthHour,
-      perthMinute
-    );
-
-
-  const offset =
-    perthAsUTC -
-    roughUtc;
-
-
-  const actualUtc =
-    roughUtc -
-    offset;
-
-
-  const finalDate =
-    new Date(
-      actualUtc
-    );
-
-
-  return finalDate.toLocaleTimeString(
-    "en-AU",
-    {
-
-      timeZone:
-        targetTimezone,
-
-      hour:
-        "numeric",
-
-      minute:
-        "2-digit",
-
-      hour12:
-        true
-
-    }
-  );
-
-}
-
-
-/* =====================================================
-   ENABLE / DISABLE CONTINUE
-===================================================== */
 
 function enableContinueDate() {
-
-  const button =
-    document.getElementById(
-      "continueToDetails"
-    );
-
-
-  button.disabled =
-    false;
-
-
-  button.classList.remove(
-    "disabled"
-  );
-
+  const button = document.getElementById("continueToDetails");
+  button.disabled = false;
+  button.classList.remove("disabled");
 }
-
 
 function disableContinueDate() {
-
-  const button =
-    document.getElementById(
-      "continueToDetails"
-    );
-
-
-  button.disabled =
-    true;
-
-
-  button.classList.add(
-    "disabled"
-  );
-
+  const button = document.getElementById("continueToDetails");
+  button.disabled = true;
+  button.classList.add("disabled");
 }
-
-
-/* =====================================================
-   NEXT MONTH
-===================================================== */
-
-document
-  .getElementById(
-    "nextMonth"
-  )
-  .addEventListener(
-    "click",
-    () => {
-
-      currentCalendarMonth =
-        new Date(
-          currentCalendarMonth.getFullYear(),
-          currentCalendarMonth.getMonth() + 1,
-          1
-        );
-
-
-      renderCalendar();
-
-    }
-  );
-
-
-/* =====================================================
-   PREVIOUS MONTH
-===================================================== */
-
-document
-  .getElementById(
-    "prevMonth"
-  )
-  .addEventListener(
-    "click",
-    () => {
-
-      const today =
-        getToday();
-
-
-      const currentMonthKey =
-        today.getFullYear() *
-          12 +
-        today.getMonth();
-
-
-      const selectedMonthKey =
-        currentCalendarMonth.getFullYear() *
-          12 +
-        currentCalendarMonth.getMonth();
-
-
-      if (
-        selectedMonthKey <=
-        currentMonthKey
-      ) {
-
-        return;
-
-      }
-
-
-      currentCalendarMonth =
-        new Date(
-          currentCalendarMonth.getFullYear(),
-          currentCalendarMonth.getMonth() - 1,
-          1
-        );
-
-
-      renderCalendar();
-
-    }
-  );
-
 
 /* =====================================================
    STEP 2 → STEP 3
 ===================================================== */
 
-document
-  .getElementById(
-    "continueToDetails"
-  )
-  .addEventListener(
-    "click",
-    () => {
+document.getElementById("continueToDetails").addEventListener("click", () => {
+  if (!booking.startIso) return;
+  updateBookingSummary();
+  showStep(3);
+});
 
-      if (
-        !booking.date ||
-        !booking.time
-      ) {
-
-        return;
-
-      }
-
-
-      updateBookingSummary();
-
-      showStep(3);
-
-    }
-  );
-
-
-/* =====================================================
-   BACK BUTTONS
-===================================================== */
-
-document
-  .querySelectorAll(
-    ".back-button"
-  )
-  .forEach(
-    button => {
-
-      button.addEventListener(
-        "click",
-        () => {
-
-          const back =
-            Number(
-              button.dataset.back
-            );
-
-
-          showStep(
-            back
-          );
-
-        }
-      );
-
-    }
-  );
-
-
-/* =====================================================
-   UPDATE BOOKING SUMMARY
-===================================================== */
+document.querySelectorAll(".back-button").forEach(button => {
+  button.addEventListener("click", () => showStep(Number(button.dataset.back)));
+});
 
 function updateBookingSummary() {
+  const config = consultationConfig[booking.consultationType];
 
-  const config =
-    consultationConfig[
-      booking.consultationType
-    ];
+  setText("summaryType", config.title);
 
+  const summaryIcon = document.getElementById("summaryIcon");
+  if (summaryIcon) summaryIcon.innerHTML = config.icon;
 
-  const dateObject =
-    parseDateKey(
-      booking.date
-    );
+  setText("summaryDate", formatDateInZone(booking.startIso, booking.timezone));
+  setText("summaryTime", formatTimeInZone(booking.startIso, booking.timezone));
+  setText("summaryTimezone", booking.timezoneName);
+  setText("summaryLocation", config.locationType);
+}
 
+/* =====================================================
+   STEP 3 → STEP 4
+===================================================== */
 
-  const displayDate =
-    formatDisplayDate(
-      dateObject
-    );
+function getValue(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : "";
+}
 
+document.getElementById("continueToReview").addEventListener("click", () => {
+  const form = document.getElementById("customerForm");
 
-  const displayTime =
-    convertPerthTimeToTimezone(
-      dateObject,
-      booking.time,
-      booking.timezone
-    );
-
-
-  /* -----------------------------------------------
-     STEP 3 — TYPE
-  ----------------------------------------------- */
-
-  document.getElementById(
-    "summaryType"
-  ).textContent =
-    config.title;
-
-
-  /* -----------------------------------------------
-     STEP 3 — ICON
-  ----------------------------------------------- */
-
-  const summaryIcon =
-    document.getElementById(
-      "summaryIcon"
-    );
-
-
-  if (summaryIcon) {
-
-    /*
-      Remove previous icon first
-    */
-
-    summaryIcon.innerHTML = "";
-
-    /*
-      Insert correct icon:
-
-      Online
-        → Google Meet logo
-
-      In Person
-        → Person icon
-    */
-
-    summaryIcon.innerHTML =
-      config.icon;
-
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
   }
 
+  booking.customer = {
+    firstName: getValue("firstName"),
+    lastName: getValue("lastName"),
+    email: getValue("email"),
+    phone: getValue("phone"),
+    visaType: getValue("visaType"),
+    addressLine1: getValue("addressLine1"),
+    addressLine2: getValue("addressLine2"),
+    city: getValue("city"),
+    state: getValue("state"),
+    country: getValue("country"),
+    postcode: getValue("postcode"),
+    hearAboutUs: getValue("hearAboutUs"),
+    message: getValue("message")
+  };
 
-  /* -----------------------------------------------
-     STEP 3 — DATE
-  ----------------------------------------------- */
-
-  document.getElementById(
-    "summaryDate"
-  ).textContent =
-    displayDate;
-
-
-  /* -----------------------------------------------
-     STEP 3 — TIME
-  ----------------------------------------------- */
-
-  document.getElementById(
-    "summaryTime"
-  ).textContent =
-    displayTime;
-
-
-  /* -----------------------------------------------
-     STEP 3 — TIMEZONE
-  ----------------------------------------------- */
-
-  document.getElementById(
-    "summaryTimezone"
-  ).textContent =
-    booking.timezoneName;
-
-
-  /* -----------------------------------------------
-     STEP 3 — LOCATION
-  ----------------------------------------------- */
-
-  document.getElementById(
-    "summaryLocation"
-  ).textContent =
-    config.locationType;
-
-}
-
-
-/* =====================================================
-   PARSE DATE KEY
-===================================================== */
-
-function parseDateKey(
-  dateKey
-) {
-
-  const [
-    year,
-    month,
-    day
-  ] =
-    dateKey
-      .split("-")
-      .map(Number);
-
-
-  return new Date(
-    year,
-    month - 1,
-    day
-  );
-
-}
-
-
-/* =====================================================
-   CUSTOMER FORM → REVIEW
-===================================================== */
-
-document
-  .getElementById(
-    "continueToReview"
-  )
-  .addEventListener(
-    "click",
-    () => {
-
-      const form =
-        document.getElementById(
-          "customerForm"
-        );
-
-
-      if (
-        !form.checkValidity()
-      ) {
-
-        form.reportValidity();
-
-        return;
-
-      }
-
-
-      booking.customer.firstName =
-        document.getElementById(
-          "firstName"
-        ).value.trim();
-
-
-      booking.customer.lastName =
-        document.getElementById(
-          "lastName"
-        ).value.trim();
-
-
-      booking.customer.email =
-        document.getElementById(
-          "email"
-        ).value.trim();
-
-
-      booking.customer.phone =
-        document.getElementById(
-          "phone"
-        ).value.trim();
-
-
-      booking.customer.visaType =
-        document.getElementById(
-          "visaType"
-        ).value;
-
-
-      booking.customer.message =
-        document.getElementById(
-          "message"
-        ).value.trim();
-
-
-      updateReview();
-
-      showStep(4);
-
-    }
-  );
-
-
-/* =====================================================
-   UPDATE REVIEW
-===================================================== */
+  updateReview();
+  showStep(4);
+});
 
 function updateReview() {
+  const config = consultationConfig[booking.consultationType];
 
-  const config =
-    consultationConfig[
-      booking.consultationType
-    ];
-
-
-  const dateObject =
-    parseDateKey(
-      booking.date
-    );
-
-
-  const displayDate =
-    formatDisplayDate(
-      dateObject
-    );
-
-
-  const displayTime =
-    convertPerthTimeToTimezone(
-      dateObject,
-      booking.time,
-      booking.timezone
-    );
-
-
-  document.getElementById(
-    "reviewType"
-  ).textContent =
-    config.title;
-
-
-  document.getElementById(
-    "reviewDate"
-  ).textContent =
-    displayDate;
-
-
-  document.getElementById(
-    "reviewTime"
-  ).textContent =
-    displayTime;
-
-
-  document.getElementById(
-    "reviewTimezone"
-  ).textContent =
-    booking.timezoneName;
-
-
-  document.getElementById(
-    "reviewLocation"
-  ).textContent =
-    config.reviewLocation;
-
-
-  document.getElementById(
-    "reviewCustomer"
-  ).textContent =
-    `${booking.customer.firstName} ${booking.customer.lastName}`;
-
-
-  document.getElementById(
-    "reviewEmail"
-  ).textContent =
-    booking.customer.email;
-
+  setText("reviewType", config.title);
+  setText("reviewDate", formatDateInZone(booking.startIso, booking.timezone));
+  setText("reviewTime", formatTimeInZone(booking.startIso, booking.timezone));
+  setText("reviewTimezone", booking.timezoneName);
+  setText("reviewLocation", config.reviewLocation);
+  setText("reviewCustomer", `${booking.customer.firstName} ${booking.customer.lastName}`);
+  setText("reviewEmail", booking.customer.email);
 }
 
-
 /* =====================================================
-   STEP 4 → PAYMENT
+   STEP 4 → STEP 5
 ===================================================== */
 
-document
-  .getElementById(
-    "continueToPayment"
-  )
-  .addEventListener(
-    "click",
-    () => {
+document.getElementById("continueToPayment").addEventListener("click", () => {
+  const config = consultationConfig[booking.consultationType];
+  const time = formatTimeInZone(booking.startIso, booking.timezone);
 
-      const config =
-        consultationConfig[
-          booking.consultationType
-        ];
+  setText("paymentSummaryType", config.title);
+  setText("paymentSummaryDate", formatDateInZone(booking.startIso, booking.timezone));
+  setText("paymentSummaryTime", `${time} · ${booking.timezoneName}`);
+  setText("paymentSummaryLocation", config.reviewLocation);
 
-
-      const dateObject =
-        parseDateKey(
-          booking.date
-        );
-
-
-      const displayDate =
-        formatDisplayDate(
-          dateObject
-        );
-
-
-      const displayTime =
-        convertPerthTimeToTimezone(
-          dateObject,
-          booking.time,
-          booking.timezone
-        );
-
-
-      document.getElementById(
-        "paymentSummaryType"
-      ).textContent =
-        config.title;
-
-
-      document.getElementById(
-        "paymentSummaryDate"
-      ).textContent =
-        displayDate;
-
-
-      document.getElementById(
-        "paymentSummaryTime"
-      ).textContent =
-        `${displayTime} · ${booking.timezoneName}`;
-
-
-      document.getElementById(
-        "paymentSummaryLocation"
-      ).textContent =
-        config.reviewLocation;
-
-
-      showStep(5);
-
-    }
-  );
-
+  showStep(5);
+});
 
 /* =====================================================
-   DEMO PAYMENT
+   PAY BUTTON
+   Abhi: slot hold karta hai (payment baad mein judega)
 ===================================================== */
 
-document
-  .getElementById(
-    "payButton"
-  )
-  .addEventListener(
-    "click",
-    () => {
+const payButton = document.getElementById("payButton");
+const payButtonDefaultHtml = payButton.innerHTML;
 
-      const button =
-        document.getElementById(
-          "payButton"
-        );
+function resetPayButton() {
+  payButton.disabled = false;
+  payButton.innerHTML = payButtonDefaultHtml;
+}
 
+payButton.addEventListener("click", async () => {
+  payButton.disabled = true;
+  payButton.innerHTML = "<span>Processing...</span><span>...</span>";
 
-      button.disabled =
-        true;
+  try {
+    const res = await fetch("/api/book/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        start: booking.startIso,
+        consultationType: booking.consultationType,
+        timezone: booking.timezone,
+        customer: booking.customer
+      })
+    });
 
+    const data = await res.json().catch(() => ({}));
 
-      button.innerHTML = `
-
-        <span>
-          Processing payment...
-        </span>
-
-        <span>
-          ...
-        </span>
-
-      `;
-
-
-      setTimeout(
-        () => {
-
-          showSuccess();
-
-        },
-        1200
-      );
-
+    if (res.status === 409) {
+      alert("Sorry, that time was just taken by someone else. Please choose another time.");
+      resetPayButton();
+      resetSelectedSlot();
+      selectedDateText.textContent = "Select a date";
+      emptySlotsMessage("🕐", "Select an available date to see appointment times.");
+      availabilityPromise = loadAvailability();
+      await availabilityPromise;
+      renderCalendar();
+      showStep(2);
+      return;
     }
-  );
 
+    if (!res.ok) {
+      throw new Error(data.error || "Booking failed");
+    }
+
+    // TODO: yahan OnlinePay payment page par redirect hoga
+    showSuccess();
+
+  } catch (err) {
+    console.error(err);
+    alert("Something went wrong: " + err.message + ". Please try again.");
+    resetPayButton();
+  }
+});
 
 /* =====================================================
    SUCCESS
 ===================================================== */
 
 function showSuccess() {
+  steps.forEach(step => step.classList.remove("active-step"));
+  progressSteps.forEach(step => step.classList.remove("active", "completed"));
+  document.getElementById("successStep").classList.add("active-step");
 
-  steps.forEach(
-    step => {
+  const config = consultationConfig[booking.consultationType];
+  const time = formatTimeInZone(booking.startIso, booking.timezone);
 
-      step.classList.remove(
-        "active-step"
-      );
+  setText("successType", config.title);
+  setText("successDate", formatDateInZone(booking.startIso, booking.timezone));
+  setText("successTime", `${time} · ${getTimezoneShortName(booking.timezone)}`);
+  setText("successLocation", config.successLocation);
 
-    }
-  );
-
-
-  progressSteps.forEach(
-    step => {
-
-      step.classList.remove(
-        "active",
-        "completed"
-      );
-
-    }
-  );
-
-
-  document
-    .getElementById(
-      "successStep"
-    )
-    .classList.add(
-      "active-step"
-    );
-
-
-  const config =
-    consultationConfig[
-      booking.consultationType
-    ];
-
-
-  const dateObject =
-    parseDateKey(
-      booking.date
-    );
-
-
-  const displayDate =
-    formatDisplayDate(
-      dateObject
-    );
-
-
-  const displayTime =
-    convertPerthTimeToTimezone(
-      dateObject,
-      booking.time,
-      booking.timezone
-    );
-
-
-  document.getElementById(
-    "successType"
-  ).textContent =
-    config.title;
-
-
-  document.getElementById(
-    "successDate"
-  ).textContent =
-    displayDate;
-
-
-  document.getElementById(
-    "successTime"
-  ).textContent =
-    `${displayTime} · ${getTimezoneShortName(
-      booking.timezone
-    )}`;
-
-
-  document.getElementById(
-    "successLocation"
-  ).textContent =
-    config.successLocation;
-
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
-
 
 /* =====================================================
    INITIALISE
 ===================================================== */
 
 updateAppointmentInformation();
-
 updateTimezoneLabels();
-
-renderCalendar();
-
 disableContinueDate();
+availabilityPromise.then(renderCalendar);
