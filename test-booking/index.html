@@ -15,26 +15,452 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
+
+  <style>
+    /* ==================================================
+       BDV WEBSITE HEADER
+       Scoped only to header
+    ================================================== */
+
+    .bdv-site-header {
+      width: 100%;
+      background: #ffffff;
+      border-bottom: 1px solid rgba(16, 47, 80, 0.10);
+      position: relative;
+      z-index: 1000;
+      font-family: "Inter", sans-serif;
+    }
+
+    .bdv-header-inner {
+      width: min(1400px, calc(100% - 80px));
+      min-height: 88px;
+      margin: 0 auto;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 35px;
+    }
+
+    .bdv-site-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .bdv-site-logo img {
+      display: block;
+      width: 205px;
+      height: auto;
+    }
+
+    .bdv-site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 27px;
+    }
+
+    .bdv-site-nav a {
+      position: relative;
+
+      color: #102f50;
+      text-decoration: none;
+
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+
+      white-space: nowrap;
+
+      transition:
+        color 0.25s ease,
+        opacity 0.25s ease;
+    }
+
+    .bdv-site-nav a:hover {
+      color: #c79a4d;
+    }
+
+    .bdv-site-nav .bdv-language-link {
+      font-weight: 600;
+    }
+
+    .bdv-site-nav .bdv-book-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      min-height: 45px;
+      padding: 0 22px;
+
+      background: #102f50;
+      color: #ffffff;
+
+      border: 1px solid #102f50;
+      border-radius: 3px;
+
+      font-size: 13px;
+      font-weight: 600;
+
+      transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+    }
+
+    .bdv-site-nav .bdv-book-btn:hover {
+      background: #c79a4d;
+      border-color: #c79a4d;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+
+    /* ==================================================
+       BDV WEBSITE FOOTER
+       Scoped only to footer
+    ================================================== */
+
+    .bdv-site-footer {
+      width: 100%;
+      background: #102f50;
+      color: #ffffff;
+
+      font-family: "Inter", sans-serif;
+
+      margin-top: 80px;
+    }
+
+    .bdv-footer-main {
+      width: min(1400px, calc(100% - 80px));
+      margin: 0 auto;
+
+      padding: 70px 0 55px;
+
+      display: grid;
+
+      grid-template-columns:
+        minmax(250px, 1.5fr)
+        minmax(150px, 0.8fr)
+        minmax(180px, 0.9fr)
+        minmax(220px, 1fr);
+
+      gap: 55px;
+    }
+
+    .bdv-footer-brand {
+      max-width: 330px;
+    }
+
+    .bdv-footer-logo {
+      display: inline-flex;
+      text-decoration: none;
+      margin-bottom: 22px;
+    }
+
+    .bdv-footer-logo img {
+      display: block;
+      width: 205px;
+      height: auto;
+    }
+
+    .bdv-footer-brand p {
+      margin: 0;
+
+      color: rgba(255, 255, 255, 0.72);
+
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .bdv-footer-socials {
+      margin-top: 24px;
+    }
+
+    .bdv-footer-socials a {
+      color: #ffffff;
+      text-decoration: none;
+
+      font-size: 12px;
+      font-weight: 600;
+
+      transition: color 0.25s ease;
+    }
+
+    .bdv-footer-socials a:hover {
+      color: #c79a4d;
+    }
+
+    .bdv-footer-column h4 {
+      margin: 0 0 22px;
+
+      color: #ffffff;
+
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .bdv-footer-column ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .bdv-footer-column li {
+      margin-bottom: 12px;
+    }
+
+    .bdv-footer-column a {
+      color: rgba(255, 255, 255, 0.68);
+      text-decoration: none;
+
+      font-size: 12px;
+      line-height: 1.6;
+
+      transition: color 0.25s ease;
+    }
+
+    .bdv-footer-column a:hover {
+      color: #c79a4d;
+    }
+
+    .bdv-footer-contact p {
+      margin: 0 0 15px;
+
+      color: rgba(255, 255, 255, 0.68);
+
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .bdv-footer-contact p a {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .bdv-footer-contact p a:hover {
+      color: #c79a4d;
+    }
+
+
+    /* ==================================================
+       FOOTER BOTTOM
+    ================================================== */
+
+    .bdv-footer-bottom {
+      width: min(1400px, calc(100% - 80px));
+      margin: 0 auto;
+
+      min-height: 72px;
+
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 25px;
+    }
+
+    .bdv-footer-bottom p {
+      margin: 0;
+
+      color: rgba(255, 255, 255, 0.48);
+
+      font-size: 11px;
+    }
+
+    .bdv-footer-legal {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+
+      gap: 24px;
+
+      flex-wrap: wrap;
+    }
+
+    .bdv-footer-legal a {
+      color: rgba(255, 255, 255, 0.48);
+      text-decoration: none;
+
+      font-size: 11px;
+
+      transition: color 0.25s ease;
+    }
+
+    .bdv-footer-legal a:hover {
+      color: #c79a4d;
+    }
+
+
+    /* ==================================================
+       RESPONSIVE HEADER
+    ================================================== */
+
+    @media (max-width: 1100px) {
+
+      .bdv-header-inner {
+        width: min(100% - 50px, 1400px);
+      }
+
+      .bdv-site-nav {
+        gap: 18px;
+      }
+
+      .bdv-site-nav a {
+        font-size: 12px;
+      }
+
+      .bdv-site-logo img {
+        width: 185px;
+      }
+
+    }
+
+
+    /* ==================================================
+       TABLET
+    ================================================== */
+
+    @media (max-width: 900px) {
+
+      .bdv-header-inner {
+        min-height: 76px;
+        width: calc(100% - 36px);
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 18px 0;
+      }
+
+      .bdv-site-nav {
+        width: 100%;
+
+        justify-content: flex-start;
+
+        gap: 16px;
+
+        flex-wrap: wrap;
+      }
+
+      .bdv-site-nav a {
+        font-size: 12px;
+      }
+
+      .bdv-site-nav .bdv-book-btn {
+        min-height: 40px;
+        padding: 0 17px;
+      }
+
+
+      .bdv-footer-main {
+        width: calc(100% - 36px);
+
+        grid-template-columns:
+          1fr 1fr;
+
+        gap: 45px 35px;
+
+        padding: 55px 0 45px;
+      }
+
+      .bdv-footer-bottom {
+        width: calc(100% - 36px);
+
+        padding: 20px 0;
+
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .bdv-footer-legal {
+        justify-content: flex-start;
+        gap: 15px;
+      }
+
+    }
+
+
+    /* ==================================================
+       MOBILE
+    ================================================== */
+
+    @media (max-width: 600px) {
+
+      .bdv-header-inner {
+        width: calc(100% - 28px);
+      }
+
+      .bdv-site-logo img {
+        width: 175px;
+      }
+
+      .bdv-site-nav {
+        gap: 13px;
+      }
+
+      .bdv-site-nav a {
+        font-size: 11px;
+      }
+
+      .bdv-site-nav .bdv-book-btn {
+        width: 100%;
+        margin-top: 4px;
+      }
+
+
+      .bdv-footer-main {
+        width: calc(100% - 28px);
+
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+        padding: 45px 0 35px;
+      }
+
+      .bdv-footer-brand {
+        max-width: 100%;
+      }
+
+      .bdv-footer-bottom {
+        width: calc(100% - 28px);
+      }
+
+      .bdv-footer-legal {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+    }
+
+  </style>
 </head>
 
 <body>
 
 <div class="booking-page">
 
+
   <!-- ==================================================
        HEADER
        BDV WEBSITE HEADER
   ================================================== -->
 
-  <header class="booking-header">
+  <header class="bdv-site-header">
 
-    <div class="site-header-inner">
+    <div class="bdv-header-inner">
 
       <!-- LOGO -->
 
       <a
-        class="site-logo"
         href="../index.html"
+        class="bdv-site-logo"
         aria-label="Big Dream Education & Visa Services"
       >
 
@@ -49,7 +475,7 @@
       <!-- NAVIGATION -->
 
       <nav
-        class="site-nav"
+        class="bdv-site-nav"
         aria-label="Main navigation"
       >
 
@@ -79,14 +505,14 @@
 
         <a
           href="../language/index.html"
-          class="language-link"
+          class="bdv-language-link"
         >
           LANGUAGECERT
         </a>
 
         <a
           href="../book-a-consultation/index.html"
-          class="book-nav-btn"
+          class="bdv-book-btn"
         >
           Book a Consultation
         </a>
@@ -1987,17 +2413,17 @@
        BDV WEBSITE FOOTER
   ================================================== -->
 
-  <footer class="booking-footer">
+  <footer class="bdv-site-footer">
 
-    <div class="footer-main">
+    <div class="bdv-footer-main">
 
       <!-- BRAND -->
 
-      <div class="footer-brand">
+      <div class="bdv-footer-brand">
 
         <a
           href="../index.html"
-          class="footer-logo"
+          class="bdv-footer-logo"
         >
 
           <img
@@ -2015,7 +2441,7 @@
         </p>
 
 
-        <div class="footer-socials">
+        <div class="bdv-footer-socials">
 
           <a
             href="https://www.instagram.com/bigdreamvisa/"
@@ -2033,7 +2459,7 @@
 
       <!-- QUICK LINKS -->
 
-      <div class="footer-column">
+      <div class="bdv-footer-column">
 
         <h4>
           Quick Links
@@ -2074,7 +2500,7 @@
           <li>
             <a
               href="../test-booking/index.html"
-              class="test-booking-link"
+              class="bdv-test-booking-link"
             >
               Test Booking System
             </a>
@@ -2087,7 +2513,7 @@
 
       <!-- INFORMATION -->
 
-      <div class="footer-column">
+      <div class="bdv-footer-column">
 
         <h4>
           Information
@@ -2126,7 +2552,7 @@
 
       <!-- CONTACT -->
 
-      <div class="footer-column footer-contact">
+      <div class="bdv-footer-column bdv-footer-contact">
 
         <h4>
           Contact Us
@@ -2159,14 +2585,14 @@
 
     <!-- FOOTER BOTTOM -->
 
-    <div class="footer-bottom">
+    <div class="bdv-footer-bottom">
 
       <p>
         © Big Dream Education & Visa Services
       </p>
 
 
-      <div class="footer-legal">
+      <div class="bdv-footer-legal">
 
         <a href="../consumer-guide/index.html">
           Migration Agent Consumer Guide
