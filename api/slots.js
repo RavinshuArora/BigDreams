@@ -1,4 +1,5 @@
 const { neon } = require('@neondatabase/serverless');
+const { getBusy } = require('./_busy');
 
 // ---- Settings (yahan se hours badal sakte ho) ----
 const OFFSET_HOURS = 8;       // Perth = UTC+8, daylight saving nahi hota
@@ -19,7 +20,6 @@ module.exports = async (req, res) => {
   try {
     const sql = neon(process.env.DATABASE_URL);
 
-    // Jo pending booking ka time nikal chuka, use cancel karo (slot free)
     await sql`update bookings set status = 'cancelled'
               where status = 'pending' and expires_at < now()`;
 
@@ -30,7 +30,9 @@ module.exports = async (req, res) => {
     const now = Date.now();
     const earliest = now + MIN_NOTICE_HOURS * 3600 * 1000;
 
-    // Perth ki aaj ki date
+    // Calendar ka busy time (fail ho to khali list, slots phir bhi dikhte hain)
+    const busy = (await getBusy(now, now + (DAYS_AHEAD + 2) * 86400000)) || [];
+
     const perthNow = new Date(now + OFFSET_HOURS * 3600 * 1000);
     const y = perthNow.getUTCFullYear();
     const m = perthNow.getUTCMonth();
@@ -38,17 +40,19 @@ module.exports = async (req, res) => {
 
     const days = [];
     for (let i = 0; i <= DAYS_AHEAD; i++) {
-      const dayStart = Date.UTC(y, m, d + i);        // Perth ki date (midnight)
+      const dayStart = Date.UTC(y, m, d + i);
       const dayObj = new Date(dayStart);
-      const dow = dayObj.getUTCDay();                // 0 = Sunday, 6 = Saturday
-      if (dow === 0 || dow === 6) continue;          // weekend band
+      const dow = dayObj.getUTCDay();
+      if (dow === 0 || dow === 6) continue;
 
       const slots = [];
       for (let t = OPEN_HOUR * 60; t + SLOT_MIN <= CLOSE_HOUR * 60; t += SLOT_MIN) {
         const startMs = dayStart + t * 60000 - OFFSET_HOURS * 3600000;
+        const endMs = startMs + SLOT_MIN * 60000;
         const iso = new Date(startMs).toISOString();
-        if (startMs < earliest) continue;            // bahut paas ka slot nahi
-        if (takenSet.has(iso)) continue;             // pehle se booked
+        if (startMs < earliest) continue;
+        if (takenSet.has(iso)) continue;
+        if (busy.some(b => startMs < b.end && endMs > b.start)) continue;
         slots.push({ start: iso, label: label(Math.floor(t / 60), t % 60) });
       }
       if (slots.length) {
