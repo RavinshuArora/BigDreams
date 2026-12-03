@@ -68,6 +68,8 @@ module.exports = async (req, res) => {
     const endIso = new Date(startMs + SLOT_MIN * 60000).toISOString();
 
     const details = {
+      firstName: firstName,
+      lastName: lastName,
       addressLine1: clean(c.addressLine1, 200),
       addressLine2: clean(c.addressLine2, 200),
       city: clean(c.city, 100),
