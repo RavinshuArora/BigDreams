@@ -95,6 +95,13 @@ module.exports = async (req, res) => {
       return res.status(429).json({ error: 'Too many pending bookings. Please try again in a few minutes.' });
     }
 
+        // Booking se thik pehle calendar dobara check
+    const endMsCheck = startMs + SLOT_MIN * 60000;
+    const busyNow = await getBusy(startMs, endMsCheck, true);
+    if (busyNow && busyNow.some(b => startMs < b.end && endMsCheck > b.start)) {
+      return res.status(409).json({ error: 'That time has just been taken.' });
+    }
+    
     const rows = await sql`
       insert into bookings
         (start_time, end_time, name, email, phone, visa_type, status,
