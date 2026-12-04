@@ -13,7 +13,8 @@ const booking = {
   timezone: "Australia/Perth",
   timezoneName: "Perth — AWST (UTC+8)",
   customer: {},
-  price: 101
+  price: 101,
+  bookingId: null    // /api/book/ se milta hai
 };
 
 /* ---------- ICONS ---------- */
@@ -199,6 +200,7 @@ consultationCards.forEach(card => {
 });
 
 function resetSelectedSlot() {
+  booking.bookingId = null;
   booking.date = null;
   booking.time = null;
   booking.startIso = null;
@@ -472,6 +474,7 @@ document.getElementById("continueToReview").addEventListener("click", () => {
     message: getValue("message")
   };
 
+  booking.bookingId = null; // details badle to naya hold banega
   updateReview();
   showStep(4);
 });
@@ -493,67 +496,91 @@ function updateReview() {
 ===================================================== */
 
 document.getElementById("continueToPayment").addEventListener("click", () => {
-  const config = consultationConfig[booking.consultationType];
-  const time = formatTimeInZone(booking.startIso, booking.timezone);
-
-  setText("paymentSummaryType", config.title);
-  setText("paymentSummaryDate", formatDateInZone(booking.startIso, booking.timezone));
-  setText("paymentSummaryTime", `${time} · ${booking.timezoneName}`);
-  setText("paymentSummaryLocation", config.reviewLocation);
-
+  fillPaymentSummary();
+  showPaymentMessage("");
   showStep(5);
 });
 
 /* =====================================================
    PAY BUTTON
-   Abhi: slot hold karta hai (payment baad mein judega)
+   1. /api/book/  -> slot hold (pending booking)
+   2. /api/pay/   -> Westpac checkout, phir Westpac ke secure page par redirect
+   Card details sirf Westpac ke page par daali jaati hain.
 ===================================================== */
 
 const payButton = document.getElementById("payButton");
 const payButtonDefaultHtml = payButton.innerHTML;
+const STORAGE_KEY = "bdvBooking";
 
 function resetPayButton() {
   payButton.disabled = false;
   payButton.innerHTML = payButtonDefaultHtml;
 }
 
+function showPaymentMessage(text) {
+  const el = document.getElementById("paymentMessage");
+  if (!el) return;
+  el.textContent = text;
+  el.hidden = !text;
+}
+
+async function startOver(message) {
+  alert(message);
+  booking.bookingId = null;
+  resetPayButton();
+  resetSelectedSlot();
+  selectedDateText.textContent = "Select a date";
+  emptySlotsMessage("🕐", "Select an available date to see appointment times.");
+  availabilityPromise = loadAvailability();
+  await availabilityPromise;
+  renderCalendar();
+  showStep(2);
+}
+
 payButton.addEventListener("click", async () => {
   payButton.disabled = true;
   payButton.innerHTML = "<span>Processing...</span><span>...</span>";
+  showPaymentMessage("");
 
   try {
-    const res = await fetch("/api/book/", {
+    // 1. Slot hold (agar pehle se hold nahi hai)
+    if (!booking.bookingId) {
+      const res = await fetch("/api/book/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          start: booking.startIso,
+          consultationType: booking.consultationType,
+          timezone: booking.timezone,
+          customer: booking.customer
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (res.status === 409) {
+        return startOver("Sorry, that time was just taken by someone else. Please choose another time.");
+      }
+      if (!res.ok) throw new Error(data.error || "Booking failed");
+      booking.bookingId = data.bookingId;
+    }
+
+    // 2. Westpac checkout
+    const payRes = await fetch("/api/pay/", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        start: booking.startIso,
-        consultationType: booking.consultationType,
-        timezone: booking.timezone,
-        customer: booking.customer
-      })
+      body: JSON.stringify({ bookingId: booking.bookingId })
     });
+    const payData = await payRes.json().catch(() => ({}));
 
-    const data = await res.json().catch(() => ({}));
-
-    if (res.status === 409) {
-      alert("Sorry, that time was just taken by someone else. Please choose another time.");
-      resetPayButton();
-      resetSelectedSlot();
-      selectedDateText.textContent = "Select a date";
-      emptySlotsMessage("🕐", "Select an available date to see appointment times.");
-      availabilityPromise = loadAvailability();
-      await availabilityPromise;
-      renderCalendar();
-      showStep(2);
-      return;
+    if (payRes.status === 410) {
+      return startOver(payData.error || "Your time slot hold has expired. Please choose a time again.");
     }
+    if (!payRes.ok || !payData.url) throw new Error(payData.error || "Could not start payment");
 
-    if (!res.ok) {
-      throw new Error(data.error || "Booking failed");
-    }
+    // Wapas aane par summary dikhane ke liye
+    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(booking)); } catch (e) {}
 
-    // TODO: yahan OnlinePay payment page par redirect hoga
-    showSuccess();
+    window.location.href = payData.url;
 
   } catch (err) {
     console.error(err);
@@ -561,6 +588,58 @@ payButton.addEventListener("click", async () => {
     resetPayButton();
   }
 });
+
+function fillPaymentSummary() {
+  const config = consultationConfig[booking.consultationType];
+  const time = formatTimeInZone(booking.startIso, booking.timezone);
+  setText("paymentSummaryType", config.title);
+  setText("paymentSummaryDate", formatDateInZone(booking.startIso, booking.timezone));
+  setText("paymentSummaryTime", `${time} · ${booking.timezoneName}`);
+  setText("paymentSummaryLocation", config.reviewLocation);
+}
+
+// Westpac se wapas aane par (?booking=...&result=paid|processing|failed|cancelled)
+function handlePaymentReturn() {
+  const params = new URLSearchParams(window.location.search);
+  const result = params.get("result");
+  const returnedId = params.get("booking");
+  if (!result || !returnedId) return false;
+
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null"); } catch (e) {}
+  if (saved && String(saved.bookingId) === returnedId) Object.assign(booking, saved);
+  const haveDetails = !!(saved && booking.startIso);
+
+  history.replaceState(null, "", window.location.pathname);
+
+  if (result === "paid" || result === "processing") {
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    if (haveDetails) {
+      showSuccess();
+    } else {
+      steps.forEach(step => step.classList.remove("active-step"));
+      progressSteps.forEach(step => step.classList.remove("active", "completed"));
+      document.getElementById("successStep").classList.add("active-step");
+    }
+    if (result === "processing") {
+      setText("successNote", "Your payment was received. We're finalising your booking and will email your confirmation shortly.");
+    }
+    return true;
+  }
+
+  // failed / cancelled: payment page par wapas, dobara try kar sakte hain
+  if (haveDetails) {
+    updateAppointmentInformation();
+    fillPaymentSummary();
+    showStep(5);
+    showPaymentMessage(result === "cancelled"
+      ? "Payment was cancelled. Your time is still held for a few minutes. You can try again."
+      : "Your payment didn't go through and you have not been charged. Please try again or use a different card.");
+    return true;
+  }
+  alert("Your payment didn't go through. Please start your booking again.");
+  return false;
+}
 
 /* =====================================================
    SUCCESS
@@ -589,4 +668,5 @@ function showSuccess() {
 updateAppointmentInformation();
 updateTimezoneLabels();
 disableContinueDate();
+handlePaymentReturn();
 availabilityPromise.then(renderCalendar);
