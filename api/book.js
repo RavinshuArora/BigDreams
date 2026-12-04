@@ -1,5 +1,6 @@
 const { neon } = require('@neondatabase/serverless');
 const { getBusy } = require('./_busy');
+const { holdToken } = require('./_hold');
 
 // slots.js wali settings, dono jagah same rakhna
 const OFFSET_HOURS = 8;        // Perth = UTC+8
@@ -113,7 +114,7 @@ module.exports = async (req, res) => {
          ${type}, ${JSON.stringify(details)}::jsonb)
       returning id`;
 
-    return res.status(200).json({ ok: true, bookingId: rows[0].id });
+    return res.status(200).json({ ok: true, bookingId: rows[0].id, holdToken: holdToken(rows[0].id) });
 
   } catch (err) {
     // Unique index: slot pehle se kisi ne le liya
