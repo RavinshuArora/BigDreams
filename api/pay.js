@@ -85,8 +85,9 @@ module.exports = async (req, res) => {
     return res.status(200).json({ ok: true, url: co.url });
   } catch (err) {
     console.error('PAY ERROR:', (err && err.message) || err);
-    // Test mode mein asli wajah browser alert mein bhi dikhegi (live mein nahi)
-    const detail = !isLive() && err && err.message ? ' [' + err.message + ']' : '';
+    // Test mode mein, ya ONLINEPAY_DEBUG=1 ho to, asli wajah browser alert mein dikhegi
+    const showDetail = !isLive() || process.env.ONLINEPAY_DEBUG === '1';
+    const detail = showDetail && err && err.message ? ' [' + err.message + ']' : '';
     return res.status(500).json({ error: 'Could not start payment' + detail });
   }
 };
