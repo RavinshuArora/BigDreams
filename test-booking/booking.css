@@ -2355,3 +2355,15 @@ select:focus-visible {
     text-align: center;
   }
 }
+
+/* Payment error / info message (Westpac return) */
+.payment-message {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff4f2;
+  border: 1px solid #f5c2b8;
+  color: #8a2a1a;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
