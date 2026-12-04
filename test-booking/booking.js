@@ -14,8 +14,48 @@ const booking = {
   timezoneName: "Perth — AWST (UTC+8)",
   customer: {},
   price: 101,
-  bookingId: null    // /api/book/ se milta hai
+  bookingId: null,   // /api/book/ se milta hai
+  holdToken: null
 };
+
+/* =====================================================
+   SLOT HOLD RELEASE
+   Payment ke bina wapas jaane par apna hold turant free karo,
+   taaki wahi slot phir se dikhe.
+===================================================== */
+
+const STORAGE_KEY = "bdvBooking";
+let releasePromise = Promise.resolve();
+
+function sendRelease(id, token) {
+  if (!id || !token) return Promise.resolve();
+  return fetch("/api/release/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ bookingId: id, holdToken: token }),
+    keepalive: true
+  }).catch(() => {});
+}
+
+function releaseHold() {
+  const id = booking.bookingId;
+  const token = booking.holdToken;
+  booking.bookingId = null;
+  booking.holdToken = null;
+  try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  if (id && token) releasePromise = sendRelease(id, token);
+  return releasePromise;
+}
+
+// Westpac page se browser Back ya refresh karke aaye: purana hold chhodo
+(function releaseStaleHold() {
+  if (new URLSearchParams(window.location.search).get("result")) return;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
+    sessionStorage.removeItem(STORAGE_KEY);
+    if (saved && saved.bookingId) releasePromise = sendRelease(saved.bookingId, saved.holdToken);
+  } catch (e) {}
+})();
 
 /* ---------- ICONS ---------- */
 
@@ -92,6 +132,7 @@ function perthHHMM(iso) {
 }
 
 async function loadAvailability() {
+  await releasePromise; // pehle apna hold free ho, phir slots lao
   try {
     const res = await fetch("/api/slots/", { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -160,7 +201,21 @@ function getTimezoneShortName(timezone) {
    STEP NAVIGATION
 ===================================================== */
 
+function refreshCalendar() {
+  availabilityPromise = loadAvailability();
+  availabilityPromise.then(() => {
+    renderCalendar();
+    if (selectedCalendarDate) renderTimeSlots(selectedCalendarDate);
+  });
+}
+
 function showStep(stepNumber) {
+  // Review se pehle wale step par wapas: hold chhodo aur slots refresh karo
+  if (stepNumber < 4 && booking.bookingId) {
+    releaseHold();
+    if (stepNumber === 2) refreshCalendar();
+  }
+
   steps.forEach(step => step.classList.remove("active-step"));
 
   progressSteps.forEach((step, index) => {
@@ -200,7 +255,7 @@ consultationCards.forEach(card => {
 });
 
 function resetSelectedSlot() {
-  booking.bookingId = null;
+  if (booking.bookingId) releaseHold();
   booking.date = null;
   booking.time = null;
   booking.startIso = null;
@@ -218,6 +273,7 @@ document.getElementById("continueToDate").addEventListener("click", async () => 
   showStep(2);
   updateTimezoneLabels();
 
+  availabilityPromise = loadAvailability(); // hamesha taaza slots
   await availabilityPromise;
   renderCalendar();
 
@@ -474,7 +530,7 @@ document.getElementById("continueToReview").addEventListener("click", () => {
     message: getValue("message")
   };
 
-  booking.bookingId = null; // details badle to naya hold banega
+  if (booking.bookingId) releaseHold(); // details badle to naya hold banega
   updateReview();
   showPaymentMessage("");
   showStep(4);
@@ -501,8 +557,6 @@ function updateReview() {
 
 const payButton = document.getElementById("continueToPayment"); // Review step ka button
 const payButtonDefaultHtml = payButton.innerHTML;
-const STORAGE_KEY = "bdvBooking";
-
 function resetPayButton() {
   payButton.disabled = false;
   payButton.innerHTML = payButtonDefaultHtml;
@@ -518,6 +572,7 @@ function showPaymentMessage(text) {
 async function startOver(message) {
   alert(message);
   booking.bookingId = null;
+  booking.holdToken = null;
   resetPayButton();
   resetSelectedSlot();
   selectedDateText.textContent = "Select a date";
@@ -553,6 +608,7 @@ payButton.addEventListener("click", async () => {
       }
       if (!res.ok) throw new Error(data.error || "Booking failed");
       booking.bookingId = data.bookingId;
+      booking.holdToken = data.holdToken;
     }
 
     // 2. Westpac checkout
@@ -653,3 +709,8 @@ updateTimezoneLabels();
 disableContinueDate();
 handlePaymentReturn();
 availabilityPromise.then(renderCalendar);
+
+// Westpac page se browser Back dabaya (page cache se aaya): button theek karo
+window.addEventListener("pageshow", event => {
+  if (event.persisted) resetPayButton();
+});
