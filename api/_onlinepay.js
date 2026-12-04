@@ -38,9 +38,13 @@ async function call(method, path, body) {
   try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
 
   if (!resp.ok) {
-    const msg = (data && (data.message || data.error || data.details)) || text.slice(0, 300);
-    const err = new Error('OnlinePay ' + method + ' ' + path + ' failed (' + resp.status + '): ' +
-      (typeof msg === 'string' ? msg : JSON.stringify(msg)));
+    let msg = (data && (data.message || data.error)) || text.slice(0, 300);
+    if (typeof msg !== 'string') msg = JSON.stringify(msg);
+    // Westpac "details" mein batata hai kaunsa field galat hai
+    if (data && data.details) {
+      msg = msg.split('. Examine')[0] + ' | DETAILS: ' + JSON.stringify(data.details).slice(0, 800);
+    }
+    const err = new Error('OnlinePay ' + method + ' ' + path + ' failed (' + resp.status + '): ' + msg);
     err.status = resp.status;
     throw err;
   }
