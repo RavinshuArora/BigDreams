@@ -1,5 +1,5 @@
 const { neon } = require('@neondatabase/serverless');
-const { PRICE_CENTS, createCheckout, toCountryCode } = require('./_onlinepay');
+const { PRICE_CENTS, isLive, createCheckout, toCountryCode } = require('./_onlinepay');
 
 // POST { bookingId } -> Westpac checkout banata hai, { url } deta hai.
 // Card details kabhi is server par nahi aati: customer Westpac ke page par pay karta hai.
@@ -84,7 +84,9 @@ module.exports = async (req, res) => {
 
     return res.status(200).json({ ok: true, url: co.url });
   } catch (err) {
-    console.error(err);
-    return res.status(500).json({ error: 'Could not start payment. Please try again.' });
+    console.error('PAY ERROR:', (err && err.message) || err);
+    // Test mode mein asli wajah browser alert mein bhi dikhegi (live mein nahi)
+    const detail = !isLive() && err && err.message ? ' [' + err.message + ']' : '';
+    return res.status(500).json({ error: 'Could not start payment' + detail });
   }
 };
