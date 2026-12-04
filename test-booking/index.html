@@ -84,14 +84,7 @@
 
     <div class="progress-step" data-step="4">
       <div class="step-circle">4</div>
-      <span>Review</span>
-    </div>
-
-    <div class="progress-line"></div>
-
-    <div class="progress-step" data-step="5">
-      <div class="step-circle">5</div>
-      <span>Payment</span>
+      <span>Review &amp; Pay</span>
     </div>
 
   </div>
@@ -1713,6 +1706,13 @@
 
       <!-- CONTINUE -->
 
+      <p id="paymentMessage" class="payment-message" role="alert" hidden></p>
+
+      <p class="demo-note">
+        You'll be taken to Westpac's secure payment page to enter your card
+        details, then brought back here. We never see or store your card number.
+      </p>
+
       <button
         id="continueToPayment"
         class="primary-button"
@@ -1720,7 +1720,7 @@
       >
 
         <span>
-          Continue to Payment
+          Pay A$101 Securely
         </span>
 
         <span class="arrow">
@@ -1732,263 +1732,7 @@
     </section>
 
 
-    <!-- ==================================================
-         STEP 5
-    ================================================== -->
 
-    <section id="step5" class="booking-step">
-
-      <div class="step-heading">
-
-        <div>
-
-          <div class="eyebrow">
-            PAYMENT
-          </div>
-
-          <h1>
-            Secure your consultation
-          </h1>
-
-          <p>
-            Complete your payment to confirm your appointment.
-          </p>
-
-        </div>
-
-      </div>
-
-
-      <div class="payment-layout">
-
-
-        <!-- PAYMENT CARD -->
-
-        <div class="payment-card">
-
-          <div class="payment-security">
-
-            <div class="lock-icon">
-              🔒
-            </div>
-
-            <div>
-
-              <strong>
-                Secure payment
-              </strong>
-
-              <span>
-                Your payment information is securely processed.
-              </span>
-
-            </div>
-
-          </div>
-
-
-          <div class="demo-payment">
-
-            <div class="demo-label">
-              PAYMENT DETAILS
-            </div>
-
-
-            <div class="fake-card">
-
-              <div class="fake-card-top">
-
-                <span>
-                  BIG DREAM
-                </span>
-
-                <span>
-                  CARD
-                </span>
-
-              </div>
-
-
-              <div class="fake-card-number">
-                •••• •••• •••• 4242
-              </div>
-
-
-              <div class="fake-card-bottom">
-
-                <span>
-                  CARDHOLDER
-                </span>
-
-                <span>
-                  12/30
-                </span>
-
-              </div>
-
-            </div>
-
-
-            <p class="demo-note">
-
-              You'll be taken to Westpac's secure payment page to enter
-              your card details. We never see or store your card number.
-
-            </p>
-
-          </div>
-
-
-          <p id="paymentMessage" class="payment-message" role="alert" hidden></p>
-
-          <button
-            id="payButton"
-            class="primary-button payment-button"
-            type="button"
-          >
-
-            <span>
-              Pay A$101 & Confirm Booking
-            </span>
-
-            <span>
-              →
-            </span>
-
-          </button>
-
-        </div>
-
-
-        <!-- FINAL SUMMARY -->
-
-        <aside class="final-summary">
-
-          <span class="summary-title">
-            BOOKING SUMMARY
-          </span>
-
-
-          <!-- ==================================================
-               FINAL SUMMARY ICON
-          ================================================== -->
-
-          <div
-            id="paymentSummaryIcon"
-            class="final-summary-icon online-summary-icon"
-            aria-hidden="true"
-          >
-
-            <!-- ONLINE -->
-
-            <svg
-              id="paymentOnlineIcon"
-              viewBox="0 0 48 48"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-
-              <path
-                d="M8 13.5C8 11.0147 10.0147 9 12.5 9H28.5C30.9853 9 33 11.0147 33 13.5V34.5C33 36.9853 30.9853 39 28.5 39H12.5C10.0147 39 8 36.9853 8 34.5V13.5Z"
-                fill="currentColor"
-                opacity="0.95"
-              />
-
-              <path
-                d="M33 19L40.5 14.5C41.1667 14.1 42 14.58 42 15.3573V32.6427C42 33.42 41.1667 33.9 40.5 33.5L33 29V19Z"
-                fill="currentColor"
-                opacity="0.75"
-              />
-
-              <path
-                d="M16 17H25"
-                stroke="white"
-                stroke-width="2.4"
-                stroke-linecap="round"
-              />
-
-              <path
-                d="M16 24H25"
-                stroke="white"
-                stroke-width="2.4"
-                stroke-linecap="round"
-              />
-
-              <path
-                d="M16 31H21"
-                stroke="white"
-                stroke-width="2.4"
-                stroke-linecap="round"
-                opacity="0.75"
-              />
-
-            </svg>
-
-
-            <!-- IN PERSON -->
-
-            <svg
-              id="paymentPersonIcon"
-              class="hidden-icon"
-              viewBox="0 0 48 48"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-
-              <circle
-                cx="24"
-                cy="15"
-                r="7"
-                fill="currentColor"
-              />
-
-              <path
-                d="M10 39C10 31.268 16.268 25 24 25C31.732 25 38 31.268 38 39"
-                fill="currentColor"
-              />
-
-            </svg>
-
-          </div>
-
-
-          <h3 id="paymentSummaryType">
-            Online Consultation
-          </h3>
-
-
-          <p id="paymentSummaryDate">
-            —
-          </p>
-
-
-          <p id="paymentSummaryTime">
-            —
-          </p>
-
-
-          <p id="paymentSummaryLocation">
-            Google Meet
-          </p>
-
-
-          <div class="final-total">
-
-            <span>
-              Total
-            </span>
-
-            <strong>
-              A$101
-            </strong>
-
-          </div>
-
-        </aside>
-
-      </div>
-
-    </section>
 
 
     <!-- ==================================================
