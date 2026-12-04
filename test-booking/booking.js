@@ -42,7 +42,7 @@ function releaseHold() {
   const token = booking.holdToken;
   booking.bookingId = null;
   booking.holdToken = null;
-  try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
   if (id && token) releasePromise = sendRelease(id, token);
   return releasePromise;
 }
@@ -51,9 +51,12 @@ function releaseHold() {
 (function releaseStaleHold() {
   if (new URLSearchParams(window.location.search).get("result")) return;
   try {
-    const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
-    sessionStorage.removeItem(STORAGE_KEY);
-    if (saved && saved.bookingId) releasePromise = sendRelease(saved.bookingId, saved.holdToken);
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    localStorage.removeItem(STORAGE_KEY);
+    if (saved && saved.bookingId) {
+      console.log("Releasing previous slot hold", saved.bookingId);
+      releasePromise = sendRelease(saved.bookingId, saved.holdToken);
+    }
   } catch (e) {}
 })();
 
@@ -589,6 +592,8 @@ payButton.addEventListener("click", async () => {
   showPaymentMessage("");
 
   try {
+    await releasePromise; // purana hold pehle poora free ho
+
     // 1. Slot hold (agar pehle se hold nahi hai)
     if (!booking.bookingId) {
       const res = await fetch("/api/book/", {
@@ -625,7 +630,7 @@ payButton.addEventListener("click", async () => {
     if (!payRes.ok || !payData.url) throw new Error(payData.error || "Could not start payment");
 
     // Wapas aane par summary dikhane ke liye
-    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(booking)); } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(booking)); } catch (e) {}
 
     window.location.href = payData.url;
 
@@ -644,14 +649,14 @@ function handlePaymentReturn() {
   if (!result || !returnedId) return false;
 
   let saved = null;
-  try { saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null"); } catch (e) {}
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (e) {}
   if (saved && String(saved.bookingId) === returnedId) Object.assign(booking, saved);
   const haveDetails = !!(saved && booking.startIso);
 
   history.replaceState(null, "", window.location.pathname);
 
   if (result === "paid" || result === "processing") {
-    try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
     if (haveDetails) {
       showSuccess();
     } else {
@@ -665,14 +670,23 @@ function handlePaymentReturn() {
     return true;
   }
 
-  // failed / cancelled: review step par wapas, dobara try kar sakte hain
+  // failed / cancelled: hold turant chhodo (slot phir dikhega),
+  // review step par wapas; Pay dobara dabane par naya hold banega
+  if (saved && saved.bookingId) {
+    releasePromise = sendRelease(saved.bookingId, saved.holdToken);
+    availabilityPromise = loadAvailability();
+  }
+  booking.bookingId = null;
+  booking.holdToken = null;
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+
   if (haveDetails) {
     updateAppointmentInformation();
     updateBookingSummary();
     updateReview();
     showStep(4);
     showPaymentMessage(result === "cancelled"
-      ? "Payment was cancelled. Your time is still held for a few minutes. You can try again."
+      ? "Payment was cancelled and you have not been charged. You can try again."
       : "Your payment didn't go through and you have not been charged. Please try again or use a different card.");
     return true;
   }
