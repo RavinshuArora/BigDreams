@@ -30,13 +30,15 @@ module.exports = async (req, res) => {
         const r = await verifyAndConfirm(bookingId);
         if (r.paid) return res.status(200).json({ ok: true, released: false, paid: true });
       } catch (err) {
-        console.error('release: payment check failed, keeping hold', err.message);
-        return res.status(200).json({ ok: true, released: false });
+        // Check fail hua to bhi slot chhod do. Agar baad mein payment aayi,
+        // to pay-return / webhook booking ko wapas le lete hain.
+        console.error('release: payment check failed, releasing anyway', bookingId, err.message);
       }
     }
 
     await sql`update bookings set status = 'cancelled'
               where id = ${bookingId} and status = 'pending' and paid_at is null`;
+    console.log('release: slot freed for booking', bookingId);
     return res.status(200).json({ ok: true, released: true });
   } catch (err) {
     console.error(err);
