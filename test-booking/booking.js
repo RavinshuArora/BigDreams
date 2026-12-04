@@ -476,6 +476,7 @@ document.getElementById("continueToReview").addEventListener("click", () => {
 
   booking.bookingId = null; // details badle to naya hold banega
   updateReview();
+  showPaymentMessage("");
   showStep(4);
 });
 
@@ -492,23 +493,13 @@ function updateReview() {
 }
 
 /* =====================================================
-   STEP 4 → STEP 5
-===================================================== */
-
-document.getElementById("continueToPayment").addEventListener("click", () => {
-  fillPaymentSummary();
-  showPaymentMessage("");
-  showStep(5);
-});
-
-/* =====================================================
    PAY BUTTON
    1. /api/book/  -> slot hold (pending booking)
    2. /api/pay/   -> Westpac checkout, phir Westpac ke secure page par redirect
    Card details sirf Westpac ke page par daali jaati hain.
 ===================================================== */
 
-const payButton = document.getElementById("payButton");
+const payButton = document.getElementById("continueToPayment"); // Review step ka button
 const payButtonDefaultHtml = payButton.innerHTML;
 const STORAGE_KEY = "bdvBooking";
 
@@ -589,15 +580,6 @@ payButton.addEventListener("click", async () => {
   }
 });
 
-function fillPaymentSummary() {
-  const config = consultationConfig[booking.consultationType];
-  const time = formatTimeInZone(booking.startIso, booking.timezone);
-  setText("paymentSummaryType", config.title);
-  setText("paymentSummaryDate", formatDateInZone(booking.startIso, booking.timezone));
-  setText("paymentSummaryTime", `${time} · ${booking.timezoneName}`);
-  setText("paymentSummaryLocation", config.reviewLocation);
-}
-
 // Westpac se wapas aane par (?booking=...&result=paid|processing|failed|cancelled)
 function handlePaymentReturn() {
   const params = new URLSearchParams(window.location.search);
@@ -627,11 +609,12 @@ function handlePaymentReturn() {
     return true;
   }
 
-  // failed / cancelled: payment page par wapas, dobara try kar sakte hain
+  // failed / cancelled: review step par wapas, dobara try kar sakte hain
   if (haveDetails) {
     updateAppointmentInformation();
-    fillPaymentSummary();
-    showStep(5);
+    updateBookingSummary();
+    updateReview();
+    showStep(4);
     showPaymentMessage(result === "cancelled"
       ? "Payment was cancelled. Your time is still held for a few minutes. You can try again."
       : "Your payment didn't go through and you have not been charged. Please try again or use a different card.");
