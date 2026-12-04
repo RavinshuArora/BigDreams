@@ -31,16 +31,19 @@ module.exports = async (req, res) => {
     const site = (process.env.SITE_URL || 'https://www.bigdreamvisa.com.au').replace(/\/$/, '');
     const id = encodeURIComponent(String(b.id));
 
+    // Westpac ki length limits ke hisaab se kaato
+    const cut = (v, n) => String(v || '').trim().slice(0, n);
     const billing = {
-      first_name: d.firstName || '',
-      last_name: d.lastName || '',
-      address_1: d.addressLine1 || d.city || '',
-      city: d.city || '',
-      state: d.state || '',
-      postal_code: d.postcode || '',
+      first_name: cut(d.firstName, 22),
+      last_name: cut(d.lastName, 22),
+      address_1: cut(d.addressLine1 || d.city, 40),
+      city: cut(d.city, 28),
+      state: cut(d.state, 35),
+      postal_code: cut(d.postcode, 10),
       country_code: toCountryCode(d.country)
     };
-    if (d.addressLine2) billing.address_2 = d.addressLine2;
+    if (d.addressLine2) billing.address_2 = cut(d.addressLine2, 40);
+    Object.keys(billing).forEach(k => { if (!billing[k]) delete billing[k]; });
 
     const payload = {
       entity_id: process.env.ONLINEPAY_ENTITY_ID,
@@ -59,6 +62,7 @@ module.exports = async (req, res) => {
       },
       configurations: {
         card: {
+          mode: '3DS_PAYMENT',
           shopper_interaction: 'ECOMMERCE',
           payment_contract_id: process.env.ONLINEPAY_PPC_ID,
           capture_now: true,
@@ -67,7 +71,7 @@ module.exports = async (req, res) => {
             enabled: true,
             threeds_contract_id: process.env.ONLINEPAY_3DS_ID,
             transaction_mode: 'S',
-            total_items: 1
+            total_items: '01'   // Westpac ko 2-digit text chahiye
           }
         }
       }
