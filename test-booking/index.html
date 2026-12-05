@@ -1663,7 +1663,7 @@
             CONSULTATION FEE
           </span>
 
-          <div class="price">
+          <div class="price" id="priceBig">
             A$101
           </div>
 
@@ -1680,12 +1680,17 @@
               Consultation
             </span>
 
-            <strong>
+            <strong id="priceBase">
               A$101.00
             </strong>
 
           </div>
 
+
+          <div class="price-line" id="discountLine" hidden>
+            <span id="discountLabel">Coupon</span>
+            <strong id="priceDiscount">-A$0.00</strong>
+          </div>
 
           <div class="price-line total">
 
@@ -1693,10 +1698,20 @@
               Total
             </span>
 
-            <strong>
+            <strong id="priceTotal">
               A$101.00
             </strong>
 
+          </div>
+
+          <!-- COUPON -->
+          <div class="coupon-box">
+            <label for="couponInput">Have a coupon code?</label>
+            <div class="coupon-row">
+              <input type="text" id="couponInput" placeholder="Enter code" autocomplete="off" maxlength="40" />
+              <button type="button" id="couponApply" class="coupon-button">Apply</button>
+            </div>
+            <p id="couponMessage" class="coupon-message" hidden></p>
           </div>
 
         </div>
@@ -1719,7 +1734,7 @@
         type="button"
       >
 
-        <span>
+        <span id="payButtonText">
           Pay A$101 Securely
         </span>
 
