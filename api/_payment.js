@@ -20,10 +20,10 @@ async function verifyAndConfirm(bookingId) {
   const b = rows[0];
 
   if (b.status === 'confirmed') return { paid: true, confirmed: true, already: true };
-  if (!b.checkout_id) return { paid: false, confirmed: false, error: 'No payment started' };
 
   // 1. Westpac se checkout aur transaction padho
   if (!b.paid_at) {
+    if (!b.checkout_id) return { paid: false, confirmed: false, error: 'No payment started' };
     const co = await getCheckout(b.checkout_id);
     if (!isLive()) console.log('OnlinePay checkout', JSON.stringify(co));
 
