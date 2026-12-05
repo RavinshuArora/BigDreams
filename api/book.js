@@ -64,6 +64,9 @@ module.exports = async (req, res) => {
     if (!phone) {
       return res.status(400).json({ error: 'Please enter your phone number.' });
     }
+    if (c.consumerGuide !== true) {
+      return res.status(400).json({ error: 'Please read and accept the Consumer Guide.' });
+    }
 
     const type = body.consultationType === 'inperson' ? 'inperson' : 'online';
     const startIso = new Date(startMs).toISOString();
@@ -80,7 +83,9 @@ module.exports = async (req, res) => {
       postcode: clean(c.postcode, 20),
       hearAboutUs: clean(c.hearAboutUs, 100),
       message: clean(c.message, 2000),
-      customerTimezone: clean(body.timezone, 60)
+      customerTimezone: clean(body.timezone, 60),
+      consumerGuideAccepted: c.consumerGuide === true,
+      consumerGuideAcceptedAt: c.consumerGuide === true ? new Date().toISOString() : null
     };
 
     const sql = neon(process.env.DATABASE_URL);
