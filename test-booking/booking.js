@@ -1,730 +1,2426 @@
-/* =====================================================
-   BIG DREAM CONSULTATION BOOKING
-   Slots   : /api/slots/
-   Booking : /api/book/
-===================================================== */
+:root {
+  --navy: #102f50;
+  --navy-dark: #0b2340;
+  --navy-light: #21496f;
 
-const booking = {
-  consultationType: "online",
-  date: null,        // Perth date, e.g. 2026-12-03
-  time: null,        // Perth time, e.g. 11:00
-  startIso: null,    // exact slot start (UTC)
-  displayTime: null,
-  timezone: "Australia/Perth",
-  timezoneName: "Perth — AWST (UTC+8)",
-  customer: {},
-  price: 101,
-  bookingId: null,   // /api/book/ se milta hai
-  holdToken: null
-};
+  --gold: #c79a4d;
+  --gold-dark: #ad813b;
+  --gold-light: #ead7ae;
 
-/* =====================================================
-   SLOT HOLD RELEASE
-   Payment ke bina wapas jaane par apna hold turant free karo,
-   taaki wahi slot phir se dikhe.
-===================================================== */
+  --orange: #f28c28;
 
-const STORAGE_KEY = "bdvBooking";
-let releasePromise = Promise.resolve();
+  --text: #16202b;
+  --muted: #667487;
+  --light-text: #8a96a5;
 
-function sendRelease(id, token) {
-  if (!id || !token) return Promise.resolve();
-  return fetch("/api/release/", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ bookingId: id, holdToken: token }),
-    keepalive: true
-  }).catch(() => {});
+  --border: #e4e9ef;
+  --bg: #f5f7fa;
+  --white: #ffffff;
+
+  --green: #18865b;
+  --green-light: #e9f7f0;
+
+  --shadow:
+    0 25px 80px rgba(16, 47, 80, 0.10);
+
+  --radius: 24px;
 }
 
-function releaseHold() {
-  const id = booking.bookingId;
-  const token = booking.holdToken;
-  booking.bookingId = null;
-  booking.holdToken = null;
-  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-  if (id && token) releasePromise = sendRelease(id, token);
-  return releasePromise;
+
+/* ======================================================
+   RESET
+====================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-// Westpac page se browser Back ya refresh karke aaye: purana hold chhodo
-(function releaseStaleHold() {
-  if (new URLSearchParams(window.location.search).get("result")) return;
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    localStorage.removeItem(STORAGE_KEY);
-    if (saved && saved.bookingId) {
-      console.log("Releasing previous slot hold", saved.bookingId);
-      releasePromise = sendRelease(saved.bookingId, saved.holdToken);
-    }
-  } catch (e) {}
-})();
-
-/* ---------- ICONS ---------- */
-
-const googleMeetIcon = `
-<svg class="consultation-svg-icon google-meet-icon" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-  <path d="M8 12h21c2.21 0 4 1.79 4 4v16c0 2.21-1.79 4-4 4H8c-2.21 0-4-1.79-4-4V16c0-2.21 1.79-4 4-4Z" fill="#4285F4"/>
-  <path d="M15 12h14c2.21 0 4 1.79 4 4v16c0 2.21-1.79 4-4 4H15V12Z" fill="#34A853"/>
-  <path d="M33 19.5 42 14v20l-9-5.5v-9Z" fill="#FBBC04"/>
-  <path d="M33 19.5 42 14v8.2l-9 5.5v-8.2Z" fill="#EA4335"/>
-</svg>`;
-
-const personIcon = `
-<svg class="consultation-svg-icon person-icon" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="24" cy="15" r="8" fill="currentColor"/>
-  <path d="M10 40c1.7-8.3 6.4-13 14-13s12.3 4.7 14 13H10Z" fill="currentColor"/>
-</svg>`;
-
-const consultationConfig = {
-  online: {
-    title: "Online Consultation",
-    appointmentTitle: "Online Google Meeting",
-    icon: googleMeetIcon,
-    locationType: "Online",
-    locationText: "Google Meet link will be provided by email.",
-    reviewLocation: "Google Meet",
-    successLocation: "Google Meet"
-  },
-  inperson: {
-    title: "In-Person Consultation",
-    appointmentTitle: "In-Person Office Consultation",
-    icon: personIcon,
-    locationType: "In Person",
-    locationText: "Big Dream office · 2/3 Lawrence Avenue, West Perth WA 6005",
-    reviewLocation: "Big Dream Office",
-    successLocation: "2/3 Lawrence Avenue, West Perth WA 6005"
-  }
-};
-
-/* ---------- ELEMENTS ---------- */
-
-const steps = document.querySelectorAll(".booking-step");
-const progressSteps = document.querySelectorAll(".progress-step");
-const consultationCards = document.querySelectorAll(".consultation-card");
-const timezoneSelect = document.getElementById("timezoneSelect");
-const calendarDays = document.getElementById("calendarDays");
-const calendarMonth = document.getElementById("calendarMonth");
-const calendarTimezone = document.getElementById("calendarTimezone");
-const selectedDateText = document.getElementById("selectedDateText");
-const slotTimezone = document.getElementById("slotTimezone");
-const timeSlots = document.getElementById("timeSlots");
-
-function setText(id, text) {
-  const el = document.getElementById(id);
-  if (el) el.textContent = text;
+html {
+  scroll-behavior: smooth;
 }
 
-function getToday() {
-  return new Date();
+body {
+  font-family: "Inter", sans-serif;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(242, 140, 40, 0.06),
+      transparent 32%
+    ),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
 }
 
-let currentCalendarMonth = new Date(getToday().getFullYear(), getToday().getMonth(), 1);
-let selectedCalendarDate = null;
-
-/* =====================================================
-   LIVE AVAILABILITY (from /api/slots/)
-===================================================== */
-
-let availability = {};        // { "2026-12-03": [ { time: "11:00", start: "...Z" } ] }
-let availabilityError = false;
-
-function perthHHMM(iso) {
-  const d = new Date(new Date(iso).getTime() + 8 * 3600 * 1000);
-  return String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0");
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
-async function loadAvailability() {
-  await releasePromise; // pehle apna hold free ho, phir slots lao
-  try {
-    const res = await fetch("/api/slots/", { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-
-    const map = {};
-    (data.days || []).forEach(day => {
-      map[day.date] = day.slots.map(s => ({ time: perthHHMM(s.start), start: s.start }));
-    });
-
-    availability = map;
-    availabilityError = false;
-
-    const firstDate = Object.keys(map).sort()[0];
-    if (firstDate) {
-      const [y, m] = firstDate.split("-").map(Number);
-      currentCalendarMonth = new Date(y, m - 1, 1);
-    }
-  } catch (err) {
-    console.error("Could not load slots", err);
-    availability = {};
-    availabilityError = true;
-  }
+button {
+  border: 0;
 }
 
-let availabilityPromise = loadAvailability();
-
-/* =====================================================
-   FORMAT HELPERS
-===================================================== */
-
-function formatDateKey(date) {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(242, 140, 40, 0.20);
+  outline-offset: 2px;
 }
 
-function formatDisplayDate(date) {
-  return date.toLocaleDateString("en-AU", {
-    weekday: "long", day: "numeric", month: "long", year: "numeric"
-  });
+
+/* ======================================================
+   PAGE
+====================================================== */
+
+.booking-page {
+  width: 100%;
+  min-height: 100vh;
 }
 
-function formatTimeInZone(iso, tz) {
-  return new Date(iso).toLocaleTimeString("en-AU", {
-    timeZone: tz, hour: "numeric", minute: "2-digit", hour12: true
-  });
+
+/* ======================================================
+   HEADER
+====================================================== */
+
+.booking-header {
+  width: min(1180px, calc(100% - 40px));
+  margin: 28px auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
 }
 
-function formatDateInZone(iso, tz) {
-  return new Date(iso).toLocaleDateString("en-AU", {
-    timeZone: tz, weekday: "long", day: "numeric", month: "long", year: "numeric"
-  });
+.booking-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
 }
 
-function getTimezoneShortName(timezone) {
-  const parts = new Intl.DateTimeFormat("en-AU", {
-    timeZone: timezone, timeZoneName: "short"
-  }).formatToParts(new Date());
-  const zone = parts.find(p => p.type === "timeZoneName");
-  return zone ? zone.value : timezone;
+.booking-brand img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
 }
 
-/* =====================================================
-   STEP NAVIGATION
-===================================================== */
-
-function refreshCalendar() {
-  availabilityPromise = loadAvailability();
-  availabilityPromise.then(() => {
-    renderCalendar();
-    if (selectedCalendarDate) renderTimeSlots(selectedCalendarDate);
-  });
+.booking-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
 }
 
-function showStep(stepNumber) {
-  // Review se pehle wale step par wapas: hold chhodo aur slots refresh karo
-  if (stepNumber < 4 && booking.bookingId) {
-    releaseHold();
-    if (stepNumber === 2) refreshCalendar();
-  }
-
-  steps.forEach(step => step.classList.remove("active-step"));
-
-  progressSteps.forEach((step, index) => {
-    const n = index + 1;
-    step.classList.remove("active", "completed");
-    if (n === stepNumber) step.classList.add("active");
-    else if (n < stepNumber) step.classList.add("completed");
-  });
-
-  const target = document.getElementById(`step${stepNumber}`);
-  if (target) target.classList.add("active-step");
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+.booking-brand-text span {
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
 }
 
-progressSteps.forEach(step => {
-  step.addEventListener("click", () => {
-    const targetStep = Number(step.dataset.step);
-    const activeStep = document.querySelector(".booking-step.active-step");
-    if (!activeStep) return;
-    const currentStep = Number(activeStep.id.replace("step", ""));
-    if (targetStep < currentStep) showStep(targetStep);
-  });
-});
-
-/* =====================================================
-   CONSULTATION SELECTION
-===================================================== */
-
-consultationCards.forEach(card => {
-  card.addEventListener("click", () => {
-    consultationCards.forEach(item => item.classList.remove("selected"));
-    card.classList.add("selected");
-    booking.consultationType = card.dataset.type;
-    resetSelectedSlot();
-  });
-});
-
-function resetSelectedSlot() {
-  if (booking.bookingId) releaseHold();
-  booking.date = null;
-  booking.time = null;
-  booking.startIso = null;
-  booking.displayTime = null;
-  selectedCalendarDate = null;
-  disableContinueDate();
+.booking-brand-text small {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
 }
 
-/* =====================================================
-   STEP 1 → STEP 2
-===================================================== */
+.secure-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 
-document.getElementById("continueToDate").addEventListener("click", async () => {
-  updateAppointmentInformation();
-  showStep(2);
-  updateTimezoneLabels();
+  padding: 9px 14px;
 
-  availabilityPromise = loadAvailability(); // hamesha taaza slots
-  await availabilityPromise;
-  renderCalendar();
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
 
-  if (availabilityError) {
-    selectedDateText.textContent = "Could not load times. Please refresh the page.";
-  }
-});
+  border-radius: 999px;
 
-function updateAppointmentInformation() {
-  const config = consultationConfig[booking.consultationType];
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
 
-  const appointmentIcon = document.getElementById("appointmentIcon");
-  if (appointmentIcon) appointmentIcon.innerHTML = config.icon;
+  box-shadow: 0 8px 30px rgba(16, 47, 80, 0.05);
+}
 
-  setText("appointmentTitle", config.appointmentTitle);
-  setText("appointmentLocationText", config.locationText);
+.secure-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 4px rgba(24, 134, 91, 0.10);
+}
 
-  const locationElement = document.getElementById("appointmentLocation");
-  if (locationElement) {
-    locationElement.classList.remove("online-location", "inperson-location");
-    locationElement.classList.add(
-      booking.consultationType === "online" ? "online-location" : "inperson-location"
+
+/* ======================================================
+   PROGRESS
+====================================================== */
+
+.progress-wrapper {
+  width: min(1000px, calc(100% - 50px));
+  margin: 48px auto 26px;
+
+  display: flex;
+  align-items: center;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #9aa5b1;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.step-circle {
+  width: 30px;
+  height: 30px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #dce2e9;
+  background: #fff;
+
+  color: #8d98a6;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  transition: all 0.25s ease;
+}
+
+.progress-step.active {
+  color: var(--navy);
+}
+
+.progress-step.active .step-circle {
+  color: #fff;
+  background: var(--navy);
+  border-color: var(--navy);
+  box-shadow: 0 6px 18px rgba(16, 47, 80, 0.18);
+}
+
+.progress-line {
+  height: 1px;
+  flex: 1;
+  min-width: 25px;
+  margin: 0 10px;
+  background: #dce2e9;
+}
+
+
+/* ======================================================
+   MAIN CONTAINER
+====================================================== */
+
+.booking-container {
+  width: min(1100px, calc(100% - 40px));
+  margin: 0 auto 40px;
+
+  background: var(--white);
+
+  border-radius: var(--radius);
+
+  border: 1px solid rgba(16, 47, 80, 0.07);
+
+  box-shadow: var(--shadow);
+
+  overflow: hidden;
+}
+
+.booking-step {
+  display: none;
+  padding: 50px 52px 54px;
+}
+
+.booking-step.active-step {
+  display: block;
+}
+
+
+/* ======================================================
+   EYEBROW
+====================================================== */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--orange);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.16em;
+
+  margin-bottom: 12px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--orange);
+}
+
+
+/* ======================================================
+   INTRO
+====================================================== */
+
+.intro {
+  max-width: 920px;
+}
+
+.intro h1,
+.step-heading h1 {
+  color: var(--navy);
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+
+.intro > p {
+  max-width: 850px;
+  margin-top: 18px;
+
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.intro h2 {
+  margin-top: 35px;
+
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.intro h2 + p {
+  margin-top: 10px;
+}
+
+
+/* ======================================================
+   CONSULTATION GRID
+====================================================== */
+
+.consultation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+
+  margin-top: 30px;
+}
+
+.consultation-card {
+  position: relative;
+
+  min-height: 235px;
+
+  padding: 26px;
+
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+
+  background: #fff;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease;
+}
+
+.consultation-card:hover {
+  transform: translateY(-3px);
+  border-color: #c9d3de;
+  box-shadow: 0 16px 45px rgba(16, 47, 80, 0.08);
+}
+
+.consultation-card.selected {
+  border-color: var(--navy);
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff 0%,
+      #f8fafc 100%
     );
-  }
+  box-shadow:
+    0 14px 40px rgba(16, 47, 80, 0.10),
+    inset 0 0 0 1px rgba(16, 47, 80, 0.05);
 }
 
-/* =====================================================
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.option-icon {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--navy);
+
+  background: #f0f4f8;
+
+  border-radius: 13px;
+
+  transition: all 0.2s ease;
+}
+
+.option-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.consultation-card.selected .option-icon {
+  color: #fff;
+  background: var(--navy);
+}
+
+.selected-check {
+  width: 25px;
+  height: 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #e9eef3;
+  color: transparent;
+
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.consultation-card.selected .selected-check {
+  color: #fff;
+  background: var(--orange);
+}
+
+.card-content {
+  margin-top: 22px;
+}
+
+.card-label {
+  display: inline-flex;
+
+  padding: 5px 8px;
+
+  border-radius: 999px;
+
+  background: #f6f7f9;
+
+  color: #7a8795;
+
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.consultation-card.selected .card-label {
+  color: var(--orange);
+  background: rgba(242, 140, 40, 0.10);
+}
+
+.card-content h2 {
+  margin-top: 11px;
+
+  color: var(--navy);
+
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.card-content p {
+  max-width: 470px;
+
+  margin-top: 9px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.card-meta {
+  margin-top: 17px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+.card-meta strong {
+  color: var(--navy);
+}
+
+
+/* ======================================================
+   CONSULTANT STRIP
+====================================================== */
+
+.consultant-strip {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+
+  gap: 17px;
+
+  margin-top: 22px;
+
+  padding: 18px 20px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      100deg,
+      #fbfcfd,
+      #ffffff
+    );
+}
+
+.consultant-avatar {
+  position: relative;
+
+  width: 58px;
+  height: 58px;
+
+  flex: 0 0 auto;
+
+  overflow: hidden;
+
+  border-radius: 50%;
+
+  background: #eef2f5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.consultant-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-fallback {
+  position: absolute;
+
+  color: var(--navy);
+
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.consultant-info {
+  min-width: 0;
+}
+
+.small-label {
+  display: block;
+
+  color: #8b96a3;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+}
+
+.consultant-info > strong {
+  display: block;
+
+  margin-top: 5px;
+
+  color: var(--navy);
+
+  font-size: 14px;
+}
+
+.consultant-info p {
+  margin-top: 5px;
+
+  color: var(--muted);
+
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.fee-box {
+  text-align: right;
+}
+
+.fee-box span {
+  display: block;
+
+  color: #8b96a3;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+}
+
+.fee-box strong {
+  display: block;
+
+  margin-top: 5px;
+
+  color: var(--navy);
+
+  font-size: 21px;
+}
+
+
+/* ======================================================
+   BUTTONS
+====================================================== */
+
+.primary-button {
+  width: 100%;
+  min-height: 54px;
+
+  margin-top: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 19px 0 22px;
+
+  border-radius: 12px;
+
+  color: #fff;
+
+  background:
+    linear-gradient(
+      100deg,
+      var(--navy-dark),
+      var(--navy)
+    );
+
+  font-size: 12px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 12px 25px rgba(16, 47, 80, 0.16);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.primary-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 32px rgba(16, 47, 80, 0.22);
+}
+
+.primary-button .arrow {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.primary-button.disabled,
+.primary-button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.secure-note {
+  margin-top: 13px;
+
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+
+  color: #8994a1;
+
+  font-size: 10px;
+}
+
+
+/* ======================================================
+   STEP HEADING
+====================================================== */
+
+.step-heading {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 20px;
+
+  margin-bottom: 27px;
+}
+
+.step-heading-content {
+  flex: 1;
+}
+
+.back-button {
+  flex: 0 0 auto;
+
+  margin-top: 5px;
+
+  padding: 8px 0;
+
+  background: transparent;
+
+  color: var(--muted);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.back-button:hover {
+  color: var(--navy);
+}
+
+.step-heading p {
+  margin-top: 12px;
+
+  color: var(--muted);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* ======================================================
+   APPOINTMENT INFO
+====================================================== */
+
+.appointment-info {
+  margin-top: 18px;
+
+  padding: 18px 20px;
+
+  border: 1px solid #e3e8ee;
+
+  border-radius: 15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fbfcfd 0%,
+      #f7f9fb 100%
+    );
+}
+
+.appointment-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--navy);
+
+  font-size: 13px;
+}
+
+.appointment-title span {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  color: #fff;
+
+  background: var(--navy);
+
+  font-size: 11px;
+}
+
+.appointment-credentials {
+  margin-top: 10px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  color: var(--muted);
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.info-separator {
+  color: #c0c7d0;
+}
+
+.appointment-meta {
+  margin-top: 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--navy);
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.meta-separator {
+  color: #a4adb7;
+}
+
+.appointment-location {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  margin-top: 12px;
+
+  padding-top: 12px;
+
+  border-top: 1px dashed #dbe1e8;
+
+  color: var(--muted);
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.location-icon {
+  color: var(--orange);
+  font-weight: 800;
+}
+
+
+/* ======================================================
    TIMEZONE
-===================================================== */
+====================================================== */
 
-timezoneSelect.addEventListener("change", () => {
-  booking.timezone = timezoneSelect.value;
-  booking.timezoneName = timezoneSelect.options[timezoneSelect.selectedIndex].textContent.trim();
-  updateTimezoneLabels();
-  if (selectedCalendarDate) renderTimeSlots(selectedCalendarDate);
-});
+.timezone-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-function updateTimezoneLabels() {
-  calendarTimezone.textContent = booking.timezoneName;
-  slotTimezone.textContent = getTimezoneShortName(booking.timezone);
+  gap: 20px;
+
+  padding: 17px 18px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 15px;
+
+  background: #fff;
+
+  margin-bottom: 20px;
 }
 
-/* =====================================================
-   CALENDAR
-===================================================== */
-
-function renderCalendar() {
-  calendarDays.innerHTML = "";
-
-  const today = getToday();
-  const year = currentCalendarMonth.getFullYear();
-  const month = currentCalendarMonth.getMonth();
-
-  calendarMonth.textContent = currentCalendarMonth.toLocaleDateString("en-AU", {
-    month: "long", year: "numeric"
-  });
-
-  let firstDay = new Date(year, month, 1).getDay();
-  firstDay = firstDay === 0 ? 6 : firstDay - 1;
-
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const daysInPreviousMonth = new Date(year, month, 0).getDate();
-
-  function fillerCell(label) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "calendar-day other-month";
-    b.textContent = label;
-    b.disabled = true;
-    calendarDays.appendChild(b);
-  }
-
-  for (let i = firstDay - 1; i >= 0; i--) fillerCell(daysInPreviousMonth - i);
-
-  for (let day = 1; day <= daysInMonth; day++) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "calendar-day";
-    button.textContent = day;
-
-    const date = new Date(year, month, day);
-    const dateKey = formatDateKey(date);
-    const isPast = dateKey < formatDateKey(today);
-    const hasSlots = (availability[dateKey] || []).length > 0;
-
-    if (isPast || !hasSlots) {
-      button.classList.add(isPast ? "past" : "unavailable");
-      button.disabled = true;
-    } else {
-      button.classList.add("available");
-      button.addEventListener("click", () => {
-        selectedCalendarDate = new Date(date);
-        booking.date = dateKey;
-        booking.time = null;
-        booking.startIso = null;
-        booking.displayTime = null;
-        disableContinueDate();
-        renderCalendar();
-        renderTimeSlots(date);
-      });
-    }
-
-    if (selectedCalendarDate && dateKey === formatDateKey(selectedCalendarDate)) {
-      button.classList.add("selected");
-    }
-
-    calendarDays.appendChild(button);
-  }
-
-  const totalCells = calendarDays.children.length;
-  const remaining = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
-  for (let i = 1; i <= remaining; i++) fillerCell(i);
-
-  const currentMonthKey = today.getFullYear() * 12 + today.getMonth();
-  const calendarMonthKey = year * 12 + month;
-  document.getElementById("prevMonth").disabled = calendarMonthKey <= currentMonthKey;
+.timezone-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-document.getElementById("nextMonth").addEventListener("click", () => {
-  currentCalendarMonth = new Date(
-    currentCalendarMonth.getFullYear(), currentCalendarMonth.getMonth() + 1, 1
-  );
-  renderCalendar();
-});
+.timezone-icon {
+  width: 40px;
+  height: 40px;
 
-document.getElementById("prevMonth").addEventListener("click", () => {
-  const today = getToday();
-  const currentMonthKey = today.getFullYear() * 12 + today.getMonth();
-  const selectedMonthKey = currentCalendarMonth.getFullYear() * 12 + currentCalendarMonth.getMonth();
-  if (selectedMonthKey <= currentMonthKey) return;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  currentCalendarMonth = new Date(
-    currentCalendarMonth.getFullYear(), currentCalendarMonth.getMonth() - 1, 1
-  );
-  renderCalendar();
-});
+  border-radius: 11px;
 
-/* =====================================================
-   TIME SLOTS
-===================================================== */
+  background: #f1f5f8;
 
-function emptySlotsMessage(icon, text) {
-  timeSlots.innerHTML = `
-    <div class="empty-slots">
-      <div class="empty-icon">${icon}</div>
-      <p>${text}</p>
-    </div>`;
+  font-size: 17px;
 }
 
-function renderTimeSlots(date) {
-  timeSlots.innerHTML = "";
-  selectedDateText.textContent = formatDisplayDate(date);
-
-  const slots = availability[formatDateKey(date)] || [];
-
-  if (slots.length === 0) {
-    emptySlotsMessage("⏰", "No appointment times remain for this date. Please select another date.");
-    disableContinueDate();
-    return;
-  }
-
-  slots.forEach(slot => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "time-slot";
-    button.textContent = formatTimeInZone(slot.start, booking.timezone);
-
-    if (booking.startIso === slot.start) button.classList.add("selected");
-
-    button.addEventListener("click", () => {
-      document.querySelectorAll(".time-slot").forEach(item => item.classList.remove("selected"));
-      button.classList.add("selected");
-
-      booking.time = slot.time;
-      booking.startIso = slot.start;
-      booking.displayTime = button.textContent;
-      enableContinueDate();
-    });
-
-    timeSlots.appendChild(button);
-  });
+.timezone-title > div:last-child {
+  display: flex;
+  flex-direction: column;
 }
 
-function enableContinueDate() {
-  const button = document.getElementById("continueToDetails");
-  button.disabled = false;
-  button.classList.remove("disabled");
+.timezone-title span {
+  color: #8a95a2;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.13em;
 }
 
-function disableContinueDate() {
-  const button = document.getElementById("continueToDetails");
-  button.disabled = true;
-  button.classList.add("disabled");
+.timezone-title strong {
+  margin-top: 4px;
+
+  color: var(--navy);
+
+  font-size: 11px;
 }
 
-/* =====================================================
-   STEP 2 → STEP 3
-===================================================== */
-
-document.getElementById("continueToDetails").addEventListener("click", () => {
-  if (!booking.startIso) return;
-  updateBookingSummary();
-  showStep(3);
-});
-
-document.querySelectorAll(".back-button").forEach(button => {
-  button.addEventListener("click", () => showStep(Number(button.dataset.back)));
-});
-
-function updateBookingSummary() {
-  const config = consultationConfig[booking.consultationType];
-
-  setText("summaryType", config.title);
-
-  const summaryIcon = document.getElementById("summaryIcon");
-  if (summaryIcon) summaryIcon.innerHTML = config.icon;
-
-  setText("summaryDate", formatDateInZone(booking.startIso, booking.timezone));
-  setText("summaryTime", formatTimeInZone(booking.startIso, booking.timezone));
-  setText("summaryTimezone", booking.timezoneName);
-  setText("summaryLocation", config.locationType);
+.timezone-select-wrapper {
+  min-width: 260px;
 }
 
-/* =====================================================
-   STEP 3 → STEP 4
-===================================================== */
+.timezone-select-wrapper select {
+  width: 100%;
 
-function getValue(id) {
-  const el = document.getElementById(id);
-  return el ? el.value.trim() : "";
+  min-height: 42px;
+
+  padding: 0 13px;
+
+  border: 1px solid #dce3ea;
+
+  border-radius: 9px;
+
+  background: #fff;
+
+  color: var(--navy);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
 }
 
-document.getElementById("continueToReview").addEventListener("click", () => {
-  const form = document.getElementById("customerForm");
 
-  if (!form.checkValidity()) {
-    form.reportValidity();
-    return;
-  }
+/* ======================================================
+   CALENDAR + SLOTS
+====================================================== */
 
-  booking.customer = {
-    firstName: getValue("firstName"),
-    lastName: getValue("lastName"),
-    email: getValue("email"),
-    phone: getValue("phone"),
-    visaType: getValue("visaType"),
-    addressLine1: getValue("addressLine1"),
-    addressLine2: getValue("addressLine2"),
-    city: getValue("city"),
-    state: getValue("state"),
-    country: getValue("country"),
-    postcode: getValue("postcode"),
-    hearAboutUs: getValue("hearAboutUs"),
-    message: getValue("message")
-  };
+.booking-selection {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
 
-  if (booking.bookingId) releaseHold(); // details badle to naya hold banega
-  updateReview();
-  showPaymentMessage("");
-  showStep(4);
-});
+  border: 1px solid var(--border);
 
-function updateReview() {
-  const config = consultationConfig[booking.consultationType];
+  border-radius: 18px;
 
-  setText("reviewType", config.title);
-  setText("reviewDate", formatDateInZone(booking.startIso, booking.timezone));
-  setText("reviewTime", formatTimeInZone(booking.startIso, booking.timezone));
-  setText("reviewTimezone", booking.timezoneName);
-  setText("reviewLocation", config.reviewLocation);
-  setText("reviewCustomer", `${booking.customer.firstName} ${booking.customer.lastName}`);
-  setText("reviewEmail", booking.customer.email);
+  overflow: hidden;
+
+  background: #fff;
 }
 
-/* =====================================================
-   PAY BUTTON
-   1. /api/book/  -> slot hold (pending booking)
-   2. /api/pay/   -> Westpac checkout, phir Westpac ke secure page par redirect
-   Card details sirf Westpac ke page par daali jaati hain.
-===================================================== */
+.calendar-panel {
+  padding: 24px;
 
-const payButton = document.getElementById("continueToPayment"); // Review step ka button
-const payButtonDefaultHtml = payButton.innerHTML;
-function resetPayButton() {
-  payButton.disabled = false;
-  payButton.innerHTML = payButtonDefaultHtml;
+  border-right: 1px solid var(--border);
 }
 
-function showPaymentMessage(text) {
-  const el = document.getElementById("paymentMessage");
-  if (!el) return;
-  el.textContent = text;
-  el.hidden = !text;
+.calendar-header {
+  display: grid;
+  grid-template-columns: 38px 1fr 38px;
+  align-items: center;
+
+  gap: 10px;
+
+  text-align: center;
 }
 
-async function startOver(message) {
-  alert(message);
-  booking.bookingId = null;
-  booking.holdToken = null;
-  resetPayButton();
-  resetSelectedSlot();
-  selectedDateText.textContent = "Select a date";
-  emptySlotsMessage("🕐", "Select an available date to see appointment times.");
-  availabilityPromise = loadAvailability();
-  await availabilityPromise;
-  renderCalendar();
-  showStep(2);
+.calendar-month-info h2 {
+  color: var(--navy);
+
+  font-size: 15px;
+  font-weight: 800;
 }
 
-payButton.addEventListener("click", async () => {
-  payButton.disabled = true;
-  payButton.innerHTML = "<span>Processing...</span><span>...</span>";
-  showPaymentMessage("");
+.calendar-month-info span {
+  display: block;
 
-  try {
-    await releasePromise; // purana hold pehle poora free ho
+  margin-top: 5px;
 
-    // 1. Slot hold (agar pehle se hold nahi hai)
-    if (!booking.bookingId) {
-      const res = await fetch("/api/book/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          start: booking.startIso,
-          consultationType: booking.consultationType,
-          timezone: booking.timezone,
-          customer: booking.customer
-        })
-      });
-      const data = await res.json().catch(() => ({}));
+  color: #8b96a3;
 
-      if (res.status === 409) {
-        return startOver("Sorry, that time was just taken by someone else. Please choose another time.");
-      }
-      if (!res.ok) throw new Error(data.error || "Booking failed");
-      booking.bookingId = data.bookingId;
-      booking.holdToken = data.holdToken;
-    }
-
-    // 2. Westpac checkout
-    const payRes = await fetch("/api/pay/", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ bookingId: booking.bookingId })
-    });
-    const payData = await payRes.json().catch(() => ({}));
-
-    if (payRes.status === 410) {
-      return startOver(payData.error || "Your time slot hold has expired. Please choose a time again.");
-    }
-    if (!payRes.ok || !payData.url) throw new Error(payData.error || "Could not start payment");
-
-    // Wapas aane par summary dikhane ke liye
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(booking)); } catch (e) {}
-
-    window.location.href = payData.url;
-
-  } catch (err) {
-    console.error(err);
-    alert("Something went wrong: " + err.message + ". Please try again.");
-    resetPayButton();
-  }
-});
-
-// Westpac se wapas aane par (?booking=...&result=paid|processing|failed|cancelled)
-function handlePaymentReturn() {
-  const params = new URLSearchParams(window.location.search);
-  const result = params.get("result");
-  const returnedId = params.get("booking");
-  if (!result || !returnedId) return false;
-
-  let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (e) {}
-  if (saved && String(saved.bookingId) === returnedId) Object.assign(booking, saved);
-  const haveDetails = !!(saved && booking.startIso);
-
-  history.replaceState(null, "", window.location.pathname);
-
-  if (result === "paid" || result === "processing") {
-    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-    if (haveDetails) {
-      showSuccess();
-    } else {
-      steps.forEach(step => step.classList.remove("active-step"));
-      progressSteps.forEach(step => step.classList.remove("active", "completed"));
-      document.getElementById("successStep").classList.add("active-step");
-    }
-    if (result === "processing") {
-      setText("successNote", "Your payment was received. We're finalising your booking and will email your confirmation shortly.");
-    }
-    return true;
-  }
-
-  // failed / cancelled: hold turant chhodo (slot phir dikhega),
-  // review step par wapas; Pay dobara dabane par naya hold banega
-  if (saved && saved.bookingId) {
-    releasePromise = sendRelease(saved.bookingId, saved.holdToken);
-    availabilityPromise = loadAvailability();
-  }
-  booking.bookingId = null;
-  booking.holdToken = null;
-  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-
-  if (haveDetails) {
-    updateAppointmentInformation();
-    updateBookingSummary();
-    updateReview();
-    showStep(4);
-    showPaymentMessage(result === "cancelled"
-      ? "Payment was cancelled and you have not been charged. You can try again."
-      : "Your payment didn't go through and you have not been charged. Please try again or use a different card.");
-    return true;
-  }
-  alert("Your payment didn't go through. Please start your booking again.");
-  return false;
+  font-size: 9px;
 }
 
-/* =====================================================
+.month-button {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--border);
+
+  border-radius: 9px;
+
+  color: var(--navy);
+
+  background: #fff;
+
+  font-size: 22px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.month-button:hover:not(:disabled) {
+  border-color: var(--navy);
+  background: #f5f7f9;
+}
+
+.month-button:disabled {
+  color: #c4cbd3;
+  cursor: not-allowed;
+  background: #fafbfc;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+
+  margin-top: 23px;
+  margin-bottom: 10px;
+}
+
+.weekdays span {
+  text-align: center;
+
+  color: #9aa4b0;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.08em;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+
+  gap: 6px;
+}
+
+.calendar-day {
+  aspect-ratio: 1 / 1;
+
+  min-width: 0;
+
+  border-radius: 9px;
+
+  border: 1px solid transparent;
+
+  background: transparent;
+
+  color: var(--navy);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.calendar-day:hover:not(:disabled) {
+  border-color: rgba(242, 140, 40, 0.45);
+  background: rgba(242, 140, 40, 0.08);
+}
+
+.calendar-day.available {
+  color: var(--navy);
+}
+
+.calendar-day.selected {
+  color: #fff;
+
+  background: var(--navy);
+
+  border-color: var(--navy);
+
+  box-shadow: 0 6px 14px rgba(16, 47, 80, 0.18);
+}
+
+.calendar-day.past,
+.calendar-day.unavailable {
+  color: #c3cbd4;
+
+  background: #fafbfc;
+
+  cursor: not-allowed;
+}
+
+.calendar-day.other-month {
+  color: #d0d6dd;
+  cursor: default;
+  background: transparent;
+}
+
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  margin-top: 20px;
+
+  color: #8994a1;
+
+  font-size: 9px;
+}
+
+.calendar-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend {
+  width: 7px;
+  height: 7px;
+
+  display: inline-block;
+
+  border-radius: 50%;
+}
+
+.legend.available {
+  background: var(--navy);
+}
+
+.legend.unavailable {
+  background: #cbd2da;
+}
+
+
+/* ======================================================
+   SLOTS
+====================================================== */
+
+.slots-panel {
+  padding: 24px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #fcfdfe 0%,
+      #ffffff 100%
+    );
+}
+
+.slots-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.slots-header h3 {
+  margin-top: 6px;
+
+  color: var(--navy);
+
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.timezone-mini {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 8px;
+
+  border-radius: 999px;
+
+  background: #f1f4f7;
+
+  color: #75818e;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.06em;
+}
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 8px;
+
+  margin-top: 18px;
+
+  max-height: 330px;
+  overflow-y: auto;
+
+  padding-right: 3px;
+}
+
+.time-slots::-webkit-scrollbar {
+  width: 4px;
+}
+
+.time-slots::-webkit-scrollbar-thumb {
+  background: #d6dde5;
+  border-radius: 10px;
+}
+
+.time-slot {
+  min-height: 42px;
+
+  border: 1px solid #dce3ea;
+
+  border-radius: 9px;
+
+  background: #fff;
+
+  color: var(--navy);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.time-slot:hover {
+  transform: translateY(-1px);
+
+  border-color: var(--orange);
+
+  background: rgba(242, 140, 40, 0.06);
+}
+
+.time-slot.selected {
+  color: #fff;
+
+  background: var(--navy);
+
+  border-color: var(--navy);
+
+  box-shadow: 0 7px 16px rgba(16, 47, 80, 0.16);
+}
+
+.empty-slots {
+  min-height: 220px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 25px;
+
+  color: #909ba7;
+}
+
+.empty-icon {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 11px;
+
+  border-radius: 50%;
+
+  background: #f2f5f7;
+
+  font-size: 17px;
+}
+
+.empty-slots p {
+  max-width: 210px;
+
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+
+/* ======================================================
+   DETAILS
+====================================================== */
+
+.details-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+
+  gap: 28px;
+
+  align-items: start;
+}
+
+.details-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 7px;
+
+  color: var(--navy);
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+
+  border: 1px solid #dce3ea;
+
+  border-radius: 9px;
+
+  background: #fff;
+
+  color: var(--text);
+
+  font-size: 11px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group input,
+.form-group select {
+  height: 45px;
+  padding: 0 13px;
+}
+
+.form-group textarea {
+  padding: 12px 13px;
+  resize: vertical;
+  min-height: 115px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #a4adb7;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+
+  border-color: rgba(16, 47, 80, 0.55);
+
+  box-shadow:
+    0 0 0 3px rgba(16, 47, 80, 0.06);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 9px;
+
+  margin-top: 1px;
+
+  color: var(--muted);
+
+  font-size: 9px;
+  line-height: 1.6;
+
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  width: 14px;
+  height: 14px;
+
+  margin-top: 1px;
+
+  accent-color: var(--navy);
+
+  flex: 0 0 auto;
+}
+
+
+/* ======================================================
+   BOOKING SUMMARY
+====================================================== */
+
+.booking-summary {
+  position: sticky;
+  top: 20px;
+
+  padding: 22px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      150deg,
+      #fbfcfd,
+      #ffffff
+    );
+}
+
+.summary-title {
+  display: block;
+
+  color: #7e8996;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.13em;
+}
+
+.summary-consultation {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  margin-top: 17px;
+  margin-bottom: 20px;
+}
+
+.summary-icon {
+  width: 37px;
+  height: 37px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  border-radius: 10px;
+
+  background: var(--navy);
+
+  color: #fff;
+
+  font-size: 12px;
+}
+
+.summary-consultation strong {
+  display: block;
+
+  color: var(--navy);
+
+  font-size: 11px;
+}
+
+.summary-consultation span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #8a95a1;
+
+  font-size: 9px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 15px;
+
+  padding: 10px 0;
+
+  border-bottom: 1px solid #edf0f3;
+}
+
+.summary-row span {
+  color: #8994a1;
+
+  font-size: 9px;
+}
+
+.summary-row strong {
+  max-width: 170px;
+
+  color: var(--navy);
+
+  font-size: 9px;
+
+  text-align: right;
+}
+
+.summary-divider {
+  height: 1px;
+  margin: 17px 0;
+
+  background: #e6ebef;
+}
+
+.summary-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.summary-total span {
+  color: var(--muted);
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.summary-total strong {
+  color: var(--navy);
+
+  font-size: 19px;
+  font-weight: 800;
+}
+
+
+/* ======================================================
+   REVIEW
+====================================================== */
+
+.review-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 285px;
+
+  gap: 22px;
+
+  align-items: start;
+}
+
+.review-card,
+.price-card {
+  border: 1px solid var(--border);
+
+  border-radius: 17px;
+
+  background: #fff;
+}
+
+.review-card {
+  padding: 24px;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid #edf0f3;
+}
+
+.review-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  background: var(--green-light);
+
+  color: var(--green);
+
+  font-weight: 900;
+}
+
+.review-header span {
+  color: #8994a1;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+}
+
+.review-header h2 {
+  margin-top: 5px;
+
+  color: var(--navy);
+
+  font-size: 16px;
+}
+
+.review-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 0 22px;
+}
+
+.review-item {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  padding: 14px 0;
+
+  border-bottom: 1px solid #edf0f3;
+}
+
+.review-item span {
+  color: #8994a1;
+
+  font-size: 9px;
+}
+
+.review-item strong {
+  color: var(--navy);
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.price-card {
+  padding: 25px;
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--navy-dark),
+      var(--navy)
+    );
+
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.price-card > span {
+  color: rgba(255,255,255,0.60);
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.13em;
+}
+
+.price {
+  margin-top: 13px;
+
+  color: #fff;
+
+  font-size: 34px;
+  font-weight: 800;
+
+  letter-spacing: -0.04em;
+}
+
+.price-card small {
+  color: rgba(255,255,255,0.55);
+
+  font-size: 8px;
+}
+
+.price-divider {
+  height: 1px;
+
+  margin: 23px 0 15px;
+
+  background: rgba(255,255,255,0.13);
+}
+
+.price-line {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-top: 11px;
+
+  color: rgba(255,255,255,0.62);
+
+  font-size: 9px;
+}
+
+.price-line strong {
+  color: #fff;
+}
+
+.price-line.total {
+  margin-top: 18px;
+  padding-top: 15px;
+
+  border-top: 1px solid rgba(255,255,255,0.13);
+
+  color: rgba(255,255,255,0.80);
+
+  font-size: 11px;
+}
+
+.price-line.total strong {
+  font-size: 13px;
+}
+
+
+/* ======================================================
+   PAYMENT
+====================================================== */
+
+.payment-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 285px;
+
+  gap: 22px;
+
+  align-items: start;
+}
+
+.payment-card {
+  border: 1px solid var(--border);
+
+  border-radius: 17px;
+
+  padding: 25px;
+
+  background: #fff;
+}
+
+.payment-security {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid #edf0f3;
+}
+
+.lock-icon {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  background: var(--green-light);
+
+  font-size: 15px;
+}
+
+.payment-security strong {
+  display: block;
+
+  color: var(--navy);
+
+  font-size: 11px;
+}
+
+.payment-security span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #8a95a1;
+
+  font-size: 9px;
+}
+
+.demo-payment {
+  margin-top: 24px;
+}
+
+.demo-label {
+  color: #8994a1;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+}
+
+.fake-card {
+  position: relative;
+
+  min-height: 185px;
+
+  margin-top: 10px;
+
+  padding: 22px;
+
+  border-radius: 17px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #132f4e 0%,
+      #0b2340 65%,
+      #1b456d 100%
+    );
+
+  box-shadow: 0 16px 30px rgba(16, 47, 80, 0.18);
+}
+
+.fake-card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 170px;
+  height: 170px;
+
+  right: -70px;
+  bottom: -100px;
+
+  border: 1px solid rgba(255,255,255,0.10);
+
+  border-radius: 50%;
+}
+
+.fake-card-top,
+.fake-card-bottom {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: rgba(255,255,255,0.72);
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+}
+
+.fake-card-number {
+  position: relative;
+  z-index: 2;
+
+  margin-top: 37px;
+
+  color: #fff;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  letter-spacing: 0.15em;
+}
+
+.fake-card-bottom {
+  margin-top: 27px;
+}
+
+.demo-note {
+  margin-top: 12px;
+
+  padding: 11px 13px;
+
+  border-radius: 9px;
+
+  background: #f8f9fa;
+
+  color: #8a95a1;
+
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.payment-button {
+  margin-top: 20px;
+}
+
+.final-summary {
+  padding: 24px;
+
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--navy-dark),
+      var(--navy)
+    );
+
+  color: #fff;
+}
+
+.final-summary .summary-title {
+  color: rgba(255,255,255,0.55);
+}
+
+.final-summary h3 {
+  margin-top: 15px;
+
+  color: #fff;
+
+  font-size: 15px;
+}
+
+.final-summary p {
+  margin-top: 8px;
+
+  color: rgba(255,255,255,0.62);
+
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.final-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 25px;
+  padding-top: 17px;
+
+  border-top: 1px solid rgba(255,255,255,0.14);
+}
+
+.final-total span {
+  color: rgba(255,255,255,0.65);
+
+  font-size: 10px;
+}
+
+.final-total strong {
+  color: #fff;
+
+  font-size: 21px;
+}
+
+
+/* ======================================================
    SUCCESS
-===================================================== */
+====================================================== */
 
-function showSuccess() {
-  steps.forEach(step => step.classList.remove("active-step"));
-  progressSteps.forEach(step => step.classList.remove("active", "completed"));
-  document.getElementById("successStep").classList.add("active-step");
+.success-step {
+  min-height: 570px;
 
-  const config = consultationConfig[booking.consultationType];
-  const time = formatTimeInZone(booking.startIso, booking.timezone);
+  text-align: center;
 
-  setText("successType", config.title);
-  setText("successDate", formatDateInZone(booking.startIso, booking.timezone));
-  setText("successTime", `${time} · ${getTimezoneShortName(booking.timezone)}`);
-  setText("successLocation", config.successLocation);
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  padding-top: 70px;
+  padding-bottom: 70px;
 }
 
-/* =====================================================
-   INITIALISE
-===================================================== */
+.success-icon {
+  width: 64px;
+  height: 64px;
 
-updateAppointmentInformation();
-updateTimezoneLabels();
-disableContinueDate();
-handlePaymentReturn();
-availabilityPromise.then(renderCalendar);
+  margin: 0 auto 22px;
 
-// Westpac page se browser Back dabaya (page cache se aaya): button theek karo
-window.addEventListener("pageshow", event => {
-  if (event.persisted) resetPayButton();
-});
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: #fff;
+
+  background: var(--green);
+
+  font-size: 25px;
+  font-weight: 900;
+
+  box-shadow:
+    0 12px 35px rgba(24, 134, 91, 0.20);
+}
+
+.success-step h1 {
+  color: var(--navy);
+
+  font-size: clamp(30px, 5vw, 46px);
+
+  letter-spacing: -0.04em;
+}
+
+.success-step > p {
+  max-width: 520px;
+
+  margin: 15px auto 0;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.confirmation-card {
+  width: min(750px, 100%);
+
+  margin: 32px auto 25px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  border: 1px solid var(--border);
+
+  border-radius: 15px;
+
+  overflow: hidden;
+
+  text-align: left;
+}
+
+.confirmation-card > div {
+  min-width: 0;
+
+  padding: 18px;
+
+  border-right: 1px solid var(--border);
+}
+
+.confirmation-card > div:last-child {
+  border-right: 0;
+}
+
+.confirmation-card span {
+  display: block;
+
+  color: #8994a1;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+}
+
+.confirmation-card strong {
+  display: block;
+
+  margin-top: 7px;
+
+  color: var(--navy);
+
+  font-size: 10px;
+
+  line-height: 1.5;
+}
+
+.secondary-button {
+  min-height: 46px;
+
+  padding: 0 20px;
+
+  border: 1px solid #dce3ea;
+
+  border-radius: 10px;
+
+  color: var(--navy);
+
+  background: #fff;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.secondary-button:hover {
+  border-color: var(--navy);
+  background: #f7f9fb;
+}
+
+
+/* ======================================================
+   FOOTER
+====================================================== */
+
+.booking-footer {
+  width: min(1100px, calc(100% - 40px));
+
+  margin: 0 auto 35px;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+
+  color: #8b96a3;
+
+  font-size: 9px;
+}
+
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media (max-width: 850px) {
+
+  .booking-header {
+    width: min(100% - 28px, 1100px);
+  }
+
+  .booking-container {
+    width: calc(100% - 28px);
+  }
+
+  .booking-step {
+    padding: 38px 28px 42px;
+  }
+
+  .progress-wrapper {
+    width: calc(100% - 30px);
+  }
+
+  .progress-step span {
+    display: none;
+  }
+
+  .progress-step {
+    flex: 0 0 auto;
+  }
+
+  .progress-line {
+    min-width: 20px;
+  }
+
+  .consultation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-selection {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .details-layout,
+  .review-layout,
+  .payment-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-summary {
+    position: static;
+  }
+
+  .price-card,
+  .final-summary {
+    width: 100%;
+  }
+
+  .confirmation-card {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .confirmation-card > div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .confirmation-card > div:nth-child(-n+2) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .confirmation-card > div:nth-child(3) {
+    border-right: 1px solid var(--border);
+  }
+
+  .timezone-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .timezone-select-wrapper {
+    width: 100%;
+  }
+
+  .booking-footer {
+    flex-direction: column;
+  }
+}
+
+
+@media (max-width: 620px) {
+
+  .booking-header {
+    margin-top: 18px;
+  }
+
+  .booking-brand img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .booking-brand-text span {
+    font-size: 12px;
+  }
+
+  .booking-brand-text small {
+    font-size: 6px;
+  }
+
+  .secure-badge {
+    padding: 7px 10px;
+    font-size: 9px;
+  }
+
+  .booking-container {
+    border-radius: 18px;
+  }
+
+  .booking-step {
+    padding: 30px 19px 34px;
+  }
+
+  .intro h1,
+  .step-heading h1 {
+    font-size: 29px;
+  }
+
+  .intro > p {
+    font-size: 12px;
+  }
+
+  .intro h2 {
+    font-size: 18px;
+  }
+
+  .consultation-card {
+    min-height: auto;
+    padding: 21px;
+  }
+
+  .consultant-strip {
+    grid-template-columns: auto 1fr;
+  }
+
+  .fee-box {
+    grid-column: 1 / -1;
+
+    padding-top: 13px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: left;
+  }
+
+  .step-heading {
+    gap: 10px;
+  }
+
+  .step-heading-content {
+    min-width: 0;
+  }
+
+  .appointment-info {
+    padding: 15px;
+  }
+
+  .appointment-title {
+    align-items: flex-start;
+  }
+
+  .appointment-credentials {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .info-separator {
+    display: none;
+  }
+
+  .calendar-panel,
+  .slots-panel {
+    padding: 17px;
+  }
+
+  .calendar-days {
+    gap: 3px;
+  }
+
+  .calendar-day {
+    font-size: 10px;
+    border-radius: 7px;
+  }
+
+  .calendar-header {
+    grid-template-columns: 34px 1fr 34px;
+  }
+
+  .weekdays span {
+    font-size: 7px;
+  }
+
+  .time-slots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .review-details {
+    grid-template-columns: 1fr;
+  }
+
+  .review-item {
+    padding: 12px 0;
+  }
+
+  .confirmation-card {
+    grid-template-columns: 1fr;
+  }
+
+  .confirmation-card > div {
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .confirmation-card > div:last-child {
+    border-bottom: 0;
+  }
+
+  .success-step {
+    padding-top: 50px;
+  }
+
+  .success-step h1 {
+    font-size: 32px;
+  }
+
+  .booking-footer {
+    width: calc(100% - 28px);
+
+    font-size: 8px;
+
+    text-align: center;
+  }
+}
+
+/* Payment error / info message (Westpac return) */
+.payment-message {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff4f2;
+  border: 1px solid #f5c2b8;
+  color: #8a2a1a;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* Coupon code box (review step) */
+.coupon-box {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.coupon-box label {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+  opacity: 0.85;
+}
+.coupon-row {
+  display: flex;
+  gap: 8px;
+}
+.coupon-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font: inherit;
+  text-transform: uppercase;
+}
+.coupon-row input:disabled {
+  opacity: 0.8;
+}
+.coupon-button {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 0;
+  background: #c9a227;
+  color: #10213a;
+  font-weight: 600;
+  cursor: pointer;
+}
+.coupon-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.coupon-message {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: #ffb4a8;
+}
+.coupon-message.ok {
+  color: #9be3b0;
+}
+.price-line[hidden],
+.coupon-message[hidden],
+.payment-message[hidden] {
+  display: none;
+}
