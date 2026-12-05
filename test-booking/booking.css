@@ -2424,3 +2424,18 @@ select:focus-visible {
 .payment-message[hidden] {
   display: none;
 }
+
+/* Consumer Guide link + hint (Your Details step) */
+#consumerGuideLink {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.guide-hint {
+  margin: -4px 0 12px 30px;
+  font-size: 0.85rem;
+  color: #b3261e;
+}
+.guide-hint[hidden] {
+  display: none;
+}
