@@ -32,7 +32,10 @@ async function confirmBooking(bookingId) {
       phone: b.phone,
       visaType: b.visa_type
     },
-    details: d
+    details: d,
+    // Email mein dikhane ke liye (Apps Script mein use karo)
+    amountPaid: b.amount_cents == null ? 'A$101.00' : 'A$' + (b.amount_cents / 100).toFixed(2),
+    couponCode: b.coupon_code || ''
   };
 
   const resp = await fetch(process.env.APPS_SCRIPT_URL, {
