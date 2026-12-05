@@ -1,5 +1,7 @@
 const { neon } = require('@neondatabase/serverless');
 const { PRICE_CENTS, isLive, createCheckout, toCountryCode } = require('./_onlinepay');
+const { applyCoupon } = require('./_coupons');
+const { verifyAndConfirm } = require('./_payment');
 
 // POST { bookingId } -> Westpac checkout banata hai, { url } deta hai.
 // Card details kabhi is server par nahi aati: customer Westpac ke page par pay karta hai.
@@ -27,6 +29,27 @@ module.exports = async (req, res) => {
       return res.status(410).json({ error: 'Your time slot hold has expired. Please choose a time again.' });
     }
 
+    // Amount server par hi decide hota hai (coupon bhi yahin check hota hai)
+    let amount = PRICE_CENTS;
+    let couponCode = null;
+    if (body.coupon) {
+      const c = applyCoupon(body.coupon);
+      if (!c) return res.status(400).json({ error: 'This coupon code is not valid.' });
+      amount = c.amountCents;
+      couponCode = c.code;
+    }
+
+    // 100% coupon: Westpac ki zaroorat nahi, seedha confirm
+    if (amount === 0) {
+      await sql`update bookings
+                set paid_at = now(), amount_cents = 0, coupon_code = ${couponCode},
+                    transaction_id = 'COUPON', expires_at = null
+                where id = ${b.id} and status = 'pending'`;
+      const r = await verifyAndConfirm(b.id);
+      console.log('Free booking with coupon', couponCode, b.id, JSON.stringify(r));
+      return res.status(200).json({ ok: true, free: true, result: r.confirmed ? 'paid' : 'processing' });
+    }
+
     const d = b.details || {};
     const site = (process.env.SITE_URL || 'https://www.bigdreamvisa.com.au').replace(/\/$/, '');
     const id = encodeURIComponent(String(b.id));
@@ -48,7 +71,7 @@ module.exports = async (req, res) => {
     const payload = {
       entity_id: process.env.ONLINEPAY_ENTITY_ID,
       currency_code: 'AUD',
-      amount: PRICE_CENTS,
+      amount: amount,
       merchant_reference: String(b.id),
       sales_description: 'Big Dream Visa consultation',
       interaction_type: 'HPP',
@@ -82,7 +105,7 @@ module.exports = async (req, res) => {
 
     // Checkout 15 min mein expire hota hai, isliye hold 20 min tak badhao
     await sql`update bookings
-              set checkout_id = ${co.id}, amount_cents = ${PRICE_CENTS},
+              set checkout_id = ${co.id}, amount_cents = ${amount}, coupon_code = ${couponCode},
                   expires_at = now() + interval '20 minutes'
               where id = ${b.id} and status = 'pending'`;
 
