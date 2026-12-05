@@ -505,6 +505,28 @@ function updateBookingSummary() {
    STEP 3 → STEP 4
 ===================================================== */
 
+/* Consumer Guide: pehle link kholo, tabhi tick ho sakta hai */
+let consumerGuideOpened = false;
+const consumerGuideBox = document.getElementById("consumerGuide");
+const consumerGuideLink = document.getElementById("consumerGuideLink");
+const consumerGuideHint = document.getElementById("consumerGuideHint");
+
+if (consumerGuideLink) {
+  consumerGuideLink.addEventListener("click", () => {
+    consumerGuideOpened = true;
+    if (consumerGuideHint) consumerGuideHint.hidden = true;
+  });
+}
+
+if (consumerGuideBox) {
+  consumerGuideBox.addEventListener("click", event => {
+    if (!consumerGuideOpened) {
+      event.preventDefault();
+      if (consumerGuideHint) consumerGuideHint.hidden = false;
+    }
+  });
+}
+
 function getValue(id) {
   const el = document.getElementById(id);
   return el ? el.value.trim() : "";
@@ -531,7 +553,8 @@ document.getElementById("continueToReview").addEventListener("click", () => {
     country: getValue("country"),
     postcode: getValue("postcode"),
     hearAboutUs: getValue("hearAboutUs"),
-    message: getValue("message")
+    message: getValue("message"),
+    consumerGuide: !!(consumerGuideBox && consumerGuideBox.checked)
   };
 
   if (booking.bookingId) releaseHold(); // details badle to naya hold banega
