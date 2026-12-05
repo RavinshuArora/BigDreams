@@ -638,6 +638,9 @@ payButton.addEventListener("click", async () => {
       if (!res.ok) throw new Error(data.error || "Booking failed");
       booking.bookingId = data.bookingId;
       booking.holdToken = data.holdToken;
+      if (!data.holdToken) console.warn("No holdToken from /api/book/ - check api/book.js and api/_hold.js are deployed");
+      // Hold banate hi yaad rakho, taaki refresh / naye tab par bhi free ho sake
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(booking)); } catch (e) {}
     }
 
     // 2. Westpac checkout
@@ -675,6 +678,8 @@ payButton.addEventListener("click", async () => {
 
   } catch (err) {
     console.error(err);
+    // Payment shuru nahi hui: slot turant chhodo, dobara try par naya hold banega
+    if (booking.bookingId) releaseHold();
     alert("Something went wrong: " + err.message + ". Please try again.");
     resetPayButton();
   }
