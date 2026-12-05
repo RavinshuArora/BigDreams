@@ -2367,3 +2367,60 @@ select:focus-visible {
   font-size: 0.95rem;
   line-height: 1.45;
 }
+
+/* Coupon code box (review step) */
+.coupon-box {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.coupon-box label {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+  opacity: 0.85;
+}
+.coupon-row {
+  display: flex;
+  gap: 8px;
+}
+.coupon-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font: inherit;
+  text-transform: uppercase;
+}
+.coupon-row input:disabled {
+  opacity: 0.8;
+}
+.coupon-button {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 0;
+  background: #c9a227;
+  color: #10213a;
+  font-weight: 600;
+  cursor: pointer;
+}
+.coupon-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.coupon-message {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: #ffb4a8;
+}
+.coupon-message.ok {
+  color: #9be3b0;
+}
+.price-line[hidden],
+.coupon-message[hidden],
+.payment-message[hidden] {
+  display: none;
+}
