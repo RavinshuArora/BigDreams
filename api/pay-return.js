@@ -2,6 +2,7 @@ const { verifyAndConfirm } = require('./_payment');
 
 // Westpac payment ke baad customer yahan aata hai.
 // Query params par bharosa nahi: server khud Westpac se verify karta hai.
+// result=failed tabhi jab Westpac saaf bataye ki payment nahi hui.
 module.exports = async (req, res) => {
   const q = req.query || {};
   const bookingId = String(q.booking || '').slice(0, 64);
@@ -16,9 +17,15 @@ module.exports = async (req, res) => {
 
   try {
     const r = await verifyAndConfirm(bookingId);
+    console.log('pay-return', bookingId, JSON.stringify({
+      paid: r.paid, confirmed: r.confirmed, definiteNotPaid: !!r.definiteNotPaid,
+      status: r.status || null, error: r.error || null
+    }));
+
     if (r.confirmed) return back('paid');
     if (r.paid) return back('processing'); // paisa aa gaya, confirmation baaki
-    return back('failed');
+    if (r.definiteNotPaid) return back('failed');
+    return back('processing'); // pakka nahi: webhook baad mein confirm kar dega
   } catch (err) {
     console.error('pay-return error', err);
     return back('processing');
