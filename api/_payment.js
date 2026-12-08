@@ -2,16 +2,35 @@ const { neon } = require('@neondatabase/serverless');
 const { PRICE_CENTS, isLive, getCheckout, getTransaction } = require('./_onlinepay');
 const { confirmBooking } = require('./_confirm');
 
-// Ye states successful card sale maani jaati hain (capture_now = true).
-// Sandbox test mein jo state aaye, logs se check karke yahan adjust kar sakte ho.
+// Westpac status kai baar do shabd mein aata hai, jaise "SALE AUTHORISED".
+// normalizeStatus() usse "AUTHORISED" bana deta hai, phir in lists se milate hain.
 const SUCCESS_STATES = new Set([
-  'APPROVED', 'AUTHORISED', 'AUTHORIZED', 'COMPLETED',
+  'APPROVED', 'AUTHORISED', 'AUTHORIZED', 'COMPLETED', 'CAPTURED',
   'SETTLEMENT_REQUESTED', 'SETTLEMENT_COMPLETED', 'SETTLED'
 ]);
 
+// In states mein Westpac saaf bata raha hai ki payment nahi hui
+const FAILED_STATES = new Set([
+  'DECLINED', 'FAILED', 'CANCELLED', 'CANCELED', 'REJECTED',
+  'VOIDED', 'VOID', 'EXPIRED', 'ERROR', 'ABORTED'
+]);
+
+function normalizeStatus(value) {
+  return String(value || '').trim().toUpperCase()
+    .replace(/[\s-]+/g, '_').replace(/^SALE_/, '');
+}
+
+// Amount cents (11000) ya dollars (110.00) dono mein aa sakta hai
+function sameAmount(value, expectedCents) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return false;
+  return n === expectedCents || Math.round(n * 100) === expectedCents;
+}
+
 // Westpac se payment khud verify karta hai (browser ya webhook par bharosa nahi),
 // phir booking ko paid mark karke confirm karta hai.
-// Return: { paid: true/false, confirmed: true/false, status, error }
+// Return: { paid, confirmed, definiteNotPaid, status, error }
+// definiteNotPaid = true tabhi, jab Westpac saaf bataye ki payment nahi hui.
 async function verifyAndConfirm(bookingId) {
   const sql = neon(process.env.DATABASE_URL);
 
@@ -21,9 +40,16 @@ async function verifyAndConfirm(bookingId) {
 
   if (b.status === 'confirmed') return { paid: true, confirmed: true, already: true };
 
+  // Refund ho chuki booking dobara kabhi confirm nahi hogi
+  if (b.status === 'refunded') {
+    return { paid: false, confirmed: false, error: 'Booking was refunded' };
+  }
+
   // 1. Westpac se checkout aur transaction padho
   if (!b.paid_at) {
-    if (!b.checkout_id) return { paid: false, confirmed: false, error: 'No payment started' };
+    if (!b.checkout_id) {
+      return { paid: false, confirmed: false, definiteNotPaid: true, error: 'No payment started' };
+    }
     const co = await getCheckout(b.checkout_id);
     if (!isLive()) console.log('OnlinePay checkout', JSON.stringify(co));
 
@@ -32,22 +58,33 @@ async function verifyAndConfirm(bookingId) {
       return { paid: false, confirmed: false, error: 'Reference mismatch' };
     }
     if (!co.transaction_id) {
-      return { paid: false, confirmed: false, status: co.status || 'NO_TRANSACTION' };
+      return { paid: false, confirmed: false, definiteNotPaid: true, status: co.status || 'NO_TRANSACTION' };
     }
 
     const tx = await getTransaction(co.transaction_id);
     if (!isLive()) console.log('OnlinePay transaction', JSON.stringify(tx));
 
-    const status = String(tx.status || tx.transaction_status || '').toUpperCase();
+    const rawStatus = String(tx.status || tx.transaction_status || '').toUpperCase();
+    const status = normalizeStatus(rawStatus);
     const expected = b.amount_cents || PRICE_CENTS;
     const coAmount = Number(co.amount);
     const txAmount = tx.amount == null ? coAmount : Number(tx.amount);
     const currency = String(tx.currency_code || co.currency_code || 'AUD').toUpperCase();
 
+    // Live mein bhi sirf ye safe values log hoti hain (card ya customer ka data nahi)
+    console.log('OnlinePay verify', JSON.stringify({
+      bookingId: b.id, status: rawStatus, expected: expected,
+      coAmount: coAmount, txAmount: txAmount, currency: currency
+    }));
+
     if (!SUCCESS_STATES.has(status)) {
-      return { paid: false, confirmed: false, status: status || 'UNKNOWN' };
+      return {
+        paid: false, confirmed: false,
+        definiteNotPaid: FAILED_STATES.has(status),
+        status: rawStatus || 'UNKNOWN'
+      };
     }
-    if (coAmount !== expected || txAmount !== expected || currency !== 'AUD') {
+    if (!sameAmount(coAmount, expected) || !sameAmount(txAmount, expected) || currency !== 'AUD') {
       console.error('Amount mismatch', { bookingId: b.id, expected, coAmount, txAmount, currency });
       return { paid: false, confirmed: false, error: 'Amount mismatch' };
     }
