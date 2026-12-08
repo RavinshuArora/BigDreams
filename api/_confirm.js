@@ -34,7 +34,7 @@ async function confirmBooking(bookingId) {
     },
     details: d,
     // Email mein dikhane ke liye (Apps Script mein use karo)
-    amountPaid: b.amount_cents == null ? 'A$101.00' : 'A$' + (b.amount_cents / 100).toFixed(2),
+    amountPaid: b.amount_cents == null ? 'A$110.00' : 'A$' + (b.amount_cents / 100).toFixed(2),
     couponCode: b.coupon_code || ''
   };
 
