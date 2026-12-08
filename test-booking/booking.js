@@ -13,7 +13,7 @@ const booking = {
   timezone: "Australia/Perth",
   timezoneName: "Perth — AWST (UTC+8)",
   customer: {},
-  price: 101,
+  price: 110,
   coupon: null,      // { code, amountCents, discountCents, baseCents }
   bookingId: null,   // /api/book/ se milta hai
   holdToken: null
