@@ -3,8 +3,9 @@ const { checkHoldToken } = require('./_hold');
 const { verifyAndConfirm } = require('./_payment');
 
 // POST { bookingId, holdToken }
-// Customer payment ke bina wapas gaya: uska slot turant free karo.
-// Pehle Westpac se check karte hain ki payment sach mein nahi hui.
+// Customer payment ke bina wapas gaya: uska slot free karo.
+// Slot SIRF tab free hota hai jab Westpac saaf bataye ki payment nahi hui.
+// Error ya "pakka nahi" ki halat mein slot nahi chhodte (hold 20 minute mein khud expire hota hai).
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -24,15 +25,21 @@ module.exports = async (req, res) => {
       return res.status(200).json({ ok: true, released: false });
     }
 
-    // Payment page khula tha: confirm karo ki paisa nahi aaya
+    // Payment page khula tha: pehle Westpac se pakka karo
     if (rows[0].checkout_id) {
+      let r;
       try {
-        const r = await verifyAndConfirm(bookingId);
-        if (r.paid) return res.status(200).json({ ok: true, released: false, paid: true });
+        r = await verifyAndConfirm(bookingId);
       } catch (err) {
-        // Check fail hua to bhi slot chhod do. Agar baad mein payment aayi,
-        // to pay-return / webhook booking ko wapas le lete hain.
-        console.error('release: payment check failed, releasing anyway', bookingId, err.message);
+        console.error('release: payment check failed, keeping the hold', bookingId, err.message);
+        return res.status(200).json({ ok: true, released: false, unsure: true });
+      }
+
+      if (r.paid) return res.status(200).json({ ok: true, released: false, paid: true });
+
+      if (!r.definiteNotPaid) {
+        console.error('release: not sure about payment, keeping the hold', bookingId, r.status || r.error || '');
+        return res.status(200).json({ ok: true, released: false, unsure: true });
       }
     }
 
