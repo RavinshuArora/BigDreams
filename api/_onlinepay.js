@@ -5,11 +5,11 @@ const BASES = {
   live: 'https://au.gsc.verifone.cloud'
 };
 
-// Price sirf server par decide hota hai. Default A$101.00 (10100 cents).
+// Price sirf server par decide hota hai. Default A$110.00 (11000 cents).
 // Testing ke liye Vercel mein ONLINEPAY_AMOUNT_CENTS = 100 (A$1) rakh sakte ho.
 // 0 mat rakhna: Westpac 0 ko payment nahi, sirf card check maanta hai.
 const envAmount = parseInt(process.env.ONLINEPAY_AMOUNT_CENTS, 10);
-const PRICE_CENTS = Number.isInteger(envAmount) && envAmount >= 100 ? envAmount : 10100;
+const PRICE_CENTS = Number.isInteger(envAmount) && envAmount >= 100 ? envAmount : 11000;
 
 function isLive() {
   return process.env.ONLINEPAY_ENV === 'live';
