@@ -64,7 +64,7 @@ async function verifyAndConfirm(bookingId) {
     const tx = await getTransaction(co.transaction_id);
     if (!isLive()) console.log('OnlinePay transaction', JSON.stringify(tx));
 
-    const rawStatus = String(tx.status || tx.transaction_status || '').toUpperCase();
+    const rawStatus = String(tx.transaction_status || tx.status || '').toUpperCase();
     const status = normalizeStatus(rawStatus);
     const expected = b.amount_cents || PRICE_CENTS;
     const coAmount = Number(co.amount);
