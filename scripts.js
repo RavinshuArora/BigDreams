@@ -428,3 +428,18 @@ document.addEventListener('DOMContentLoaded', injectMobileContactBar);
 document.addEventListener('DOMContentLoaded', initContactBookingForm);
 document.addEventListener('DOMContentLoaded', initClickableBlogCards);
 
+document.addEventListener('click', function (e) {
+var a = e.target.closest('a');
+if (!a || typeof gtag !== 'function') return;
+var h = a.getAttribute('href') || '';
+if (h.indexOf('tel:') === 0) gtag('event', 'phone_click');
+else if (h.indexOf('wa.me') > -1) gtag('event', 'whatsapp_click');
+else if (h.indexOf('mailto:') === 0) gtag('event', 'email_click');
+else if (h.indexOf('acuityscheduling') > -1 || h.indexOf('book-aconsultation') > -1) gtag('event', 'booking_click');
+});
+var enquiryForm = document.getElementById('whatsapp-consultation-form');
+if (enquiryForm) enquiryForm.addEventListener('submit', function () {
+if (typeof gtag === 'function') gtag('event', 'enquiry_form_submit', {
+page_path: location.pathname });
+});
+
