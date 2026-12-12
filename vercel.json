@@ -85,11 +85,6 @@
       "source": "/websiteTermsOfUse.html",
       "destination": "/website-terms-of-use/",
       "permanent": true
-    },
-    {
-      "source": "/test-booking/",
-      "destination": "/book-a-consultation/",
-      "permanent": true
     }
   ],
   "rewrites": [
