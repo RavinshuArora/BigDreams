@@ -76,7 +76,7 @@ module.exports = async (req, res) => {
       sales_description: 'Big Dream Visa consultation',
       interaction_type: 'HPP',
       return_url: site + '/api/pay-return/?booking=' + id,
-      shop_url: site + '/book-a-consultation/?booking=' + id + '&result=cancelled',
+      shop_url: site + '/test-booking/?booking=' + id + '&result=cancelled',
       redirect_method: 'HEADER_REDIRECT',
       customer_details: {
         entity_id: process.env.ONLINEPAY_ENTITY_ID,
