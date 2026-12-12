@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
   const back = (result) => {
     res.setHeader('Cache-Control', 'no-store');
     res.statusCode = 303;
-    res.setHeader('Location', '/book-a-consultation/?booking=' + encodeURIComponent(bookingId) + '&result=' + result);
+    res.setHeader('Location', '/test-booking/?booking=' + encodeURIComponent(bookingId) + '&result=' + result);
     res.end();
   };
 
